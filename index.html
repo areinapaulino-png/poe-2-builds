@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PoE 2 — Builds 1.0 (Conquerors of Wraeclast)</title>
+  <meta name="description" content="Guías completas de las 10 mejores builds League Starter de Path of Exile 2 versión 1.0 (Conquerors of Wraeclast)." />
+  <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f5f1ea" media="(prefers-color-scheme: light)" />
+
+  <!-- Meta etiquetas PWA para iPhone (iOS Safari) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PoE2 Builds" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23231d17'/%3E%3Cstop offset='100%25' stop-color='%230d0b0a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='90' r='62' fill='none' stroke='%23c89b3c' stroke-width='5'/%3E%3Ctext x='90' y='105' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='52' font-weight='800' fill='%23e7c676'%3EPoE2%3C/text%3E%3C/svg%3E" />
+
+  <!-- Manifest embebido para instalación PWA -->
+  <link rel="manifest" href='data:application/manifest+json,{"name":"PoE 2 Builds 1.0","short_name":"PoE2 Builds","description":"Guías League Starter de Path of Exile 2 v1.0 Conquerors of Wraeclast","start_url":"./","display":"standalone","background_color":"#121110","theme_color":"#121110","lang":"es","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 rx=%27100%27 fill=%27%23181411%27/%3E%3Ccircle cx=%27256%27 cy=%27256%27 r=%27180%27 fill=%27none%27 stroke=%27%23c89b3c%27 stroke-width=%2716%27/%3E%3Ctext x=%27256%27 y=%27295%27 text-anchor=%27middle%27 font-family=%27sans-serif%27 font-size=%27140%27 font-weight=%27800%27 fill=%27%23e7c676%27%3EPoE2%3C/text%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml","purpose":"any maskable"}]}' />
+
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --surface-alt: #efeae2;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #ddd5c9;
+      --accent: #9a6b1f;
+      --accent-soft: rgba(154, 107, 31, 0.12);
+      --good: #15803d;
+      --good-bg: rgba(21, 128, 61, 0.1);
+      --bad: #b91c1c;
+      --bad-bg: rgba(185, 28, 28, 0.1);
+      --warn: #a16207;
+      --warn-bg: rgba(161, 98, 7, 0.12);
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #11100f;
+        --surface: #1b1917;
+        --surface-alt: #24211e;
+        --text: #f3efe9;
+        --text-muted: #a8a29e;
+        --border: #312c27;
+        --accent: #d9aa4e;
+        --accent-soft: rgba(217, 170, 78, 0.14);
+        --good: #4ade80;
+        --good-bg: rgba(74, 222, 128, 0.12);
+        --bad: #f87171;
+        --bad-bg: rgba(248, 113, 113, 0.12);
+        --warn: #facc15;
+        --warn-bg: rgba(250, 204, 21, 0.12);
+        --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .patch-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Buscador y filtros */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .filters { grid-template-columns: 1fr; }
+    }
+
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    /* Grid de tarjetas */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card:active { transform: scale(0.985); }
+    .card:hover { border-color: var(--accent); }
+
+    .card-cover {
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      display: block;
+      background: var(--surface-alt);
+    }
+
+    .card-body {
+      padding: 14px 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .card-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .badge.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    .badge.unverified {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: transparent;
+    }
+
+    .card-summary {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Vista de detalle */
+    .back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .toggle-all-btn {
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .hero-cover {
+      width: 100%;
+      aspect-ratio: 16 / 6;
+      max-height: 220px;
+      display: block;
+    }
+
+    .hero-content {
+      padding: 16px;
+    }
+
+    .hero-content h2 {
+      margin: 0 0 6px;
+      font-size: 1.38rem;
+      line-height: 1.2;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .meta-box {
+      background: var(--surface-alt);
+      border-radius: 11px;
+      padding: 9px 11px;
+    }
+
+    .meta-box small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .meta-box strong {
+      font-size: 0.9rem;
+    }
+
+    /* Secciones desplegables */
+    details.section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    details.section summary {
+      list-style: none;
+      padding: 14px 16px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+
+    details.section summary::-webkit-details-marker { display: none; }
+
+    details.section summary::after {
+      content: "▾";
+      font-size: 1rem;
+      color: var(--text-muted);
+      transition: transform 0.18s ease;
+    }
+
+    details.section[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .section-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+
+    .section-body p { margin: 12px 0 0; }
+    .section-body ul, .section-body ol {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+    .section-body li { margin-bottom: 6px; }
+
+    .pros-cons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .pros-cons { grid-template-columns: 1fr; }
+    }
+
+    .box-pros, .box-cons {
+      padding: 12px;
+      border-radius: 12px;
+    }
+
+    .box-pros { background: var(--good-bg); }
+    .box-cons { background: var(--bad-bg); }
+    .box-pros h4 { margin: 0 0 6px; color: var(--good); font-size: 0.9rem; }
+    .box-cons h4 { margin: 0 0 6px; color: var(--bad); font-size: 0.9rem; }
+
+    .skill-card {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-top: 10px;
+    }
+
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .skill-name { font-weight: 800; color: var(--accent); }
+    .skill-attr { font-size: 0.78rem; color: var(--text-muted); }
+
+    .supports-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .support-pill {
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .kv-item {
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .kv-item:last-child { border-bottom: none; }
+    .kv-item strong { display: block; font-size: 0.88rem; color: var(--accent); }
+
+    .credit-footer {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .credit-footer a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>PoE 2 · Builds 1.0</h1>
+        <span>Conquerors of Wraeclast · 10 League Starters</span>
+      </div>
+      <span class="patch-pill">Parche 1.0</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VISTA DE LISTA -->
+    <section id="list-view">
+      <div class="controls">
+        <input id="search" class="search-input" type="search" placeholder="Buscar por build, habilidad, clase o ascendencia…" autocomplete="off" />
+        <div class="filters">
+          <select id="filter-class" aria-label="Filtrar por clase">
+            <option value="">Todas las clases</option>
+          </select>
+          <select id="filter-difficulty" aria-label="Filtrar por dificultad">
+            <option value="">Toda dificultad</option>
+            <option value="Fácil">Fácil</option>
+            <option value="Media">Media</option>
+            <option value="Alta">Alta</option>
+          </select>
+          <select id="filter-budget" aria-label="Filtrar por presupuesto">
+            <option value="">Todo presupuesto</option>
+            <option value="Bajo">Bajo (SSF / Inicio)</option>
+            <option value="Medio">Medio</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results-meta">
+        <span id="results-count">Mostrando 10 builds</span>
+        <button id="reset-filters" class="reset-btn hidden" type="button">Limpiar filtros</button>
+      </div>
+
+      <div id="builds-grid" class="grid"></div>
+    </section>
+
+    <!-- VISTA DE DETALLE -->
+    <section id="detail-view" class="hidden"></section>
+  </main>
+
+  <script>
+    const CLASS_THEME = {
+      "Duelist":   { c1: "#6b2121", c2: "#261212", accent: "#f28b50" },
+      "Shadow":    { c1: "#1f294a", c2: "#0f1324", accent: "#60a5fa" },
+      "Warrior":   { c1: "#5e2c14", c2: "#22120a", accent: "#f97316" },
+      "Mercenary": { c1: "#3c3b1a", c2: "#19190d", accent: "#eab308" },
+      "Huntress":  { c1: "#164e3f", c2: "#0a221c", accent: "#34d399" },
+      "Witch":     { c1: "#3b1d5a", c2: "#160c24", accent: "#c084fc" },
+      "Ranger":    { c1: "#1d4d2b", c2: "#0c2012", accent: "#4ade80" },
+      "Monk":      { c1: "#164863", c2: "#0a1f2c", accent: "#38bdf8" },
+      "Sorceress": { c1: "#253b6e", c2: "#0f1930", accent: "#818cf8" },
+      "Druid":     { c1: "#3f4d1a", c2: "#191f0c", accent: "#a3e635" }
+    };
+
+    const BUILDS = [
+      {
+        id: "b0",
+        name: "Cyclone / Perforate Bleed Master at Arms",
+        cls: "Duelist",
+        ascendancy: "Master at Arms",
+        initials: "MA",
+        version: "1.0 (Conquerors of Wraeclast)",
+        tier: "Top Meta 1.0",
+        difficulty: "Fácil",
+        budget: "Bajo",
+        excels: "Mapas rápidos, campaña y jefes",
+        source: "MMOPixel / Mobalytics",
+        author: "Cyclon & MMOPixel",
+        guideDate: "10–12 dic 2026",
+        sourceUrl: "https://mobalytics.gg/poe-2/builds/cyclons-definitiv-guide-to-cyclone",
+        summary: "Aprovecha el nuevo Duelist de la 1.0 con sangrado automático gracias a Blood of the Arena. Limpias mapas manteniendo pulsado Cyclone mientras Herald of Blood encadena explosiones, y en jefes cambias de set de arma para perforar con Perforate y detonar el sangrado acumulado con Rending Dash.",
+        pros: [
+          "Limpieza comodísima de un solo botón con Cyclone y explosiones de Herald of Blood.",
+          "El sangrado se aplica con cualquier golpe físico sin tener que gestionar parries ni posturas complejas.",
+          "Muy barata para arrancar liga: no exige ningún objeto único obligatorio.",
+          "Escalado excelente en jefes alternando a Perforate + Rending Dash."
+        ],
+        cons: [
+          "Muy dependiente de ir actualizando el daño físico base de la espada a dos manos.",
+          "Cyclone consume maná/canalización constante y te expone en combates cuerpo a cuerpo si no inviertes en armadura y robo de vida.",
+          "Al ser una ascendencia recién estrenada en 1.0, el ajuste fino de soportes de endgame aún está evolucionando."
+        ],
+        variants: [
+          { stage: "Campaña (Actos 1–6)", detail: "Empiezas con Bloodied Blade o Charged Slash en Acto 1. Al nivel 14 (gema tier 5) entras con Perforate y Rending Dash; en tier 7 desbloqueas Cyclone para limpiar." },
+          { stage: "Endgame temprano", detail: "Dos sets de arma configurados con Manifold Master: Set 1 para Cyclone con daño en área (Ruin) y Set 2 para Perforate con doble golpe final (Conviction)." },
+          { stage: "Endgame avanzado", detail: "Integración de Banners permanentes (War Banner / Defiance Banner), Overleech defensivo y mejoras de velocidad con objetos aspiracionales como Mageblood o The Taming." }
+        ],
+        skills: [
+          { name: "Cyclone", role: "Limpieza principal (Set 1)", attr: "FUE / DES", supports: ["No verificado (soporte exacto 6-link en ajuste para 1.0)"] },
+          { name: "Perforate", role: "Daño a jefes (Set 2)", attr: "FUE / DES", supports: ["No verificado (priorizar daño físico y magnitud de sangrado)"] },
+          { name: "Rending Dash", role: "Movilidad y detonación de Blood Loss", attr: "FUE / DES", supports: ["No verificado"] },
+          { name: "Bloodied Blade", role: "Leveo inicial / activación de Blood Stance", attr: "FUE / DES", supports: ["Rage (en Acto 1)"] },
+          { name: "Echoing Strikes / Blood Rage", role: "Burst de jefes y cargas Frenzy", attr: "FUE / DES", supports: ["No verificado"] }
+        ],
+        spirit: [
+          "Herald of Blood (imprescindible para explosiones en cadena al morir enemigos sangrando).",
+          "War Banner (daño y velocidad de ataque en jefes).",
+          "Defiance Banner o Berserk (opcionales en endgame según espíritu disponible)."
+        ],
+        leveling: [
+          "Acto 1: recoge Bloodied Blade o Charged Slash (tier 1) y Engage con Renly. Usa dos espadas de una mano en Set 1 si quieres hacer Parry y una espada a dos manos en Set 2.",
+          "Nivel 14 (gemas tier 5): desbloquea Perforate y Rending Dash, además de tu primera gema de espíritu para Herald of Blood.",
+          "Gemas tier 7: consigue Cyclone para limpiar mapas sin frenar.",
+          "Primera Prueba (Acto 2): coge Blood of the Arena para eliminar la dependencia de posturas."
+        ],
+        rotation: {
+          clear: "Mantén pulsado Cyclone atravesando grupos; Blood of the Arena acumula sangrado automáticamente y Herald of Blood explota los packs.",
+          boss: "Cambia al Set 2: mantén Perforate para clavar el tercer golpe perforante (golpea dos veces con Conviction) y remata con Rending Dash para consumir todo el Blood Loss. Usa Echoing Strikes y War Banner en ventanas de burst."
+        },
+        ascendancyOrder: [
+          "1.ª Prueba: Blood of the Arena (20 % del daño físico infligido aplica Blood Loss automáticamente).",
+          "2.ª Prueba: Manifold Master (añade 3.er Set de arma y maestrías: Ruin en Set 1 para Splash en Cyclone y Conviction en Set 2 para doble golpe final en Perforate).",
+          "3.ª Prueba: No verificado (ramas de vida/Overleech de Master at Arms según versión).",
+          "4.ª Prueba: No verificado."
+        ],
+        gear: {
+          priorities: [
+            "Arma (Espada a dos manos): prioridad absoluta a daño físico plano alto y % de daño físico aumentado.",
+            "Armadura (Pecho, Casco, Guantes): híbrido Armadura/Evasión o Armadura alta, Vida máxima, Resistencias elementales al 75 % y '% de Armadura aplica a daño elemental'.",
+            "Botas: velocidad de movimiento alta + Vida y resistencias.",
+            "Anillos y Amuleto: daño físico plano a ataques, Vida, atributos (FUE/DES) y robo de vida."
+          ],
+          uniques: "Ninguno obligatorio para empezar. En endgame avanzado se mencionan The Taming, Trampletoe, Redblade Banner, Constricting Command o Mageblood.",
+          runesJewels: "No verificado (usar runas de daño físico en arma y resistencias en armadura durante campaña)."
+        },
+        passives: {
+          nodes: [
+            "Inicio inferior (Duelist/Mercenary): nodos de daño de ataque y área de efecto con armas a dos manos.",
+            "Acto 1: Overwhelm (+25 % daño con espadas a dos manos y área).",
+            "Acto 2: Rage on Melee Hit y el clúster de 40 % daño con armas a dos manos a la izquierda.",
+            "Acto 3+: nodos de Rage máximo, velocidad de ataque con espadas, reducción de penalización de movimiento al atacar y magnitud de sangrado."
+          ],
+          pob: "No verificado"
+        },
+        atlas: "No verificado (priorizar mecánicas densas donde las explosiones de Herald of Blood brillen).",
+        tips: [
+          "Cambia de espada a dos manos cada pocos niveles en campaña: el sangrado escala directamente con el golpe físico base.",
+          "No busques crítico al principio; el daño físico puro y el sangrado rinden mucho mejor con presupuesto bajo.",
+          "Si sientes lento el Cyclone, prioriza el nodo que reduce la penalización de velocidad al atacar."
+        ],
+        popularity: "15,2 % del ladder en poe.ninja (15.829 personajes en Conquerors of Wraeclast el 12 dic 2026 — Ascendencia #1 más jugada)."
+      },
+      {
+        id: "b1",
+        name: "Blade of Night & Viper Strike Assassin",
+        cls: "Shadow",
+        ascendancy: "Assassin",
+        initials: "AS",
+        version: "1.0 (Conquerors of Wraeclast)",
+        tier: "Top Meta 1.0",
+        difficulty: "Media",
+        budget: "Bajo",
+        excels: "Velocidad de campaña, mapas ágiles y burst a jefes",
+        source: "Mobalytics",
+        author: "m1py",
+        guideDate: "13 dic 2026",
+        sourceUrl: "https://mobalytics.gg/poe-2/builds/m1py-shadow-daggers-levelling",
+        summary: "Build de dagas para la nueva clase Shadow en 1.0 que divide el combate en dos Weapon Sets: el Set 1 limpia a toda velocidad encadenando sigilo (Shroud) con Blade of Night, y el Set 2 derrite jefes combinando Empalamiento (Ethereal Knives) con Veneno (Viper Strike).",
+        pros: [
+          "Ritmo rapidísimo: matar a cualquier enemigo reinicia el enfriamiento de Shroud.",
+          "Excelente sinergia entre sigilo, empalamiento y veneno para no quedarse corto en jefes.",
+          "Gran movilidad y capacidad defensiva mediante Evasión, Deflexión y Sigilo."
+        ],
+        cons: [
+          "Requiere pulsar botones en el orden correcto; atacar sin entrar antes en sigilo desploma el daño.",
+          "Cuerpo a cuerpo frágil si te quedas quieto o descuidas la vida y resistencias.",
+          "Al ser clase nueva de la 1.0, el ajuste de Prospero's Coins en endgame tardío aún se está descubriendo."
+        ],
+        variants: [
+          { stage: "Campaña (Niveles 1–15+)", detail: "Empiezas con Shroud + Ethereal Knives + Viper Strike, y al nivel 6 integras Blade of Night para limpiar." },
+          { stage: "Endgame temprano", detail: "Bloquea tus dagas en ambos Weapon Sets para alternar instantáneamente entre Set 1 (limpieza con Sombras) y Set 2 (veneno/empalamiento)." },
+          { stage: "Endgame avanzado", detail: "Escalado con First Blood, Reaper's Touch, Soul Collector y Prospero's Coins (No verificado en detalle final)." }
+        ],
+        skills: [
+          { name: "Blade of Night", role: "Limpieza principal y generación de Darkness (Set 1)", attr: "DES / INT", supports: ["Lightning Attunement", "Innervate"] },
+          { name: "Viper Strike", role: "Extraer empalamientos y aplicar Veneno (Set 2)", attr: "DES / INT", supports: ["Escalating Poison", "Corrosion"] },
+          { name: "Ethereal Knives", role: "Aplicar Empalamientos en jefes (Set 2)", attr: "DES / INT", supports: ["Brutality I", "Retreat I"] },
+          { name: "Shroud", role: "Entrar en Sigilo y dash ofensivo", attr: "DES / INT", supports: ["No verificado"] },
+          { name: "Pestilent Volley", role: "Daño extra de veneno en jefes", attr: "DES / INT", supports: ["No verificado"] }
+        ],
+        spirit: [
+          "Shroud (habilidad de sigilo clave del kit).",
+          "Otras auras/espíritu de endgame: No verificado."
+        ],
+        leveling: [
+          "Gemas de soporte en Acto 1: Escalating Poison (The Mud Burrow) para Viper Strike; Brutality I (The Grelwood) para Ethereal Knives; Lightning Attunement (Tomb of the Consort) e Innervate (Mausoleum of the Praetor) para Blade of Night.",
+          "Continuación Acto 1: Corrosion (Hunting Grounds) para Viper Strike y Retreat I (Ogham Village) para Ethereal Knives.",
+          "Ogham Farmlands (gemas nv. 4): sube de nivel Viper Strike, Blade of Night y Ethereal Knives.",
+          "Dagas base recomendadas al subir: Glass Shank (nv. 1) → Crone Knife (nv. 6) → Simple Dagger (nv. 12)."
+        ],
+        rotation: {
+          clear: "Niveles 1–5: Shroud → Ethereal Knives → Viper Strike. Desde nivel 6: alterna Shroud → Blade of Night → Shroud → Blade of Night (cada baja reinicia Shroud).",
+          boss: "Blade of Night → Shroud (sigilo) → 2× Ethereal Knives (empalar) → 2× Viper Strike (extraer empalamientos y envenenar) → Pestilent Volley."
+        },
+        ascendancyOrder: [
+          "1.ª Prueba: First Blood (Bloodstalker — otorga sigilo, sombra y marca de presa; sostiene todo el inicio).",
+          "2.ª Prueba: Reaper's Touch (+15 % más daño contra enemigos únicos).",
+          "3.ª Prueba: Soul Collector (núcleo de escalado junto a Reaper's Touch).",
+          "4.ª Prueba: Into the Shadows (opción más segura defensivamente) o Prospero's Blade (ofensiva/utilidad con monedas)."
+        ],
+        gear: {
+          priorities: [
+            "Dagas: % de daño físico aumentado o daño físico plano > daño de rayo plano > +Nivel a habilidades cuerpo a cuerpo > fuego/frío plano.",
+            "Pecho, Casco y Guantes: bases híbridas Escudo de Energía / Evasión (ES/EV) con Vida y Resistencias primero; velocidad de ataque en guantes como extra.",
+            "Botas: velocidad de movimiento en cuanto encuentres unas.",
+            "Anillos, Amuleto y Cinturón: Iron Ring temprano (y Topaz/Ruby para Acto 2), Amuleto con +Melee Skills, Rawhide Belt para recuperación de frascos."
+          ],
+          uniques: "Ninguno obligatorio. No verificado para endgame tardío.",
+          runesJewels: "No verificado."
+        },
+        passives: {
+          nodes: [
+            "No verificado (priorizar daño físico/dagas, veneno, evasión/ES y velocidad en la zona de Shadow)."
+          ],
+          pob: "No verificado"
+        },
+        atlas: "No verificado.",
+        tips: [
+          "Bloquea las armas en los dos Weapon Sets (icono de candado) para no tener que equipar dos pares de dagas distintas.",
+          "Nunca lances Blade of Night ni el combo de Viper Strike sin haber activado Shroud o Bloodstalker justo antes.",
+          "Mantente siempre en movimiento: tu supervivencia depende de esquivar y no quedarte estático frente a ataques telegrafiados."
+        ],
+        popularity: "7,8 % del ladder en poe.ninja (8.160 personajes en Conquerors of Wraeclast el 12 dic 2026 — 4.ª ascendencia más jugada)."
+      },
+      {
+        id: "b2",
+        name: "Shield Wall Warbringer",
+        cls: "Warrior",
+        ascendancy: "Warbringer",
+        initials: "WB",
+        version: "1.0 (Conquerors of Wraeclast)",
+        tier: "Tier S (Maxroll)",
+        difficulty: "Fácil",
+        budget: "Bajo",
+        excels: "Todo terreno: mapas, jefes y SSF/Hardcore",
+        source: "Maxroll.gg",
+        author: "carn",
+        guideDate: "11 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/shield-wall-warbringer-build-guide",
+        summary: "Clasificada en Tier S para la 1.0, esta build levanta fisuras gigantescas de Shield Wall que cruzan toda la pantalla y las detona con gritos de guerra, saltos o Sunder, combinando daño explosivo con una dureza sobresaliente basada en Armadura y Bloqueo.",
+        pros: [
+          "Tier S tanto para comercio como para SSF; funciona perfectamente sin objetos únicos.",
+          "Muy resistente gracias a la alta Armadura del escudo, bloqueo y mitigación física/elemental.",
+          "Estilo dinámico y satisfactorio: casi cualquier habilidad de tu barra puede detonar los muros."
+        ],
+        cons: [
+          "No desbloqueas Shield Wall hasta el nivel 22 (gema nivel 7).",
+          "Requiere coordinar gritos de guerra (Fortifying Cry / Infernal Cry) para exprimir el daño en jefes.",
+          "Menos velocidad punta de desplazamiento que builds de arquero o asesino."
+        ],
+        variants: [
+          { stage: "Campaña temprana (1–21)", detail: "Leveo estándar de Warrior hasta conseguir una gema de nivel 7 en nivel 22." },
+          { stage: "Campaña media y mapas tempranos", detail: "Cambio a Shield Wall apostando oro por el escudo con más Armadura posible; rotación con Fortifying Cry e Infernal Cry." },
+          { stage: "Endgame", detail: "Incorporación de gemas Lineage (Ahn's Citadel, Kaom's Madness y Daresso's Passion en War Banner) y el casco único Thrillsteel." }
+        ],
+        skills: [
+          { name: "Shield Wall", role: "Generador de fisuras explosivas", attr: "FUE", supports: ["Ahn's Citadel (Lineage)", "Kaom's Madness (Lineage)", "Resto: No verificado"] },
+          { name: "Fortifying Cry", role: "Detonar fisuras, potenciar y generar Rage", attr: "FUE", supports: ["No verificado"] },
+          { name: "Infernal Cry", role: "Potenciar ataques y detonar fisuras", attr: "FUE", supports: ["No verificado"] },
+          { name: "Sunder", role: "Amplificar rotura de armadura en jefes y detonar", attr: "FUE", supports: ["No verificado"] },
+          { name: "Leap Slam / Shield Charge", role: "Movilidad y detonación rápida", attr: "FUE", supports: ["No verificado"] },
+          { name: "War Banner", role: "Burst de jefes (100 % uptime)", attr: "FUE", supports: ["Daresso's Passion (Lineage)"] }
+        ],
+        spirit: [
+          "War Banner (esencial en jefes; con Daresso's Passion se mantiene prácticamente permanente).",
+          "Otras reservas de espíritu: No verificado."
+        ],
+        leveling: [
+          "Niveles 1–21: sube con habilidades cuerpo a cuerpo/totems estándar de Warrior.",
+          "Nivel 22 (gema de habilidad nivel 7): cambia a Shield Wall e invierte tu oro en el mercader para conseguir el escudo con mayor Armadura plana disponible.",
+          "En cuanto desbloquees Fortifying Cry, sustituye el nodo inicial Answered Call por Warcaller's Bellow."
+        ],
+        rotation: {
+          clear: "Lanza Shield Wall para cubrir la zona de fisuras y detónalas al vuelo con Fortifying Cry, Leap Slam o Shield Charge manteniendo el ritmo.",
+          boss: "Potencia con Infernal Cry → alterna Shield Wall y Fortifying Cry (vuelve a lanzar Infernal Cry al agotar cargas) → cuando rompas la armadura del jefe usa Sunder → planta War Banner en cuanto tengas Glory."
+        },
+        ascendancyOrder: [
+          "1.ª Prueba (temporal): Answered Call (espíritus ancestrales con tótems) → cambiar a Warcaller's Bellow al obtener Fortifying Cry.",
+          "2.ª Prueba: No verificado.",
+          "3.ª Prueba: No verificado.",
+          "4.ª Prueba: No verificado."
+        ],
+        gear: {
+          priorities: [
+            "Escudo: pieza más importante; busca la mayor Armadura posible (escala directamente el daño de Shield Wall).",
+            "Armadura (Pecho, Casco, Guantes, Botas): Armadura alta, '% de Armadura aplica a daño elemental', Vida máxima y Resistencias al 75 %.",
+            "Accesorios: Fuerza, Vida y Resistencias."
+          ],
+          uniques: "Ninguno necesario para funcionar. Thrillsteel (casco) es una mejora excelente en endgame.",
+          runesJewels: "No verificado."
+        },
+        passives: {
+          nodes: [
+            "No verificado (priorizar Armadura, Bloqueo, rotura de armadura, daño con escudo y área de efecto en la zona de Warrior)."
+          ],
+          pob: "No verificado"
+        },
+        atlas: "No verificado.",
+        tips: [
+          "Si no quieres contar las cargas de Infernal Cry en jefes, simplemente alterna Fortifying Cry e Infernal Cry entre cada Shield Wall: apenas pierdes daño y es mucho más cómodo.",
+          "Recuerda apostar oro por un escudo nuevo en cuanto llegues al nivel 22; notarás un salto de daño inmediato.",
+          "Evita depender solo de Vida pura en 1.0: combina siempre Armadura + Bloqueo + Armadura contra daño elemental."
+        ],
+        popularity: "No verificado en el Top 10 de poe.ninja (12 dic 2026), aunque figura en Tier S de Maxroll y Tier S SSF."
+      },
+      {
+        id: "b3",
+        name: "Permafrost Bolt Witchhunter",
+        cls: "Mercenary",
+        ascendancy: "Witchhunter",
+        initials: "WH",
+        version: "1.0 (Conquerors of Wraeclast)",
+        tier: "Tier S (Maxroll)",
+        difficulty: "Fácil",
+        budget: "Bajo",
+        excels: "Campaña sin únicos, mapas seguros y congelación",
+        source: "Maxroll.gg",
+        author: "aer0",
+        guideDate: "11 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/permafrost-bolt-witchhunter-build-guide",
+        summary: "Ballestero de Tier S que congela pantallas enteras con ráfagas perforantes de Permafrost Bolts y hace estallar a los enemigos helados con Fragmentation Rounds. Defensivamente combina Evasión con el escudo absorbente Sorcery Ward, que bloquea todo tipo de daño.",
+        pros: [
+          "Control de masas brutal: congelas packs enteros y hasta jefes antes de que puedan golpearte.",
+          "Gran explosión de limpieza gracias a Fragmentation Rounds + Decimating/Culling Strike.",
+          "Muy buena opción para SSF y arranque de liga sin necesidad de objetos únicos."
+        ],
+        cons: [
+          "Algo frágil al principio hasta desbloquear Obsessive Rituals y Ceremonial Ablution.",
+          "Para maximizar el daño ('shotgunning') conviene disparar a media-corta distancia.",
+          "Requiere configurar bien los dos Weapon Sets de la ballesta para no perder tiempo recargando munición."
+        ],
+        variants: [
+          { stage: "Campaña", detail: "Permafrost Bolts para congelar + Fragmentation Rounds para explotar; Explosive Grenade contra raros duros y jefes." },
+          { stage: "Endgame temprano", detail: "Bloqueo de ballesta en Weapon Set I (Permafrost) y Set II (Fragmentation + Explosive Grenade) con dos teclas distintas de disparo." },
+          { stage: "Endgame", detail: "Escalado fuerte de Evasión para engordar el escudo de Sorcery Ward y cubrir daño físico, elemental y caos." }
+        ],
+        skills: [
+          { name: "Permafrost Bolts", role: "Congelar y limpiar (Weapon Set I)", attr: "FUE / DES", supports: ["Close Combat II", "Resto: No verificado"] },
+          { name: "Fragmentation Rounds", role: "Explotar enemigos congelados (Weapon Set II)", attr: "FUE / DES", supports: ["Close Combat II", "Resto: No verificado"] },
+          { name: "Explosive Grenade", role: "Daño extra contra raros y jefes (Weapon Set II)", attr: "FUE / DES", supports: ["No verificado"] }
+        ],
+        spirit: [
+          "No verificado en 1.0 (la guía base prioriza defensa por Evasión y Sorcery Ward)."
+        ],
+        leveling: [
+          "Usa Permafrost Bolts y Fragmentation Rounds desde el inicio de la campaña; añade Explosive Grenade para jefes.",
+          "Configura los dos Weapon Sets bloqueando la misma ballesta: asigna Permafrost Bolts al Set I y Fragmentation/Explosive Grenade al Set II para alternar sin recargar tipo de munición.",
+          "Actualiza la ballesta con frecuencia buscando el mayor DPS físico/frío posible."
+        ],
+        rotation: {
+          clear: "Dispara Permafrost Bolts para congelar el grupo y pulsa tu tecla de Set II (Fragmentation Rounds) para detonar a los enemigos helados en cadena.",
+          boss: "Congela al jefe con Permafrost Bolts a corta distancia (aprovechando Close Combat II), detona con Fragmentation Rounds y lanza Explosive Grenades en las ventanas de daño."
+        },
+        ascendancyOrder: [
+          "1.ª Prueba: Pitiless Killer (Culling Strike; remata enemigos bajos de vida y prepara el siguiente nodo).",
+          "2.ª Prueba: Judge, Jury, and Executioner (Decimating Strike; el primer golpe quita entre 5 % y 30 % de vida, dejando a muchos enemigos en rango de Cull al instante).",
+          "3.ª Prueba: Obsessive Rituals (desbloquea el escudo de Sorcery Ward escalado con tu Evasión/Armadura contra daño elemental).",
+          "4.ª Prueba: Ceremonial Ablution (hace que Sorcery Ward proteja también contra daño Físico y Caos)."
+        ],
+        gear: {
+          priorities: [
+            "Ballesta: daño plano físico/frío alto y velocidad de ataque.",
+            "Guantes y Anillos: daño plano físico, fuego, frío o rayo a ataques + Vida y Resistencias.",
+            "Pecho, Casco y Botas: máxima Evasión posible (escala directamente Sorcery Ward), Vida máxima y Resistencias al 75 %."
+          ],
+          uniques: "Ninguno obligatorio. Únicos útiles solo para leveo: Blackheart, Grip of Winter, Surefooted Sigil y Wanderlust.",
+          runesJewels: "Runas de daño elemental/físico en la ballesta (por ejemplo, Lesser Glacial Rune en campaña)."
+        },
+        passives: {
+          nodes: [
+            "No verificado (priorizar daño de ballesta/proyectiles, acumulación de congelación, Evasión y Deflexión)."
+          ],
+          pob: "No verificado"
+        },
+        atlas: "No verificado.",
+        tips: [
+          "El truco de poner Crossbow Shot I y II en dos teclas separadas con la misma ballesta bloqueada ahorra muchísimo tiempo y evita recargas incómodas.",
+          "Acércate al objetivo en jefes: tanto Permafrost Bolts como Fragmentation Rounds tienen dispersión y hacen mucho más daño si impactan todos los proyectiles.",
+          "No subestimes la Evasión en tu armadura: cada punto extra aumenta el tamaño de tu escudo de Sorcery Ward."
+        ],
+        popularity: "Permafrost Bolts aparece en el Top 10 de habilidades más usadas en poe.ninja (4.723 personajes el 12 dic 2026)."
+      },
+      {
+        id: "b4",
+        name: "Minion Army Spirit Walker",
+        cls: "Huntress",
+        ascendancy: "Spirit Walker",
+        initials: "SW",
+        version: "1.0 (Conquerors of Wraeclast)",
+        tier: "Tier S (Maxroll)",
+        difficulty: "Fácil",
+        budget: "Bajo",
+        excels: "Mapas relajados, jefes y progresión SSF",
+        source: "Maxroll.gg",
+        author: "Equipo Maxroll",
+        guideDate: "13 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide",
+        summary: "Una de las sorpresas Tier S de la 1.0: empieza la campaña con granadas de ballesta para volar por el Acto 1 y transiciona en Acto 2 a un ejército de esbirros con Wild Protector que limpia mapas y derrite jefes mientras tú te centras en esquivar.",
+        pros: [
+          "Tier S en arranque de liga y muy sólida en SSF sin depender de objetos únicos.",
+          "Estilo de juego seguro: tus esbirros absorben atención y hacen daño constante mientras te mueves.",
+          "Inicio de campaña rapidísimo gracias al tramo temporal de granadas."
+        ],
+        cons: [
+          "Requiere hacer un cambio de estilo (de granadas a esbirros) al llegar al Acto 2.",
+          "Muy dependiente de encontrar objetos con '+Nivel a todas las habilidades de esbirros' y Spirit.",
+          "Gestión visual algo cargada en pantalla cuando tienes todo el zoológico activo."
+        ],
+        variants: [
+          { stage: "Acto 1 (Niveles 1–15)", detail: "2–3 primeros niveles con lanza (Whirling Slash + Twister), luego compra una Makeshift Crossbow y sube con Explosive Grenade, Gas Grenade y Flash Grenade." },
+          { stage: "Acto 2 en adelante (Esbirros)", detail: "Cambio a ejército de esbirros con Wild Protector, cetro de +Minion Skills y reservas de Spirit." },
+          { stage: "Endgame", detail: "Rattling Sceptre, armadura híbrida ES/Evasión (Falconer's/Sleek Jacket) y Trenchtimbre Runeforged (+2 Minion Skills)." }
+        ],
+        skills: [
+          { name: "Explosive Grenade (Acto 1)", role: "Limpieza temprana con ballesta", attr: "DES / FUE", supports: ["Elemental Armament I"] },
+          { name: "Flash Grenade (Acto 1)", role: "Aturdir jefes y aplicar Shock", attr: "DES / FUE", supports: ["Lightning Attunement (luego pasa a Wild Protector)"] },
+          { name: "Gas Grenade + Crossbow Shot (Acto 1)", role: "Daño a jefes temprano", attr: "DES / FUE", supports: ["Multishot I", "Lightning Attunement"] },
+          { name: "Wild Protector y Ejército de Esbirros (Acto 2+)", role: "Núcleo de daño en campaña y endgame", attr: "INT / DES", supports: ["Lightning Attunement", "Hulking Minions (si tienes modificador Extra Crits)", "Resto: No verificado"] }
+        ],
+        spirit: [
+          "War Banner (en el tramo de granadas de Acto 1).",
+          "Reservas de esbirros y Wild Protector desde Acto 2 (lista completa de auras endgame: No verificado)."
+        ],
+        leveling: [
+          "Niveles 1–3: lanza Whirling Slash y castea Twister SIEMPRE desde dentro del remolino para no perder el daño extra.",
+          "En cuanto puedas compra una Makeshift Crossbow a Renly y corta Explosive Grenade (+ Elemental Armament I).",
+          "Con tu primera gema nivel 3 corta Flash Grenade (+ Lightning Attunement); añade Gas Grenade y War Banner para jefes.",
+          "En Acto 2 cambia a esbirros y busca cetros, cascos y amuletos con '+Nivel a todas las habilidades de esbirros' en los mercaderes."
+        ],
+        rotation: {
+          clear: "En Acto 1, lanza granadas sobre los packs. Desde Acto 2, avanza manteniendo vivo a tu ejército y dejando que Wild Protector y los esbirros limpien.",
+          boss: "Acto 1: pre-castea War Banner → Gas Grenade + Explosive Grenades → Flash Grenade → dispara Crossbow Shot en cooldown. Acto 2+: mantén a los esbirros activos y prioriza esquivar mecánicas (rotación detallada de maldiciones/ofertas endgame: No verificado)."
+        },
+        ascendancyOrder: [
+          "No verificado (la ascendencia Spirit Walker potencia compañeros animales, bestias domadas y Wisps; orden exacto de las 4 pruebas no verificado)."
+        ],
+        gear: {
+          priorities: [
+            "Cetro (Rattling Sceptre o Shrine Sceptre), Casco y Amuleto: '+Nivel a todas las habilidades de esbirros' es la estadística #1.",
+            "Pechera (Falconer's Jacket o Sleek Jacket) y Amuleto: Spirit extra para invocar más esbirros + Evasión y Escudo de Energía.",
+            "Botas, Guantes y Casco: Escudo de Energía puro o híbrido Evasión/ES + Resistencias al 75 %."
+          ],
+          uniques: "Trenchtimbre (+2 Minion Skills; versión Runeforged en endgame) es la mejora clave de mano secundaria.",
+          runesJewels: "Lesser Desert Rune (campaña), Greater Iron Rune en arma, Rune of the Blossom (leveo); usa Blazing/Chilling/Crackling/Void Flux para equilibrar resistencias. Prioridad en modificadores de compañero/esbirro: Extra Crits > Extra Physical Damage Aura > Enraged > Hasted."
+        },
+        passives: {
+          nodes: [
+            "No verificado (priorizar daño/vida de esbirros, Spirit, Evasión y Escudo de Energía)."
+          ],
+          pob: "No verificado"
+        },
+        atlas: "No verificado.",
+        tips: [
+          "Revisa los mercaderes de la ciudad cada pocos niveles buscando cetros con +Nivel a esbirros y actualiza tus frascos cada 10–15 niveles.",
+          "Si consigues el modificador 'Extra Crits' en tu configuración de esbirros, Hulking Minions rinde más que Supercritical y puedes ignorar probabilidad de crítico en joyas y cetro.",
+          "Usa los Fluxes elementales (Blazing, Chilling, Crackling, Void) para cuadrar tus resistencias al entrar en mapas."
+        ],
+        popularity: "No verificado en el Top 10 de poe.ninja (12 dic 2026), pero ocupa el puesto #1 en Tier S de Maxroll."
+      },
+      {
+        id: "b5",
+        name: "Minion Army Lich",
+        cls: "Witch",
+        ascendancy: "Lich",
+        initials: "LI",
+        version: "1.0 (Conquerors of Wraeclast)",
+        tier: "Tier A (Maxroll)",
+        difficulty: "Fácil",
+        budget: "Bajo",
+        excels: "Seguridad en mapas, jefes y escalado a endgame",
+        source: "Maxroll.gg",
+        author: "helmbreaker",
+        guideDate: "13 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/minion-army-lich-build-guide",
+        summary: "Invocadora clásica de la Bruja llevada al extremo defensivo gracias a la ascendencia Lich (Escudo de Energía masivo con Eternal Life y Soulless Form). Combina esqueletos incendiarios, Raging Spirits invocados con Volcano y espectros en endgame.",
+        pros: [
+          "Una de las casters más resistentes del juego gracias a Eternal Life y Soulless Form.",
+          "Progresión muy clara desde el nivel 1 hasta el endgame extremo sin quedarse atascada.",
+          "Muy amigable para jugadores nuevos o que prefieren concentrarse en esquivar."
+        ],
+        cons: [
+          "Conseguir Spirit alto y +Nivel a esbirros en varias piezas puede encarecer el min-max.",
+          "Requiere recordar activar manualmente las gemas de espíritu (como Raging Spirits) en el panel de habilidades.",
+          "Velocidad de mapa algo más pausada hasta conseguir buenas botas (Bones of Ullr + runas de velocidad)."
+        ],
+        variants: [
+          { stage: "Campaña", detail: "Skeletal Arsonists + Volcano invocando 10 Raging Spirits + Frost Bomb para aplicar Exposure." },
+          { stage: "Mapas tempranos", detail: "Bonemeld (+2 Minion Skills), Bones of Ullr (eficiencia de reserva) y amuleto con Essence Infusion." },
+          { stage: "Endgame / Min-Max", detail: "Wolf Pack y Plague Harvester Spectre con Minion Splash II, >360 Spirit con Amanamu's Gaze en botas y Mageblood opcional." }
+        ],
+        skills: [
+          { name: "Skeletal Arsonists", role: "Núcleo de daño de esbirros en campaña", attr: "INT", supports: ["No verificado"] },
+          { name: "Volcano", role: "Disparador para invocar Raging Spirits", attr: "INT", supports: ["No verificado"] },
+          { name: "Frost Bomb", role: "Aplicar Exposure elemental a enemigos", attr: "INT", supports: ["No verificado"] },
+          { name: "Wolf Pack / Plague Harvester Spectre", role: "Esbirros de endgame avanzado", attr: "INT", supports: ["Minion Splash II (reemplaza a Rapid Attacks II en min-max)"] }
+        ],
+        spirit: [
+          "Raging Spirits (con soporte Last Gasp y Rapid Attacks I; activar clic derecho en panel de skills).",
+          "Ravenous Swarm (activar con gema de espíritu extra, incluso sacrificando 1 Skeletal Arsonist si hace falta).",
+          "Skeletal Warriors / Skeletal Arsonists."
+        ],
+        leveling: [
+          "Retira un Skeletal Warrior extra en cuanto puedas para liberar Spirit e invocar dos Skeletal Arsonists.",
+          "Corta Frost Bomb para bajar resistencias con Exposure.",
+          "Tras derrotar a The King in the Mists (gema de espíritu nv. 4), corta Raging Spirits y actívalo; lánzalo usando Volcano.",
+          "Recuerda que en 1.0 The Hooded One permite reconvertir gemas en gemas sin cortar a cambio de oro."
+        ],
+        rotation: {
+          clear: "Avanza con tus esbirros activos y lanza Volcano de vez en cuando para mantener Raging Spirits limpiando packs.",
+          boss: "Coloca Frost Bomb bajo el jefe para aplicar Exposure y lanza Volcano de forma constante para mantener siempre 10 Raging Spirits activos mientras tus esqueletos/espectros atacan."
+        },
+        ascendancyOrder: [
+          "Nodos defensivos clave confirmados en 1.0: Eternal Life y Soulless Form (reducen el daño recibido mientras tu Escudo de Energía sigue en pie).",
+          "Orden exacto de las 4 pruebas: No verificado."
+        ],
+        gear: {
+          priorities: [
+            "Cetro (Rattling Sceptre o Shrine Sceptre), Casco y Amuleto: '+Nivel a todas las habilidades de esbirros' por encima de todo (incluso un cetro cualquiera con +Minion Skills gana a un Rattling sin él).",
+            "Pechera (Sacramental Robe o Vile Robe), Casco y Guantes: máximo Escudo de Energía posible + Spirit + Resistencias al 75 %."
+          ],
+          uniques: "Bones of Ullr (priorizar eficiencia de reserva y velocidad; Runeforge en Verisium Anvil para +5 % velocidad), Bonemeld (+2 Minion Skills), Evergrasping Ring (temprano), Mageblood (opcional en min-max).",
+          runesJewels: "Primate Talisman en cetro; Farrul's Rune of the Chase en botas (o Amanamu's Gaze al superar 360 Spirit); Lesser Desert Rune y Fluxes para resistencias. Instills de amuleto: Essence Infusion → Warlord Leader → Warlord Berserker. Instill de casco en min-max: Blood of Rage (Raven-Touched Shard)."
+        },
+        passives: {
+          nodes: [
+            "No verificado (priorizar daño/vida/crítico de esbirros, Escudo de Energía y velocidad de recarga de ES)."
+          ],
+          pob: "No verificado"
+        },
+        atlas: "No verificado.",
+        tips: [
+          "Si Raging Spirits no aparece al lanzar Volcano, abre el panel de habilidades y haz clic derecho sobre su icono para activar el aura.",
+          "En mapas tempranos prioriza mejorar primero la Pechera y el Casco para disparar tu Escudo de Energía.",
+          "Usa los Fluxes elementales para reequilibrar resistencias sin tener que rehacer todo el equipo."
+        ],
+        popularity: "2,6 % del ladder en poe.ninja (2.706 personajes en Conquerors of Wraeclast el 12 dic 2026 — 9.ª ascendencia más jugada)."
+      },
+      {
+        id: "b6",
+        name: "Poisonburst Arrow Pathfinder",
+        cls: "Ranger",
+        ascendancy: "Pathfinder",
+        initials: "PF",
+        version: "1.0 (Conquerors of Wraeclast)",
+        tier: "Tier A (Maxroll)",
+        difficulty: "Media",
+        budget: "Bajo",
+        excels: "Velocidad extrema en mapas y farmeo eficiente",
+        source: "Maxroll.gg",
+        author: "Crouching_Tuna",
+        guideDate: "11 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/poisonburst-arrow-pathfinder",
+        summary: "Una de las limpiadoras de mapas más rápidas de Path of Exile 2 1.0. Empiezas la campaña con combos de rayo, pasas a Gas Arrow tras tu primera prueba de ascendencia y acabas arrasando mapas con Poisonburst Arrow propagando venenos y explosiones de Herald of Plague.",
+        pros: [
+          "Velocidad de limpieza y movimiento de élite (puedes esprintar sin sufrir Heavy Stun).",
+          "Proliferación de veneno y explosiones por porcentaje de vida máxima con Bursting Plague.",
+          "Escala muy bien en defensa elemental en la 1.0 gracias a Sustainable Practices (60 % de Evasión a reducción elemental)."
+        ],
+        cons: [
+          "Problemas serios de maná si no resuelves la recuperación por baja en joya/carcaj.",
+          "Exige atributos altos hacia el final del Acto 3.",
+          "Requiere entender bien el escalado del veneno (se basa en el golpe físico/caos inicial, salvo con Plaguefinger)."
+        ],
+        variants: [
+          { stage: "Acto 1 (Rayo)", detail: "Lightning Rod + Lightning Arrow + Frost Bomb; Stormcaller Arrow al conseguir Herald of Thunder." },
+          { stage: "Tras 1.ª Prueba (Gas Arrow)", detail: "Con Overwhelming Toxicity cambias a Gas Arrow (+ Scattershot) y detonas nubes con Toxic Growth." },
+          { stage: "Mapas y Endgame", detail: "Transición a Poisonburst Arrow + Bursting Plague + Herald of Plague en cuanto tengas buen arco y carcaj." }
+        ],
+        skills: [
+          { name: "Poisonburst Arrow", role: "Limpieza principal en mapas", attr: "DES", supports: ["Bursting Plague", "Resto: No verificado"] },
+          { name: "Gas Arrow", role: "Daño principal tras 1.ª Prueba", attr: "DES", supports: ["Scattershot", "Resto: No verificado"] },
+          { name: "Toxic Growth", role: "Detonar vainas tóxicas en jefes/raros", attr: "DES", supports: ["No verificado"] },
+          { name: "Lightning Arrow / Lightning Rod", role: "Leveo rápido en Acto 1", attr: "DES", supports: ["No verificado"] }
+        ],
+        spirit: [
+          "Herald of Plague (esencial para propagar venenos y encadenar explosiones).",
+          "Herald of Thunder (solo en la fase de leveo de Acto 1)."
+        ],
+        leveling: [
+          "Acto 1: combo de Lightning Rod + Lightning Arrow y Frost Bomb en jefes; suma Herald of Thunder + Stormcaller Arrow si te conviene.",
+          "Tras completar la 1.ª Trial of the Sekhemas: elige Overwhelming Toxicity, reasigna pasivos a veneno/físico y cambia a Gas Arrow + Scattershot + Toxic Growth.",
+          "Cuando consigas un arco y carcaj decentes, cambia a Poisonburst Arrow + Bursting Plague + Herald of Plague para limpiar sin necesitar Toxic Growth."
+        ],
+        rotation: {
+          clear: "Dispara Poisonburst Arrow sobre los packs: las flechas explotan envenenando en área y Herald of Plague + Bursting Plague encadenan muertes hacia los raros.",
+          boss: "Durante la fase de Gas Arrow, cubre al jefe con nubes de gas y detónalas con Toxic Growth. Con Poisonburst Arrow en endgame, mantén el máximo de acumulaciones de veneno (rotación completa de debuffs endgame: No verificado)."
+        },
+        ascendancyOrder: [
+          "1.ª Prueba: Overwhelming Toxicity (duplica el límite de venenos que puedes aplicar; habilita el cambio a veneno).",
+          "Nodo defensivo clave en 1.0: Sustainable Practices (convierte el 60 % de la Evasión en reducción de daño elemental).",
+          "Nodos 3 y 4 exactos: No verificado."
+        ],
+        gear: {
+          priorities: [
+            "Arco y Carcaj: alto daño físico y caos base (aunque el DPS en pantalla parezca menor que un arco elemental), +Nivel a gemas de proyectil, velocidad de ataque y 'Gain % Damage as extra Chaos/Physical/Lightning'.",
+            "Armadura y Accesorios: Resistencias elementales al 75 %, Atributos altos (necesarios al final de Acto 3), Vida máxima y algo de regeneración de vida."
+          ],
+          uniques: "Ninguno obligatorio. Plaguefinger (guantes) permite que el daño elemental también contribuya a la magnitud del veneno.",
+          runesJewels: "Joya Sapphire básica con 'Recover 2% of Mana on Kill' (imprescindible junto a 'Gain Mana per Enemy Killed' en arco o carcaj para sostener el maná)."
+        },
+        passives: {
+          nodes: [
+            "No verificado (priorizar daño de arco/proyectil, magnitud de veneno, Evasión y velocidad de movimiento; evita nodos genéricos de '% increased Chaos Damage' porque no escalan un veneno originado por daño físico)."
+          ],
+          pob: "No verificado"
+        },
+        atlas: "No verificado.",
+        tips: [
+          "El veneno en PoE 2 escala a partir del daño del golpe que lo aplica: subir '% Chaos Damage' no mejora un veneno aplicado por un arco físico.",
+          "Revisa los mercaderes cada vez que subas de nivel (su inventario se refresca con tu nivel) para cazar arcos físicos fuertes.",
+          "No subestimes el gasto de maná de Gas Arrow: lleva siempre el mejor frasco de maná posible hasta conseguir tu joya Sapphire de maná por baja."
+        ],
+        popularity: "No verificado en el Top 10 de poe.ninja (12 dic 2026); Tier A en Maxroll."
+      },
+      {
+        id: "b7",
+        name: "Falling Thunder Martial Artist",
+        cls: "Monk",
+        ascendancy: "Martial Artist",
+        initials: "MA",
+        version: "1.0 (Conquerors of Wraeclast)",
+        tier: "Tier A (Maxroll)",
+        difficulty: "Media",
+        budget: "Bajo",
+        excels: "Limpieza en mapas abiertos y burst de rayo",
+        source: "Maxroll.gg",
+        author: "Equipo Maxroll",
+        guideDate: "11 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/falling-thunder-martial-artist-build-guide",
+        summary: "Monje ágil de rayo y hielo que genera Cargas de Poder (Power Charges) mediante Killing Palm, Devour, Siphoning Strike o Tempest Bell y las descarga con Falling Thunder para barrer pantallas enteras.",
+        pros: [
+          "Limpieza espectacular en mapas abiertos al enlazar Falling Thunder con Nova Projectiles I.",
+          "Explosiones encadenadas muy fluidas combinando Herald of Ice y Herald of Thunder.",
+          "Escalado flexible: basta cambiar una gema de soporte (Nova Projectiles I ↔ Fist of War II) para pasar de mapas a jefes."
+        ],
+        cons: [
+          "Rotación más activa que otras starters: depende de mantener el motor de Cargas de Poder.",
+          "La versión de endgame con Whirling Assault requiere Ailith's Chimes y guantes de Power Charge on Critical para ir completamente fluida.",
+          "Cuerpo a cuerpo/media distancia que exige buena gestión defensiva."
+        ],
+        variants: [
+          { stage: "Campaña Acto 1", detail: "Entangle + Killing Palm para generar Power Charges y gastarlas con Falling Thunder; Frozen Locus + Wind Blast para packs." },
+          { stage: "Campaña Acto 2–6", detail: "Bucle de Hollow Focus + Devour + Rend + Storm Wave + Siphoning Strike → Falling Thunder." },
+          { stage: "Endgame", detail: "Motor de Combo con Tempest Bell, Whirling Assault, Ailith's Chimes y Charged Staff alternando con Falling Thunder." }
+        ],
+        skills: [
+          { name: "Falling Thunder", role: "Habilidad principal de descarga", attr: "DES / INT", supports: ["Elemental Armament I (Acto 1)", "Nova Projectiles I (mapas) o Fist of War II (jefes, +35 % más daño)"] },
+          { name: "Storm Wave / Wind Blast", role: "Aplicar Shock y detonar Frozen Locus", attr: "DES / INT", supports: ["Rage I", "Rapid Attacks I"] },
+          { name: "Siphoning Strike", role: "Consumir Shock para ganar Power Charge", attr: "DES / INT", supports: ["No verificado"] },
+          { name: "Killing Palm / Devour / Rend", role: "Cargas de Poder y bufo de daño de rayo", attr: "DES / INT", supports: ["No verificado"] },
+          { name: "Whirling Assault / Tempest Bell / Charged Staff", role: "Motor de Combo y Power Charges en endgame", attr: "DES / INT", supports: ["Ailith's Chimes (requerido en endgame)"] }
+        ],
+        spirit: [
+          "Herald of Ice (Acto 1 tras The King in the Mists; explosiones de hielo al limpiar).",
+          "Herald of Thunder (Acto 3 tras Ignagduk; rayos extra al matar enemigos electrocutados)."
+        ],
+        leveling: [
+          "Acto 1: corta Killing Palm (Renly) y Entangle (pestaña Primal, cofre de Clearfell). Soporta Falling Thunder con Elemental Armament I.",
+          "Añade Frost Bomb (pestaña Elemental) y Frozen Locus (retira Entangle). Con gemas nv. 3 corta Wing Blast y Wind Blast (+ Rage I y Rapid Attacks I).",
+          "Tras The King in the Mists activa Herald of Ice. En Acto 3–4 usa tu segundo Lesser Jeweller's Orb en Storm Wave y activa Herald of Thunder tras Ignagduk."
+        ],
+        rotation: {
+          clear: "En campaña: Frozen Locus sobre packs y detónalo con Wind Blast/Storm Wave, usa Devour para Power Charges y limpia con Falling Thunder. En endgame: activa Charged Staff (iniciando con Tempest Bell si aún no tienes guantes de crítico) y alterna Whirling Assault + Falling Thunder.",
+          boss: "Acto 2+: usa Devour en las campanas de Hollow Focus → Rend → Storm Wave hasta aplicar Shock → Siphoning Strike para robar el Shock y ganar Power Charge → Falling Thunder (vuelve a aplicar Shock y repite el bucle). En endgame: Tempest Bell sobre el jefe + Whirling Assault → Falling Thunder con cargas máximas."
+        },
+        ascendancyOrder: [
+          "Nodo verificado clave: Martial Master (permite que Charged Staff y Herald of Ice generen puntos de Combo pasivamente con Whirling Assault).",
+          "Orden completo de las 4 pruebas: No verificado."
+        ],
+        gear: {
+          priorities: [
+            "Arma (Quarterstaff): alto DPS físico/elemental y probabilidad de crítico.",
+            "Guantes y Amuleto: +Nivel a todas las habilidades cuerpo a cuerpo y daño elemental plano a ataques.",
+            "Anillos: daño elemental plano a ataques + Vida y Resistencias.",
+            "Armadura: Evasión, Escudo de Energía y Resistencias al 75 %."
+          ],
+          uniques: "Ailith's Chimes (soporte/pieza clave en endgame) y guantes con Power Charge on Critical para automatizar la limpieza.",
+          runesJewels: "Greater Iron Runes en el Quarterstaff (endgame)."
+        },
+        passives: {
+          nodes: [
+            "No verificado (priorizar daño de rayo/elemental, Cargas de Poder, velocidad de ataque, crítico y Evasión/ES)."
+          ],
+          pob: "No verificado"
+        },
+        atlas: "No verificado (brilla especialmente en mapas de trazado abierto donde Nova Projectiles cubre toda la pantalla).",
+        tips: [
+          "En jefes duros, cambia Nova Projectiles I por Fist of War II en Falling Thunder para ganar un 35 % más de daño directo.",
+          "Genera Cargas de Poder con Killing Palm o Devour antes de iniciar peleas difíciles.",
+          "No olvides activar Herald of Thunder haciendo clic derecho en su icono en la pestaña de gemas."
+        ],
+        popularity: "2,0 % del ladder en poe.ninja (2.138 personajes en Conquerors of Wraeclast el 12 dic 2026 — 10.ª ascendencia más jugada)."
+      },
+      {
+        id: "b8",
+        name: "Disciple of Varashta Plant",
+        cls: "Sorceress",
+        ascendancy: "Disciple of Varashta",
+        initials: "DV",
+        version: "1.0 (Conquerors of Wraeclast)",
+        tier: "Tier S HC / B SC",
+        difficulty: "Media",
+        budget: "Bajo",
+        excels: "Supervivencia extrema (HC/jefes) y cobertura total",
+        source: "Maxroll.gg",
+        author: "goratha",
+        guideDate: "13 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/disciple-of-varashta-plant-build-guide",
+        summary: "La ascendencia más tanque de la 1.0 combinada con magia de plantas físicas (Entangle y Thrashing Vines) y Djinns aliados. Entangle apunta automáticamente incluso fuera de pantalla mientras tu Escudo de Energía con Chaos Inoculation te permite aguantar casi cualquier contenido.",
+        pros: [
+          "Supervivencia de Tier S (la mejor opción para Hardcore): Escudo de Energía masivo, recarga ultrarrápida y mitigación física basada en ES.",
+          "Cobertura automática enorme: Entangle y Thunderstorm limpian toda la pantalla sin apuntar fino.",
+          "Puede equipar Bastón y Foco a la vez gracias a Instruments of Power."
+        ],
+        cons: [
+          "El daño base de la ascendencia se ajustó en la 1.0, por lo que en endgame tardío depende mucho de acumular '+Nivel a hechizos'.",
+          "El consumo de maná al optimizar equipo exige Mana Remnants y/o soporte Efficiency II.",
+          "La rotación de jefes tiene varios botones (Sigil of Power, comando de Kelari, plantas y Thunderstorm)."
+        ],
+        variants: [
+          { stage: "Campaña temprana", detail: "Contagion + Essence Drain + Entangle para avanzar con comodidad." },
+          { stage: "Campaña avanzada / Mapas", detail: "Entangle + Thrashing Vines + Thunderstorm + comandos de Djinn (Ruzhan y Kelari) con Bastón + Foco." },
+          { stage: "Endgame (CI)", detail: "Transición a Chaos Inoculation al completar la 4.ª prueba (Sacred Rituals) con Escudo de Energía puro." }
+        ],
+        skills: [
+          { name: "Entangle", role: "Limpieza automática de pantalla", attr: "INT", supports: ["No verificado"] },
+          { name: "Thrashing Vines", role: "Daño persistente a jefes", attr: "INT", supports: ["Efficiency II (si falta maná)", "Resto: No verificado"] },
+          { name: "Thunderstorm", role: "Regar plantas, aplicar Shock y generar Mana Remnants", attr: "INT", supports: ["Shock (soporte de electrocución)", "Resto: No verificado"] },
+          { name: "Kelari's Brutality (Comando Djinn)", role: "Aplicar Critical Weakness y activar Unholy Might", attr: "INT", supports: ["Kurgal's Leash (Lineage)"] },
+          { name: "Sigil of Power (Weapon Set II)", role: "Bufo de daño en jefes", attr: "INT", supports: ["No verificado"] }
+        ],
+        spirit: [
+          "Mana Remnants (fundamental en endgame para sostener el coste de maná generando restos al aplicar Shock con Thunderstorm)."
+        ],
+        leveling: [
+          "Empieza la campaña combinando Contagion, Essence Drain y Entangle.",
+          "Revisa mercaderes buscando siempre +Nivel a hechizos físicos (+Physical Spell Skill Gems) o +Spell Skill Gems en bastón, varita, foco y amuleto.",
+          "Al desbloquear la 2.ª prueba (Instruments of Power), equipa un Bastón junto a un Foco y coloca un bastón de Sigil of Power en el Weapon Set II."
+        ],
+        rotation: {
+          clear: "Lanza Entangle y Thunderstorm ('riega' tus plantas) para barrer la pantalla e incluso enemigos fuera de vista mientras Ruzhan ataca pasivamente.",
+          boss: "Coloca Sigil of Power antes de activar al jefe → usa el comando Kelari's Brutality para acumular Critical Weakness y Unholy Might → lanza varias veces Entangle → mantén Thrashing Vines siempre activo → riega con Thunderstorm."
+        },
+        ascendancyOrder: [
+          "1.ª Prueba: Barya of Ruzhan y Barya of Kelari (sin nodos de viaje: coges dos Djinns de golpe; Ruzhan ataca solo y Kelari aplica Critical Weakness).",
+          "2.ª Prueba: Instruments of Power (permite llevar un Bastón y un Foco simultáneamente).",
+          "3.ª Prueba: The Fourth Teaching (recarga de Escudo de Energía mucho más rápida, especialmente cuando estás bajo de ES).",
+          "4.ª Prueba: Sacred Rituals (mitigación física basada en tu ES actual; momento ideal para cambiar a Chaos Inoculation)."
+        ],
+        gear: {
+          priorities: [
+            "Bastón, Foco y Amuleto: '+Nivel a hechizos físicos / de hechizo' es tu fuente #1 de daño; velocidad de lanzamiento como gran mejora de comodidad.",
+            "Weapon Set II: bastón con Sigil of Power + 'Damage Gain as Lightning' para asegurar Shock con Thunderstorm.",
+            "Armadura: Armadura/ES en campaña y máximo Escudo de Energía puro en endgame para Chaos Inoculation + Resistencias al 75 %."
+          ],
+          uniques: "Bushwhack (excelente único temprano para añadir Pin) y Effigy of Cruelty en el intercambio de armas.",
+          runesJewels: "Aumento de casco Amanamu's Gaze (limpia estados alterados dañinos al usar un Comando de Djinn)."
+        },
+        passives: {
+          nodes: [
+            "Chaos Inoculation (al llegar a la 4.ª prueba de ascendencia).",
+            "Resto de nodos del árbol: No verificado (priorizar Escudo de Energía, recarga de ES, daño físico de hechizos y velocidad de lanzamiento)."
+          ],
+          pob: "No verificado"
+        },
+        atlas: "No verificado.",
+        tips: [
+          "No subestimes el swap de Weapon Set II con Sigil of Power: añade una cantidad enorme de daño en jefes de mapa y pinnacle.",
+          "Si tienes problemas de maná al optimizar el equipo, enlaza Efficiency II en Thrashing Vines y asegúrate de aplicar Shock con Thunderstorm para disparar Mana Remnants.",
+          "Espera a tener The Fourth Teaching y buen Escudo de Energía antes de activar Chaos Inoculation."
+        ],
+        popularity: "No verificado en el Top 10 de poe.ninja (12 dic 2026); Tier S en Hardcore."
+      },
+      {
+        id: "b9",
+        name: "Walking Calamity Shaman (Bear Druid)",
+        cls: "Druid",
+        ascendancy: "Shaman",
+        initials: "SH",
+        version: "1.0 (Conquerors of Wraeclast)",
+        tier: "Top Tanky Starter",
+        difficulty: "Media",
+        budget: "Medio",
+        excels: "Limpieza caminando, tanque extremo y jefes",
+        source: "Maxroll.gg / ConquestCapped",
+        author: "cptngarbage & Dmitro",
+        guideDate: "11–12 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/walking-calamity-shaman-build-guide",
+        summary: "Conviértete en un Oso de destrucción masiva: acumulas Rage con Ferocious Roar y activas Walking Calamity para invocar una lluvia de meteoros de más de 20–25 segundos a tu alrededor mientras caminas por el mapa y Herald of Ice hace estallar los packs.",
+        pros: [
+          "Extremadamente resistente: convierte hasta el 65 % del daño físico recibido en elemental y lo mitiga con Armadura + adaptaciones.",
+          "Estilo comodísimo al mapear: los meteoros limpian mientras te mueves.",
+          "Buen daño a un solo objetivo con Rampage y Furious Slam."
+        ],
+        cons: [
+          "Varios bufos y Rage que gestionar cada ~30 segundos.",
+          "Problemas de maná al principio (se alivian con Mana Leech en Maul).",
+          "Sus únicos defensivos óptimos (Cloak of Flame corrupta, Goregirdle, Defiance of Destiny) son caros en liga temprana."
+        ],
+        variants: [
+          { stage: "Campaña", detail: "Forma de Oso con Maul, Furious Slam, Ferocious Roar y Shockwave Totem, priorizando Armadura plana y actualizando el Talismán cada 10 niveles." },
+          { stage: "Endgame temprano", detail: "Walking Calamity + Herald of Ice (ideal con anillo Polcirkeln para shatter) + piezas raras de alta Armadura con 'Armadura aplica a daño elemental'." },
+          { stage: "Endgame avanzado", detail: "Combo defensivo Cloak of Flame (>50 % físico tomado como fuego) + Goregirdle + Avatar of Evolution, y opcionalmente Defiance of Destiny." }
+        ],
+        skills: [
+          { name: "Walking Calamity", role: "Lluvia de meteoros de 20–25 s", attr: "FUE / INT", supports: ["No verificado"] },
+          { name: "Ferocious Roar", role: "Generar Rage y Glory", attr: "FUE / INT", supports: ["Tireless (ahorra ataques potenciados)"] },
+          { name: "Rampage / Furious Slam", role: "Daño fuerte a raros y jefes", attr: "FUE / INT", supports: ["Cold Attunement (añade frío para shatters de Herald of Ice)"] },
+          { name: "Maul", role: "Generador de Rage y sustento", attr: "FUE / INT", supports: ["Rage III", "Cold Attunement", "Mana Leech (si falta maná)"] },
+          { name: "Lunar Assault / Savage Fury / Pounce", role: "Procs, bufo y movilidad", attr: "FUE / INT", supports: ["Bhatair's Vengeance (en Lunar Assault)"] }
+        ],
+        spirit: [
+          "Herald of Ice (con soporte Embitter para convertir daño extra en frío y encadenar explosiones).",
+          "Savage Fury y otros heraldos/reservas (Sacred Flow te da +40 Spirit por hueco de Charm vacío)."
+        ],
+        leveling: [
+          "Equipa un Talismán animal y renuévalo cada ~10 niveles (apuesta oro en mercaderes si hace falta).",
+          "Sube usando Maul (para cargar Rage) + Furious Slam + Shockwave Totem + Volcano/Frost Bomb.",
+          "Al desbloquear Sacred Flow en la 2.ª prueba, quítate los Charms necesarios para reservar tus habilidades de Spirit."
+        ],
+        rotation: {
+          clear: "Genera Rage con Ferocious Roar (y Glory al máximo de Rage) → activa Walking Calamity → camina por el mapa mientras los meteoros y Herald of Ice encadenan explosiones. Refresca Savage Fury cada ~30 s.",
+          boss: "Mantén Walking Calamity y Savage Fury activos, golpea con Rampage y Furious Slam, y usa Maul para rellenar Rage cuando baje."
+        },
+        ascendancyOrder: [
+          "1.ª Prueba: Reactive Growth (te adaptas al elemento de cada golpe y recibes 10 % menos daño elemental).",
+          "2.ª Prueba: Sacred Flow (+40 Spirit por hueco de Charm vacío para activar tus reservas antes; alternativa temporal: Turning of the Seasons).",
+          "3.ª Prueba: Avatar of Evolution (15 % del daño físico tomado como elemental —5 % de cada elemento— y duplica tus adaptaciones).",
+          "4.ª Prueba: Wisdom of the Maji (añade modificadores extra de Druida / Bonded a tus runas e ídolos)."
+        ],
+        gear: {
+          priorities: [
+            "Talismán: +Nivel a habilidades de ataque/cuerpo a cuerpo, 'Gain extra damage as Physical', implícito de Rage y velocidad de ataque.",
+            "Casco, Guantes y Botas: Armadura alta + '% de Armadura también aplica a daño Elemental' (y a Caos en el casco), +Melee Skills en guantes, hasta 35 % velocidad en botas.",
+            "Anillos y Guantes: algo de daño plano de frío para activar congelación/chill con Herald of Ice."
+          ],
+          uniques: "Cloak of Flame (corrupta a >50 % físico como fuego) + Goregirdle (NUNCA uses Goregirdle con pechera rara), Polcirkeln (hace explotar enemigos enfriados con Herald of Ice), Defiance of Destiny (opcional, caro).",
+          runesJewels: "Joya Heart of the Well con daño ganado como frío extra; runas temporales para atributos/resistencias que además ganan efectos Bonded con Wisdom of the Maji."
+        },
+        passives: {
+          nodes: [
+            "No verificado (priorizar Armadura, Vida, regeneración de vida, Rage máximo, daño de forma de Oso y área de efecto)."
+          ],
+          pob: "No verificado"
+        },
+        atlas: "No verificado.",
+        tips: [
+          "Regla de oro de supervivencia: nunca equipes Goregirdle sin llevar Cloak of Flame.",
+          "Lleva un frasco de vida con recuperación instantánea y capea la resistencia al Caos para mitigar sangrados y venenos que atraviesan la Armadura.",
+          "Si te quedas seco de maná en campaña, pon el soporte Mana Leech en Maul y problema resuelto."
+        ],
+        popularity: "No verificado en el Top 10 de poe.ninja (12 dic 2026)."
+      }
+    ];
+
+    function makeCoverSVG(build) {
+      const t = CLASS_THEME[build.cls] || { c1: "#333", c2: "#111", accent: "#d9aa4e" };
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="bg-${build.id}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${t.c1}"/>
+              <stop offset="100%" stop-color="${t.c2}"/>
+            </linearGradient>
+            <radialGradient id="glow-${build.id}" cx="78%" cy="35%" r="55%">
+              <stop offset="0%" stop-color="${t.accent}" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="${t.accent}" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="640" height="280" fill="url(#bg-${build.id})"/>
+          <rect width="640" height="280" fill="url(#glow-${build.id})"/>
+          <g opacity="0.18" stroke="${t.accent}" fill="none" stroke-width="2">
+            <circle cx="515" cy="140" r="102"/>
+            <circle cx="515" cy="140" r="78" stroke-dasharray="6 6"/>
+            <polygon points="515,48 595,140 515,232 435,140"/>
+          </g>
+          <text x="515" y="160" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="66" font-weight="800" fill="${t.accent}" opacity="0.92">${build.initials}</text>
+          <text x="34" y="64" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="18" font-weight="700" letter-spacing="2.2" fill="${t.accent}">${build.cls.toUpperCase()} · ${build.ascendancy.toUpperCase()}</text>
+          <text x="34" y="122" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="30" font-weight="800" fill="#ffffff">${escapeXml(build.name.length > 30 ? build.name.slice(0, 29) + "…" : build.name)}</text>
+          <rect x="34" y="152" width="164" height="32" rx="16" fill="#000000" fill-opacity="0.34" stroke="${t.accent}" stroke-opacity="0.5"/>
+          <text x="116" y="173" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="14" font-weight="700" fill="#f5f5f4">${escapeXml(build.tier)}</text>
+          <text x="34" y="236" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="15" fill="#e7e5e4" opacity="0.82">Ilustración SVG original · PoE 2 v1.0</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.trim());
+    }
+
+    function escapeXml(str) {
+      return String(str).replace(/[<>&'"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" }[c]));
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    const listView = document.getElementById("list-view");
+    const detailView = document.getElementById("detail-view");
+    const grid = document.getElementById("builds-grid");
+    const searchEl = document.getElementById("search");
+    const classEl = document.getElementById("filter-class");
+    const diffEl = document.getElementById("filter-difficulty");
+    const budgetEl = document.getElementById("filter-budget");
+    const countEl = document.getElementById("results-count");
+    const resetBtn = document.getElementById("reset-filters");
+
+    // Poblar filtro de clases
+    [...new Set(BUILDS.map(b => b.cls))].sort().forEach(cls => {
+      const opt = document.createElement("option");
+      opt.value = cls;
+      opt.textContent = cls;
+      classEl.appendChild(opt);
+    });
+
+    function renderList() {
+      const q = searchEl.value.trim().toLowerCase();
+      const cls = classEl.value;
+      const diff = diffEl.value;
+      const budget = budgetEl.value;
+
+      const hasFilters = Boolean(q || cls || diff || budget);
+      resetBtn.classList.toggle("hidden", !hasFilters);
+
+      const filtered = BUILDS.filter(b => {
+        if (cls && b.cls !== cls) return false;
+        if (diff && b.difficulty !== diff) return false;
+        if (budget && b.budget !== budget) return false;
+        if (!q) return true;
+        const haystack = [
+          b.name, b.cls, b.ascendancy, b.summary, b.excels,
+          ...b.skills.map(s => s.name + " " + s.supports.join(" ")),
+          ...b.spirit
+        ].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+
+      countEl.textContent = `Mostrando ${filtered.length} de ${BUILDS.length} builds`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty">No hay builds que coincidan con tu búsqueda. Prueba a limpiar los filtros.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(b => `
+        <a class="card" href="#${b.id}">
+          <img class="card-cover" src="${makeCoverSVG(b)}" alt="${escapeHtml(b.name)}" loading="lazy" />
+          <div class="card-body">
+            <h2 class="card-title">${escapeHtml(b.name)}</h2>
+            <p class="card-sub">${escapeHtml(b.cls)} · ${escapeHtml(b.ascendancy)} · ${escapeHtml(b.source)}</p>
+            <div class="badges">
+              <span class="badge accent">${escapeHtml(b.tier)}</span>
+              <span class="badge">Dif.: ${escapeHtml(b.difficulty)}</span>
+              <span class="badge">Presup.: ${escapeHtml(b.budget)}</span>
+            </div>
+            <p class="card-summary">${escapeHtml(b.summary)}</p>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    function renderDetail(build) {
+      detailView.innerHTML = `
+        <div class="back-bar">
+          <button class="back-btn" id="btn-back" type="button">← Volver a la lista</button>
+          <button class="toggle-all-btn" id="btn-toggle-all" type="button">Abrir / cerrar todo</button>
+        </div>
+
+        <article class="hero">
+          <img class="hero-cover" src="${makeCoverSVG(build)}" alt="${escapeHtml(build.name)}" />
+          <div class="hero-content">
+            <h2>${escapeHtml(build.name)}</h2>
+            <div class="badges">
+              <span class="badge accent">${escapeHtml(build.cls)} · ${escapeHtml(build.ascendancy)}</span>
+              <span class="badge">${escapeHtml(build.version)}</span>
+              <span class="badge">${escapeHtml(build.tier)}</span>
+            </div>
+            <div class="meta-grid">
+              <div class="meta-box"><small>Dificultad</small><strong>${escapeHtml(build.difficulty)}</strong></div>
+              <div class="meta-box"><small>Presupuesto</small><strong>${escapeHtml(build.budget)}</strong></div>
+              <div class="meta-box"><small>Destaca en</small><strong>${escapeHtml(build.excels)}</strong></div>
+              <div class="meta-box"><small>Actualizada</small><strong>${escapeHtml(build.guideDate)}</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <details class="section" open>
+          <summary>2. Resumen y cómo se juega</summary>
+          <div class="section-body"><p>${escapeHtml(build.summary)}</p></div>
+        </details>
+
+        <details class="section" open>
+          <summary>3. Fortalezas y debilidades</summary>
+          <div class="section-body">
+            <div class="pros-cons">
+              <div class="box-pros">
+                <h4>Fortalezas</h4>
+                <ul>${build.pros.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
+              </div>
+              <div class="box-cons">
+                <h4>Debilidades</h4>
+                <ul>${build.cons.map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="section">
+          <summary>4. Variantes (campaña, endgame temprano y endgame)</summary>
+          <div class="section-body">
+            ${build.variants.map(v => `<div class="kv-item"><strong>${escapeHtml(v.stage)}</strong>${escapeHtml(v.detail)}</div>`).join("")}
+          </div>
+        </details>
+
+        <details class="section" open>
+          <summary>5. Habilidades y soportes (orden de prioridad)</summary>
+          <div class="section-body">
+            ${build.skills.map(s => `
+              <div class="skill-card">
+                <div class="skill-head">
+                  <span class="skill-name">${escapeHtml(s.name)}</span>
+                  <span class="skill-attr">Atributos: ${escapeHtml(s.attr)}</span>
+                </div>
+                <div style="font-size:0.84rem;color:var(--text-muted)">${escapeHtml(s.role)}</div>
+                <div class="supports-list">
+                  ${s.supports.map(sup => `<span class="support-pill">${escapeHtml(sup)}</span>`).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </details>
+
+        <details class="section">
+          <summary>6. Gemas de espíritu (auras y reservas)</summary>
+          <div class="section-body">
+            <ul>${build.spirit.map(sp => `<li>${escapeHtml(sp)}</li>`).join("")}</ul>
+          </div>
+        </details>
+
+        <details class="section">
+          <summary>7. Progresión de nivel</summary>
+          <div class="section-body">
+            <ol>${build.leveling.map(step => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
+          </div>
+        </details>
+
+        <details class="section">
+          <summary>8. Rotación de limpieza y de jefes</summary>
+          <div class="section-body">
+            <div class="kv-item"><strong>Limpieza de mapas</strong>${escapeHtml(build.rotation.clear)}</div>
+            <div class="kv-item"><strong>Jefes y raros duros</strong>${escapeHtml(build.rotation.boss)}</div>
+          </div>
+        </details>
+
+        <details class="section">
+          <summary>9. Orden de ascendencia</summary>
+          <div class="section-body">
+            <ol>${build.ascendancyOrder.map(a => `<li>${escapeHtml(a)}</li>`).join("")}</ol>
+          </div>
+        </details>
+
+        <details class="section">
+          <summary>10. Equipo, únicos, runas y joyas</summary>
+          <div class="section-body">
+            <div class="kv-item">
+              <strong>Prioridad de estadísticas por pieza</strong>
+              <ul>${build.gear.priorities.map(g => `<li>${escapeHtml(g)}</li>`).join("")}</ul>
+            </div>
+            <div class="kv-item"><strong>Objetos únicos recomendados</strong>${escapeHtml(build.gear.uniques)}</div>
+            <div class="kv-item"><strong>Runas, joyas e instills</strong>${escapeHtml(build.gear.runesJewels)}</div>
+          </div>
+        </details>
+
+        <details class="section">
+          <summary>11. Árbol de pasivos y Path of Building</summary>
+          <div class="section-body">
+            <ul>${build.passives.nodes.map(n => `<li>${escapeHtml(n)}</li>`).join("")}</ul>
+            <p><strong>Enlace / código PoB:</strong> <span class="badge unverified">${escapeHtml(build.passives.pob)}</span></p>
+          </div>
+        </details>
+
+        <details class="section">
+          <summary>12. Árbol del Atlas y consejos de endgame</summary>
+          <div class="section-body"><p>${escapeHtml(build.atlas)}</p></div>
+        </details>
+
+        <details class="section">
+          <summary>13. Consejos y errores comunes</summary>
+          <div class="section-body">
+            <ul>${build.tips.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+          </div>
+        </details>
+
+        <details class="section">
+          <summary>14. Popularidad en el ladder (poe.ninja)</summary>
+          <div class="section-body"><p>${escapeHtml(build.popularity)}</p></div>
+        </details>
+
+        <footer class="credit-footer">
+          <span>Fuente: <strong>${escapeHtml(build.source)}</strong> · Autor: <strong>${escapeHtml(build.author)}</strong> · Guía del ${escapeHtml(build.guideDate)} (${escapeHtml(build.version)})</span>
+          <a href="${escapeHtml(build.sourceUrl)}" target="_blank" rel="noopener noreferrer">Guía original ↗</a>
+        </footer>
+      `;
+
+      document.getElementById("btn-back").addEventListener("click", () => {
+        if (location.hash) location.hash = "";
+        else route();
+      });
+
+      document.getElementById("btn-toggle-all").addEventListener("click", () => {
+        const boxes = [...detailView.querySelectorAll("details.section")];
+        const shouldOpen = boxes.some(d => !d.open);
+        boxes.forEach(d => d.open = shouldOpen);
+      });
+    }
+
+    function route() {
+      const hash = location.hash.replace("#", "");
+      const build = BUILDS.find(b => b.id === hash);
+      if (build) {
+        renderDetail(build);
+        listView.classList.add("hidden");
+        detailView.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "instant" });
+      } else {
+        detailView.classList.add("hidden");
+        listView.classList.remove("hidden");
+      }
+    }
+
+    searchEl.addEventListener("input", renderList);
+    classEl.addEventListener("change", renderList);
+    diffEl.addEventListener("change", renderList);
+    budgetEl.addEventListener("change", renderList);
+    resetBtn.addEventListener("click", () => {
+      searchEl.value = "";
+      classEl.value = "";
+      diffEl.value = "";
+      budgetEl.value = "";
+      renderList();
+    });
+
+    window.addEventListener("hashchange", route);
+
+    // Registro opcional de Service Worker si se añade sw.js junto a index.html en GitHub Pages
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    renderList();
+    route();
+  </script>
+</body>
+</html>
