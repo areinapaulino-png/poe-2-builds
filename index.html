@@ -1244,7 +1244,9 @@
       opt.textContent = cls;
       classEl.appendChild(opt);
     });
-
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
     function renderList() {
       const q = searchEl.value.trim().toLowerCase();
       const cls = classEl.value;
