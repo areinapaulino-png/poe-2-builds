@@ -11,10 +11,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="PoE2 Tracker" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='45%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%233d1010'/%3E%3Cstop offset='100%25' stop-color='%230c0908'/%3E%3C/radialGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f6d98e'/%3E%3Cstop offset='50%25' stop-color='%23c89b3c'/%3E%3Cstop offset='100%25' stop-color='%2378531a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='36' fill='url(%23bg)'/%3E%3Cpolygon points='90,16 152,52 152,128 90,164 28,128 28,52' fill='none' stroke='url(%23gold)' stroke-width='6'/%3E%3Ctext x='90' y='114' text-anchor='middle' font-family='Georgia,serif' font-size='78' font-weight='700' fill='url(%23gold)'%3EII%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="Path_of_Exile_2_Logo.png" />
 
   <!-- Manifest embebido -->
-  <link rel="manifest" href='data:application/manifest+json,{"name":"Path of Exile 2 Tracker de Builds","short_name":"PoE2 Tracker","description":"Guías League Starter de Path of Exile 2 v1.0 Conquerors of Wraeclast","start_url":"./","display":"standalone","background_color":"#0b0908","theme_color":"#0b0908","lang":"es","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 rx=%27100%27 fill=%27%23140b0a%27/%3E%3Cpolygon points=%27256,42 436,146 436,366 256,470 76,366 76,146%27 fill=%27none%27 stroke=%27%23c89b3c%27 stroke-width=%2718%27/%3E%3Ctext x=%27256%27 y=%27325%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-size=%27220%27 font-weight=%27700%27 fill=%27%23e7c676%27%3EII%3C/text%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml","purpose":"any maskable"}]}' />
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Path of Exile 2 Tracker de Builds","short_name":"PoE2 Tracker","description":"Guías League Starter de Path of Exile 2 v1.0 Conquerors of Wraeclast","start_url":"./","display":"standalone","background_color":"#0b0908","theme_color":"#0b0908","lang":"es","icons":[{"src":"Path_of_Exile_2_Logo.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}' />
 
   <style>
     :root {
@@ -68,7 +68,7 @@
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-gold);
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.7), inset 0 -1px 0 rgba(245, 214, 139, 0.12);
-      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
     }
 
     .topbar-inner {
@@ -88,10 +88,11 @@
     }
 
     .poe-emblem {
-      width: 44px;
-      height: 44px;
+      height: 52px;
+      width: auto;
       flex-shrink: 0;
-      filter: drop-shadow(0 2px 8px rgba(200, 155, 60, 0.35));
+      object-fit: contain;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
     }
 
     .brand {
@@ -136,7 +137,7 @@
     @media (max-width: 520px) {
       .brand h1 { font-size: 1.02rem; }
       .brand span { font-size: 0.68rem; }
-      .poe-emblem { width: 38px; height: 38px; }
+      .poe-emblem { height: 42px; width: auto; }
       .patch-pill { font-size: 0.66rem; padding: 5px 8px; }
     }
 
@@ -627,23 +628,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-wrap">
-        <!-- Icono SVG estilo Path of Exile 2 -->
-        <svg class="poe-emblem" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <radialGradient id="poeBg" cx="50%" cy="40%" r="60%">
-              <stop offset="0%" stop-color="#5c1414" />
-              <stop offset="100%" stop-color="#120c0a" />
-            </radialGradient>
-            <linearGradient id="poeGold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#fbe4a6" />
-              <stop offset="50%" stop-color="#c99738" />
-              <stop offset="100%" stop-color="#744e16" />
-            </linearGradient>
-          </defs>
-          <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="url(#poeBg)" stroke="url(#poeGold)" stroke-width="2.6" />
-          <polygon points="32,8 52.5,20 52.5,44 32,56 11.5,44 11.5,20" fill="none" stroke="#c99738" stroke-opacity="0.38" stroke-width="1" />
-          <text x="32" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-weight="700" fill="url(#poeGold)" letter-spacing="1">II</text>
-        </svg>
+        <img class="poe-emblem" src="Path_of_Exile_2_Logo.png" alt="Path of Exile 2" />
         <div class="brand">
           <h1>Path of Exile 2 Tracker de Builds</h1>
           <span>Conquerors of Wraeclast · 14 League Starters</span>
