@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Path of Exile 2 Tracker de Builds</title>
-  <meta name="description" content="Path of Exile 2 Tracker de Builds — Guía visual interactiva de las mejores League Starters para la versión 1.0" />
+  <meta name="description" content="Path of Exile 2 Tracker de Builds — Guía visual interactiva de las 20 mejores League Starters para la versión 1.0" />
   <meta name="theme-color" content="#0b0908" />
 
   <!-- Meta etiquetas PWA para iPhone (iOS Safari) -->
@@ -631,7 +631,7 @@
         <img class="poe-emblem" src="Path_of_Exile_2_Logo.png" alt="Path of Exile 2" />
         <div class="brand">
           <h1>Path of Exile 2 Tracker de Builds</h1>
-          <span>Conquerors of Wraeclast · 14 League Starters</span>
+          <span>Conquerors of Wraeclast · 20 League Starters</span>
         </div>
       </div>
       <span class="patch-pill">v1.0 · Dic 2026</span>
@@ -1272,6 +1272,296 @@
         atlas: "Breach, Legion, Mapas de pasillo",
         tips: ["Usa Ricochet para que las flechas reboten en espacios cerrados", "Usa Blink Arrow para reposicionarte"],
         popularity: "6,1 % en poe.ninja"
+      },
+      {
+        id: "b14",
+        name: "Boneshatter Titan",
+        cls: "Warrior",
+        ascendancy: "Titan",
+        tier: "Tier A",
+        difficulty: "Fácil",
+        budget: "Bajo",
+        excels: "Aturdimiento en cadena, campaña y jefes",
+        source: "Maxroll.gg",
+        author: "cptngarbage",
+        guideDate: "13 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/boneshatter-titan-leveling-guide",
+        summary: "Guerrero de golpes contundentes centrado en preparar aturdimientos pesados y detonar ondas de choque con Boneshatter. Se mantiene intacto y muy fiable en la 1.0 gracias a su enorme capacidad de control físico y resistencia.",
+        pros: ["Aturde a grupos enteros y frena ataques peligrosos de jefes", "Progresión muy sólida en campaña y SSF sin necesitar únicos", "Gran reserva de vida y armadura física"],
+        cons: ["Velocidad de ataque y limpieza más pausada que builds de proyectiles", "Requiere calcular bien el umbral de aturdimiento antes de detonar Boneshatter"],
+        variants: [
+          { stage: "Campaña", detail: "Leveo de Warrior preparando Stun con golpes básicos/slams y detonando con Boneshatter." },
+          { stage: "Endgame", detail: "No verificado (consultar sección endgame actualizada de cptngarbage en Maxroll)." }
+        ],
+        skills: [
+          { name: "Boneshatter", role: "Detonador principal de enemigos preparados para Stun", attr: "FUE", supports: ["No verificado"] },
+          { name: "Habilidades de preparación de Stun / Gritos", role: "Acumular aturdimiento en raros y jefes", attr: "FUE", supports: ["No verificado"] }
+        ],
+        spirit: ["No verificado"],
+        leveling: ["Sube con maza a dos manos buscando el mayor daño físico plano posible y activa Boneshatter sobre objetivos listos para aturdir."],
+        rotation: {
+          clear: "Golpea el pack para dejarlos listos para Stun y detona todo el grupo de un golpe con Boneshatter.",
+          boss: "Acumula aturdimiento con habilidades de impacto pesado y descarga Boneshatter en las ventanas de Stun."
+        },
+        ascendancyOrder: ["No verificado (priorizar nodos de Stun, daño físico y defensa de Titan)."],
+        gear: {
+          priorities: [
+            { slot: "Arma (Maza 2H)", stat: "Daño físico plano alto, % Daño físico, acumulación de Stun" },
+            { slot: "Armadura", stat: "Armadura alta, Vida máxima y Resistencias elementales al 75 %" }
+          ],
+          uniques: "Ninguno obligatorio. No verificado para endgame.",
+          runesJewels: "No verificado."
+        },
+        passives: ["No verificado (priorizar daño físico a dos manos, acumulación de aturdimiento, Vida y Armadura)."],
+        atlas: "No verificado.",
+        tips: ["No lances Boneshatter en vacío: asegúrate de que el enemigo tenga el indicador de listo para aturdir para disparar la onda expansiva.", "Renueva tu maza a dos manos cada pocos niveles en los mercaderes."],
+        popularity: "~5 % en los tres ladders top 1.000 en el lanzamiento de la 1.0."
+      },
+      {
+        id: "b15",
+        name: "Grenade Mercenary Tactician",
+        cls: "Mercenary",
+        ascendancy: "Tactician",
+        tier: "Tier A",
+        difficulty: "Fácil",
+        budget: "Bajo",
+        excels: "Daño explosivo a jefes, área y control con Pin",
+        source: "Maxroll.gg",
+        author: "ZIGGYD",
+        guideDate: "14 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/grenade-mercenary-leveling-guide",
+        summary: "Bombardeo constante de granadas que cubre pantallas enteras de explosiones, inmoviliza a todos los enemigos mediante Pin gracias a Tactician y escala una defensa masiva de Armadura y Deflexión.",
+        pros: ["Daño altísimo contra jefes y limpieza en área enorme", "Inmoviliza (Pin) a los enemigos con todo el daño de proyectiles desde Acto 3", "También puede jugarse como Witchhunter o Gemling Legionnaire"],
+        cons: ["Mucho brillo y saturación visual por las explosiones continuas", "En 1.0 las granadas consumen enfriamiento por cada disparo en secuencia"],
+        variants: [
+          { stage: "Campaña", detail: "Combinación de Flash, Oil, Gas y Explosive Grenade mientras desbloqueas nodos de recarga." },
+          { stage: "Endgame", detail: "Tactician con Iron Reflexes, conversión de Armadura a Deflection y la nueva gema Scrap Collector." }
+        ],
+        skills: [
+          { name: "Explosive Grenade", role: "Daño principal en área y jefes", attr: "FUE / DES", supports: ["Evitar exceso de Multishot I en 1.0", "Resto: No verificado"] },
+          { name: "Gas Grenade", role: "Nubes tóxicas detonables (bufada en 1.0)", attr: "DES", supports: ["No verificado"] },
+          { name: "Flash Grenade / Oil Grenade", role: "Aturdimiento, ralentización y escape", attr: "FUE / DES", supports: ["No verificado"] }
+        ],
+        spirit: ["Scrap Collector (nueva gema de espíritu añadida en la versión 1.0)."],
+        leveling: ["Lanza siempre las granadas por delante antes de entrar en salas peligrosas y usa Flash Grenade si te rodean."],
+        rotation: {
+          clear: "Abre con Flash u Oil Grenade para frenar/inmovilizar al grupo y cubre la zona con Explosive y Gas Grenade.",
+          boss: "Inmoviliza con Pin y rota Explosive Grenade, Gas Grenade y Flash Grenade a medida que se recargan."
+        },
+        ascendancyOrder: [
+          "Nodo clave confirmado: Right Where We Want Them (en Acto 3, aplica Pin con todo daño de proyectil).",
+          "Nodo defensivo confirmado: Polish That Gear (otorga Deflection a partir de tu Armadura).",
+          "Orden exacto de las 4 pruebas: No verificado."
+        ],
+        gear: {
+          priorities: [
+            { slot: "Ballesta", stat: "Daño físico y elemental plano alto, velocidad de ataque/recarga" },
+            { slot: "Armadura (Pecho, Guantes, Botas)", stat: "Armadura y Evasión (convertida con Iron Reflexes), Vida máxima, Fuerza y Resistencias" }
+          ],
+          uniques: "No verificado.",
+          runesJewels: "No verificado."
+        },
+        passives: ["Clústeres de Grenadier y cooldown de granadas", "Suppressing Fire + Fearful Paralysis (daño extra contra enemigos con Pin)", "Iron Reflexes, Polymathy, Leather Bound Gauntlets, Glancing Blows y Stay Light, Use Cover"],
+        atlas: "No verificado.",
+        tips: ["No corras hacia los monstruos antes de tirar Flash u Oil Grenade.", "Actualiza tus frascos de vida con frecuencia y prioriza Fuerza en nodos de viaje para ganar más Vida."],
+        popularity: "No verificado."
+      },
+      {
+        id: "b16",
+        name: "Lightning Spear Amazon",
+        cls: "Huntress",
+        ascendancy: "Amazon",
+        tier: "Tier A",
+        difficulty: "Media",
+        budget: "Bajo",
+        excels: "Limpieza ultrarrápida y daño consistente a jefes",
+        source: "Maxroll.gg",
+        author: "Equipo Maxroll",
+        guideDate: "13 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/lightning-spear-amazon",
+        summary: "Arroja lanzas eléctricas que estallan al impactar en múltiples arcos secundarios que barren packs enteros, mientras combina Storm Lance y Explosive Spear potenciados con cargas de Frenzy para derretir jefes.",
+        pros: ["Limpieza de mapas rapidísima con arcos de rayo en área", "Daño muy consistente a un objetivo combinando Storm Lance y Explosive Spear", "Gran capa defensiva híbrida de Evasión, Escudo de Energía y Deflexión"],
+        cons: ["Exige ir renovando la lanza cada pocos niveles durante la campaña", "Requiere gestionar cargas de Frenzy y el maná en jefes largos"],
+        variants: [
+          { stage: "Campaña temprana (Actos 1–3)", detail: "Parry con Buckler + Disengage para generar Frenzy Charges y potenciar Explosive Spear; Frost Bomb en jefes." },
+          { stage: "Campaña tardía y Endgame", detail: "Sustituye el Buckler por un Shrine Sceptre de pureza elemental, escala Spectral Ward con Evasión y añade Mirage Archer." }
+        ],
+        skills: [
+          { name: "Lightning Spear", role: "Limpieza principal en área", attr: "DES", supports: ["Lightning Attunement", "Elemental Armament I", "Deliberation"] },
+          { name: "Storm Lance", role: "Daño sostenido a jefes con Frenzy Charges", attr: "DES", supports: ["Lightning Attunement"] },
+          { name: "Explosive Spear", role: "Detonar lanzas y burst inmediato", attr: "DES", supports: ["Overabundance I", "Short Fuse I"] },
+          { name: "Sniper's Mark", role: "Sustento de maná en peleas largas", attr: "DES", supports: ["Mark of Siphoning"] }
+        ],
+        spirit: ["Herald of Thunder (primera gema de espíritu)", "Wind Dancer", "Ghost Dance", "Mirage Archer (enlazado a Lightning Spear al conseguir +20 Spirit extra en equipo)"],
+        leveling: ["Usa Iron Rings en Acto 1, bloquea ataques con Parry + Disengage para ganar Frenzy Charges, y al nivel 51 craftea o compra una Seaglass Spear (hasta llegar a Akoyan Spear)."],
+        rotation: {
+          clear: "Lanza Lightning Spear sobre los grupos; los proyectiles secundarios electrocutan y barren el pack.",
+          boss: "Aplica Sniper's Mark y Frost Bomb → arroja Storm Lance hasta el límite gastando Frenzy Charges → detona con Explosive Spear."
+        },
+        ascendancyOrder: ["No verificado (orden exacto de las 4 pruebas de Amazon en 1.0)."],
+        gear: {
+          priorities: [
+            { slot: "Lanza (Spear)", stat: "Daño plano de Rayo o Físico alto (Seaglass Spear en nv. 51 → Akoyan Spear)" },
+            { slot: "Guantes y Anillos", stat: "Daño plano de Rayo o Físico a ataques, Vida y Resistencias" },
+            { slot: "Pechera, Casco y Botas", stat: "Evasión alta en pechera (escala Spectral Ward: +1 ES por cada 12 EV), Escudo de Energía, Deflexión y Velocidad de movimiento" }
+          ],
+          uniques: "Shrine Sceptre en mano secundaria desde Acto 3; joya única Against the Darkness (con daño extra de rayo y % Destreza en notables).",
+          runesJewels: "Lesser Desert Rune, Lesser Storm Rune, Lesser Glacial Rune y Lesser Iron Rune en lanzas con alto daño físico."
+        },
+        passives: ["Spectral Ward (+1 ES máximo por cada 12 de Evasión en pechera)", "Resto de nodos del árbol: No verificado."],
+        atlas: "No verificado.",
+        tips: ["Visita al mercader de la ciudad cada vez que subas de nivel para cazar lanzas con mejor daño base.", "No te quedes en el Buckler todo el juego: cambia a un Shrine Sceptre en cuanto tu daño te permita prescindir de Parry."],
+        popularity: "No verificado."
+      },
+      {
+        id: "b17",
+        name: "Minion Army Infernalist",
+        cls: "Witch",
+        ascendancy: "Infernalist",
+        tier: "Tier A",
+        difficulty: "Fácil",
+        budget: "Bajo",
+        excels: "Seguridad total, jefes y ejército de esbirros ígneos",
+        source: "Maxroll.gg",
+        author: "Equipo Maxroll",
+        guideDate: "15 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/minion-army-infernalist-build-guide",
+        summary: "Comanda una legión de esqueletos incendiarios, Raging Spirits invocados con Volcano, esbirros levantados con Unearth y tu Sabueso Infernal (Loyal Hellhound) que aplica Ignición y Fire Exposure mientras absorbe parte del daño que recibes.",
+        pros: ["Estilo comodísimo y muy seguro mientras tus esbirros limpian y distraen enemigos", "Gran mitigación física y elemental combinando Altered Flesh con resistencias altas", "Progresión clarísima desde Acto 1 hasta el endgame min-max"],
+        cons: ["Muy dependiente de conseguir +Nivel a todas las habilidades de esbirros y Spirit", "Requiere gestionar varias maldiciones, ofertas y activaciones de espíritu"],
+        variants: [
+          { stage: "Campaña", detail: "Skeletal Arsonists + Volcano invocando Raging Spirits + Unearth + Elemental Weakness y Frost Bomb." },
+          { stage: "Mapas tempranos", detail: "Bonemeld (+2 Minion Skills), botas Bones of Ullr y amuleto con Essence Infusion." },
+          { stage: "Endgame / Min-Max", detail: "Pechera Sacrosanctum, escudo Prism Guardian, anillo Evergrasping Ring y Espectros con Minion Splash II." }
+        ],
+        skills: [
+          { name: "Volcano", role: "Disparador principal para invocar Raging Spirits e incendiar", attr: "INT", supports: ["Overabundance I", "Resto: No verificado"] },
+          { name: "Skeletal Arsonists", role: "Bombardeo principal de esbirros", attr: "INT", supports: ["No verificado"] },
+          { name: "Unearth", role: "Levantar esbirros temporales de cadáveres", attr: "INT", supports: ["No verificado"] },
+          { name: "Pain Offering + Elemental Weakness / Frost Bomb", role: "Bufo a esbirros y reducción de resistencias", attr: "INT", supports: ["No verificado"] }
+        ],
+        spirit: ["Raging Spirits (activar clic derecho en el panel de gemas)", "Skeletal Arsonists", "Skeletal Warriors (retirar el extra en Acto 1 para liberar Spirit)"],
+        leveling: ["Retira el Skeletal Warrior sobrante al conseguir tu primera gema nv. 3 para invocar dos Skeletal Arsonists; sube Raging Spirits con la gema de espíritu de The Lost City."],
+        rotation: {
+          clear: "Lanza Volcano sobre los grupos para invocar Raging Spirits continuamente y usa Unearth sobre cadáveres.",
+          boss: "Aplica Elemental Weakness y Frost Bomb → activa Pain Offering → mantén 10 Raging Spirits activos lanzando Volcano."
+        },
+        ascendancyOrder: [
+          "1.ª Prueba: Loyal Hellhound (enlazado con Fire Exposure y Loyalty para obtener 10 % de reducción de daño).",
+          "2.ª Prueba: Altered Flesh (ayuda a mitigar daño físico y elemental).",
+          "3.ª Prueba: Nodo de Spirit máximo a cambio de reservar 25 % de Vida.",
+          "4.ª Prueba: Beidat's Hand (o dos nodos de Vida si tienes menos de 1.400 de Vida o poca resistencia al Caos)."
+        ],
+        gear: {
+          priorities: [
+            { slot: "Cetro (Rattling/Shrine Sceptre), Casco y Amuleto", stat: "+Nivel a todas las habilidades de esbirros por encima de cualquier otra estadística" },
+            { slot: "Pechera, Guantes y Amuleto", stat: "Spirit extra, Escudo de Energía alto, Vida, Destreza necesaria y Resistencias al 75 %" }
+          ],
+          uniques: "Bonemeld (+2 Minion Skills), Bones of Ullr (Runeforge en Verisium Anvil para +5 % velocidad), Sacrosanctum, Prism Guardian, Evergrasping Ring (o Ventor's Gamble) y Mageblood en min-max.",
+          runesJewels: "Primate Talisman en cetro; Talisman of Ralakesh en casco; Lesser Desert Rune y Crackling Flux para resistencias; Instill Essence Infusion en amuleto."
+        },
+        passives: ["No verificado (priorizar daño y vida de esbirros, Spirit, Escudo de Energía y Vida máxima)."],
+        atlas: "No verificado.",
+        tips: ["Cualquier cetro aleatorio con +Nivel a habilidades de esbirros supera a un Rattling Sceptre sin esa estadística.", "Recuerda activar Raging Spirits con clic derecho en la pestaña de habilidades."],
+        popularity: "No verificado."
+      },
+      {
+        id: "b18",
+        name: "Ice Strike Invoker",
+        cls: "Monk",
+        ascendancy: "Invoker",
+        tier: "Tier A",
+        difficulty: "Media",
+        budget: "Bajo",
+        excels: "Combate cuerpo a cuerpo ultrarrápido y burst a jefes",
+        source: "Maxroll.gg",
+        author: "Equipo Maxroll",
+        guideDate: "11 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/tempest-flurry-invoker-leveling-guide",
+        summary: "Monje cuerpo a cuerpo de hielo y rayo que golpea a velocidad vertiginosa con Ice Strike para disparar ondas expansivas de Charged Staff, limpia packs al instante con Shattering Palm y coloca dobles campanas Tempest Bell sobre los jefes.",
+        pros: ["Limpieza explosiva encadenando Shattering Palm con Ice Strike y Charged Staff", "Daño brutal contra jefes con doble Tempest Bell", "Puede escalar en endgame hasta 10.000 de Escudo de Energía con Chaos Inoculation y Meditate"],
+        cons: ["Muy dependiente de encontrar un Quarterstaff con alta velocidad de ataque y daño elemental", "Mejoras de endgame como Rakiata's Flow son muy caras"],
+        variants: [
+          { stage: "Campaña Acto 1", detail: "Killing Palm, Frozen Locus y Frost Bomb hasta desbloquear Ice Strike." },
+          { stage: "Campaña media / Mapas", detail: "Ice Strike + Charged Staff sostenido con Combat Frenzy y Resonance." },
+          { stage: "Endgame (CI)", detail: "Transición a Chaos Inoculation con Escudo de Energía masivo (hasta 10.000 ES + Meditate)." }
+        ],
+        skills: [
+          { name: "Ice Strike", role: "Ataque principal cuerpo a cuerpo", attr: "DES / INT", supports: ["No verificado"] },
+          { name: "Tempest Bell", role: "Burst masivo en jefes (colocar 2 campanas)", attr: "DES / INT", supports: ["No verificado"] },
+          { name: "Shattering Palm", role: "Iniciador de limpieza en packs grandes", attr: "DES / INT", supports: ["No verificado"] },
+          { name: "Hand of Chayula", role: "Generar Power y Frenzy Charges", attr: "DES / INT", supports: ["Sniper's Mark", "Ailith's Chimes"] }
+        ],
+        spirit: ["Charged Staff (esencial para ondas de rayo)", "Combat Frenzy (desbloqueado con gema de espíritu nv. 8)", "Wind Dancer", "Ghost Dance", "Elemental Conflux"],
+        leveling: ["Completa los encuentros de Acto 1 (Miller para Killing Palm, Brambleghast para Frozen Locus, Red Vale para Glacial Cascade) y activa Combat Frenzy al conseguir una gema de espíritu nv. 8."],
+        rotation: {
+          clear: "Entra en los packs grandes con Shattering Palm y hazlos estallar con Ice Strike mientras Charged Staff está activo.",
+          boss: "Llega con Charged Staff activo → 4 golpes de Ice Strike → coloca 1.ª Tempest Bell → 4 golpes más → 2.ª Tempest Bell → golpea ambas campanas con Ice Strike."
+        },
+        ascendancyOrder: [
+          "1.ª Prueba: I am the Thunder… (añade daño de rayo para electrocutar).",
+          "2.ª Prueba: …and I Shall Rage (gran enfriamiento de burst; usa Sunder my Enemies… hasta conseguir Rakiata's Flow).",
+          "3.ª Prueba: Lead me through Grace… (otorga Spirit según tu Evasión y Escudo de Energía).",
+          "4.ª Prueba: Sunder my Enemies… (requiere >30 % crítico; o Meditate en versión defensiva CI)."
+        ],
+        gear: {
+          priorities: [
+            { slot: "Arma (Quarterstaff)", stat: "Velocidad de ataque > +% Daño elemental con ataques > Prob. Crítico > Daño físico/elemental plano" },
+            { slot: "Armadura (Pecho, Casco, Guantes)", stat: "Mínimo ~850 Evasión y ~300 Escudo de Energía para sostener el Spirit de Lead me through Grace; en endgame CI puro ES" }
+          ],
+          uniques: "Ailith's Chimes, Rakiata's Flow (mejora aspiracional de endgame).",
+          runesJewels: "No verificado."
+        },
+        passives: ["Resonance (para convertir Frenzy en Power Charges)", "Dampening Shield y umbrales de Stun basados en ES (en endgame CI)", "Resto de nodos: No verificado."],
+        atlas: "No verificado.",
+        tips: ["Congelar Tempest Bell contra un jefe también activa Combat Frenzy para darte Power Charges.", "Si te falta Inteligencia para Elemental Conflux, bájale un par de niveles a esa gema."],
+        popularity: "No verificado."
+      },
+      {
+        id: "b19",
+        name: "Lunar Assault Werewolf Oracle",
+        cls: "Druid",
+        ascendancy: "Oracle",
+        tier: "Tier A",
+        difficulty: "Media",
+        budget: "Bajo",
+        excels: "Congelación constante, combos ágiles y manada de lobos",
+        source: "Maxroll.gg",
+        author: "zen_m",
+        guideDate: "11 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/lunar-assault-werewolf-oracle-build-guide",
+        summary: "Druida metamorfo en forma de Hombre Lobo centrado en frío: barre packs con el arco helado de Lunar Assault y Herald of Ice, salta con Pounce para invocar hasta 7 lobos compañeros y desgarra jefes congelados con Shred + Cross Slash.",
+        pros: ["Control total del combate gracias a la acumulación ultrarrápida de congelación", "Sinergia muy divertida entre forma de lobo, fragmentos de hielo y hasta 7 lobos compañeros", "Gran movilidad entrando y saliendo con Pounce y Cross Slash"],
+        cons: ["Rotación de jefes con varias habilidades encadenadas", "Dependiente de mantener un buen Talismán actualizado"],
+        variants: [
+          { stage: "Acto 1", detail: "Talismán en forma de Werewolf con Shred, Lunar Assault, Pounce, Frost Bomb y Herald of Ice." },
+          { stage: "Acto 2 en adelante", detail: "Añade Arctic Howl (congelación instantánea al 70 %+) y Cross Slash para concentrar los Ice Fragments." }
+        ],
+        skills: [
+          { name: "Lunar Assault", role: "Limpieza principal en arco frontal y congelación", attr: "FUE / INT", supports: ["No verificado"] },
+          { name: "Shred", role: "Combo cuerpo a cuerpo que arranca Ice Fragments en jefes", attr: "FUE / INT", supports: ["No verificado"] },
+          { name: "Pounce", role: "Salto, Predator's Mark e invocación de hasta 7 lobos", attr: "FUE / INT", supports: ["No verificado"] },
+          { name: "Arctic Howl + Cross Slash + Frost Bomb", role: "Congelación instantánea, concentración de fragmentos y Exposure", attr: "FUE / INT", supports: ["No verificado"] }
+        ],
+        spirit: ["Herald of Ice (hace estallar enemigos congelados al limpiar mapas)."],
+        leveling: ["Equipa un Talismán y selecciona la forma de Werewolf en tu inventario; en Acto 2 añade Arctic Howl y Cross Slash para completar el combo."],
+        rotation: {
+          clear: "Salta con Pounce para marcar e invocar lobos y barre los grupos con Lunar Assault + explosiones de Herald of Ice.",
+          boss: "Lanza Frost Bomb → congela con Lunar Assault (usa Arctic Howl al llegar al 70 %+ de acumulación) → golpea con Shred para soltar Ice Fragments → junta los fragmentos con Cross Slash."
+        },
+        ascendancyOrder: ["No verificado (orden exacto de las 4 pruebas de Oracle en 1.0)."],
+        gear: {
+          priorities: [
+            { slot: "Talismán", stat: "Forma de Werewolf seleccionada, daño físico y de frío alto, velocidad de ataque" },
+            { slot: "Armadura y Accesorios", stat: "Vida máxima, Resistencias elementales al 75 % y daño plano de frío/físico" }
+          ],
+          uniques: "No verificado.",
+          runesJewels: "No verificado."
+        },
+        passives: ["No verificado (priorizar daño de forma de lobo, daño de frío, acumulación de congelación y supervivencia)."],
+        atlas: "No verificado.",
+        tips: ["Asegúrate de llegar a los jefes con el máximo posible de 7 lobos activos: cada lobo aumenta el daño que recibe el objetivo marcado por Pounce.", "Usa Arctic Howl en cuanto la barra de congelación del jefe pase del 70 % para congelarlo al instante."],
+        popularity: "No verificado."
       }
     ];
 
