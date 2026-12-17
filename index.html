@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Path of Exile 2 Tracker de Builds</title>
-  <meta name="description" content="Path of Exile 2 Tracker de Builds — Registro de usuario y seguimiento de equipo y habilidades v1.7" />
+  <meta name="description" content="Path of Exile 2 Tracker de Builds — Registro de usuario y seguimiento de equipo y habilidades v1.8" />
   <meta name="theme-color" content="#0b0908" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,7 +17,7 @@
   <link class="apple-touch-icon" rel="apple-touch-icon" href="Path_of_Exile_2_Logo.png" />
 
   <!-- Manifest embebido -->
-  <link rel="manifest" href='data:application/manifest+json,{"name":"Path of Exile 2 Tracker de Builds","short_name":"PoE2 Tracker","description":"Tracker personal y guías de Path of Exile 2 v1.7","start_url":"./","display":"standalone","background_color":"#0b0908","theme_color":"#0b0908","lang":"es","icons":[{"src":"Path_of_Exile_2_Logo.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}' />
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Path of Exile 2 Tracker de Builds","short_name":"PoE2 Tracker","description":"Tracker personal y guías de Path of Exile 2 v1.8","start_url":"./","display":"standalone","background_color":"#0b0908","theme_color":"#0b0908","lang":"es","icons":[{"src":"Path_of_Exile_2_Logo.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}' />
 
   <style>
     :root {
@@ -1913,6 +1913,56 @@
       filter: brightness(1.03) drop-shadow(0 0 14px rgba(216, 169, 78, 0.35));
     }
 
+
+    /* === AJUSTES v1.8: BANNER, BOTONES COMPACTOS Y CONTRASTE DEL BUSCADOR === */
+    .tracker-banner {
+      padding: 26px 76px 26px 104px;
+    }
+
+    @media (max-width: 600px) {
+      .tracker-banner {
+        padding: 22px 46px 22px 58px;
+      }
+    }
+
+    .quick-tools-bar {
+      display: flex !important;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .quick-tools-bar .quick-tool-btn {
+      width: auto;
+      min-width: 190px;
+      max-width: 260px;
+      padding: 11px 22px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 600px) {
+      .quick-tools-bar .quick-tool-btn {
+        min-width: 160px;
+        max-width: 100%;
+        padding: 10px 18px;
+      }
+    }
+
+    .search-input {
+      color: #f7efe0 !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+      font-weight: 600;
+    }
+
+    .search-input::placeholder {
+      color: #e8dcc4 !important;
+      opacity: 0.95;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1923,7 +1973,7 @@
         <img class="poe-emblem" src="Path_of_Exile_2_Logo.png" alt="Path of Exile 2" />
         <div class="brand">
           <h1>Path of Exile 2 Tracker de Builds</h1>
-          <span>Conquerors of Wraeclast · v1.7</span>
+          <span>Conquerors of Wraeclast · v1.8</span>
         </div>
       </div>
       <button id="open-user-btn" class="user-btn" type="button">👤 Registrar usuario</button>
