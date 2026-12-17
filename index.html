@@ -6,6 +6,9 @@
   <title>Path of Exile 2 Tracker de Builds</title>
   <meta name="description" content="Path of Exile 2 Tracker de Builds — Registro de usuario y seguimiento de equipo y habilidades v1.0" />
   <meta name="theme-color" content="#0b0908" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Meta etiquetas PWA para iPhone (iOS Safari) -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1429,6 +1432,66 @@
       font-weight: 700;
       font-size: 0.8rem;
       cursor: pointer;
+    }
+
+
+    /* === MEJORA VISUAL: CINZEL + COLORES POR CLASE + ICONO EN TARJETA + TIER S === */
+    .brand h1, .card-title, .hero-title, .tracker-header h3, .util-panel-head h3, .modal-top h2, .uniques-title {
+      font-family: "Cinzel", Georgia, "Times New Roman", serif;
+    }
+
+    .card {
+      --cls-color: var(--border-gold);
+      border-top: 3px solid var(--cls-color);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--cls-color);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.78), 0 0 16px color-mix(in srgb, var(--cls-color) 32%, transparent);
+      transform: translateY(-2px);
+    }
+
+    .card.tier-s-card {
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(245, 214, 139, 0.28);
+    }
+
+    .card.tier-s-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: var(--radius);
+      border: 1px solid rgba(216, 169, 78, 0.28);
+    }
+
+    .card-cls-duelist, .card-cls-warrior { --cls-color: #c2410c; }
+    .card-cls-ranger, .card-cls-huntress { --cls-color: #16a34a; }
+    .card-cls-monk, .card-cls-sorceress { --cls-color: #2563eb; }
+    .card-cls-witch, .card-cls-shadow { --cls-color: #9333ea; }
+    .card-cls-druid { --cls-color: #d97706; }
+    .card-cls-mercenary { --cls-color: #b45309; }
+
+    .card-skill-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid var(--border-gold);
+      background: rgba(12, 9, 8, 0.88);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-skill-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .hidden { display: none !important; }
@@ -3367,9 +3430,15 @@
         const stats = getBuildChecklist(b);
         const showProgress = user && (stats.isTracking || stats.have > 0);
 
+        const clsSlug = String(b.cls || "").toLowerCase();
+        const isTierS = b.tier === "Tier S";
+        const mainSkillName = b.skills && b.skills.length ? b.skills[0].name : "";
+        const mainSkillIcon = getSkillIconHtml(mainSkillName, "");
+
         return `
-          <a class="card ${showProgress ? "tracked" : ""}" href="#${b.id}">
+          <a class="card card-cls-${clsSlug} ${isTierS ? "tier-s-card" : ""} ${showProgress ? "tracked" : ""}" href="#${b.id}">
             <div class="card-banner" style="background-position: ${sprite.x} ${sprite.y};">
+              ${mainSkillIcon ? `<div class="card-skill-badge" title="${escapeHtml(mainSkillName)}">${mainSkillIcon}</div>` : ""}
               <div class="card-banner-overlay">
                 <span style="display:flex;gap:5px;align-items:center;"><span class="card-class-tag">${escapeHtml(b.cls)}</span>${b.isCustom ? `<span class="custom-build-badge">Propia</span>` : ""}</span>
                 ${showProgress ? `<span class="card-track-pill">⭐ ${stats.pct}%</span>` : ""}
