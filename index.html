@@ -1339,6 +1339,98 @@
       margin: 0 0 6px;
     }
 
+
+    /* === IMPORTADOR DE BUILDS / PoB === */
+    .quick-tools-bar {
+      grid-template-columns: repeat(3, 1fr) !important;
+    }
+
+    @media (max-width: 680px) {
+      .quick-tools-bar { grid-template-columns: 1fr !important; }
+    }
+
+    .quick-tool-btn.accent-btn {
+      background: linear-gradient(180deg, rgba(216, 169, 78, 0.25) 0%, rgba(44, 30, 14, 0.95) 100%);
+      border-color: var(--accent);
+      color: #fff3cf;
+    }
+
+    .pob-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pob-tab {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .pob-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-bright);
+    }
+
+    .pob-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .pob-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .pob-status {
+      font-size: 0.8rem;
+      padding: 8px 11px;
+      border-radius: 9px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .pob-status.ok {
+      background: var(--good-bg);
+      color: var(--good);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+
+    .pob-status.err {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    .custom-build-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #140f0a;
+      background: #38bdf8;
+      padding: 2px 7px;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+
+    .del-build-btn {
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      background: var(--bad-bg);
+      color: var(--bad);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1363,8 +1455,9 @@
 
       <!-- UTILIDADES RÁPIDAS -->
       <div class="quick-tools-bar">
-        <button id="toggle-res-calc-btn" class="quick-tool-btn" type="button">🛡️ Calculadora de Resistencias (75%)</button>
-        <button id="toggle-campaign-btn" class="quick-tool-btn" type="button">🗺️ Checklist de Spirit y Pasivas</button>
+        <button id="open-add-build-btn" class="quick-tool-btn accent-btn" type="button">➕ Añadir mi build (PoB / poe.ninja)</button>
+        <button id="toggle-res-calc-btn" class="quick-tool-btn" type="button">🛡️ Resistencias (75%)</button>
+        <button id="toggle-campaign-btn" class="quick-tool-btn" type="button">🗺️ Spirit y Pasivas</button>
       </div>
 
       <section id="res-calc-panel" class="util-panel hidden"></section>
@@ -1408,6 +1501,11 @@
   <!-- MODAL REGISTRO / PERFIL DE USUARIO -->
   <div id="user-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card" id="user-modal-content"></div>
+  </div>
+
+  <!-- MODAL AÑADIR / IMPORTAR BUILD (PoB / poe.ninja) -->
+  <div id="add-build-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:540px;" id="add-build-modal-content"></div>
   </div>
 
   <script>
@@ -2630,6 +2728,366 @@
     }
 
 
+
+    /* === BUILDS PERSONALIZADAS + IMPORTADOR PoB / poe.ninja === */
+    const CUSTOM_BUILDS_KEY = "poe2_custom_builds_v1";
+
+    function loadCustomBuilds() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_BUILDS_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return arr;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveCustomBuilds(arr) {
+      try {
+        localStorage.setItem(CUSTOM_BUILDS_KEY, JSON.stringify(arr));
+      } catch (e) {}
+    }
+
+    function injectCustomBuilds() {
+      const custom = loadCustomBuilds();
+      custom.forEach(cb => {
+        if (!BUILDS.some(b => b.id === cb.id)) {
+          BUILDS.unshift(cb);
+        }
+      });
+    }
+
+    function populateClassFilter() {
+      const current = classEl.value;
+      const classes = [...new Set(BUILDS.map(b => b.cls))].sort();
+      classEl.innerHTML = `<option value="">Todas las clases</option>` +
+        classes.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      if (classes.includes(current)) classEl.value = current;
+    }
+
+    async function decodePobCode(rawCode) {
+      const cleaned = String(rawCode || "").trim().replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+      if (!cleaned) throw new Error("El campo está vacío. Pega un código de poe.ninja o Path of Building.");
+      const padded = cleaned + "=".repeat((4 - (cleaned.length % 4)) % 4);
+      const binStr = atob(padded);
+      const bytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+
+      if (typeof DecompressionStream === "undefined") {
+        throw new Error("Tu navegador no soporta DecompressionStream. Usa Chrome, Edge o Safari actualizado.");
+      }
+
+      let xmlText = "";
+      try {
+        const ds = new DecompressionStream("deflate");
+        const stream = new Blob([bytes]).stream().pipeThrough(ds);
+        xmlText = await new Response(stream).text();
+      } catch (e1) {
+        const dsRaw = new DecompressionStream("deflate-raw");
+        const streamRaw = new Blob([bytes]).stream().pipeThrough(dsRaw);
+        xmlText = await new Response(streamRaw).text();
+      }
+
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xmlText, "text/xml");
+      const parseErr = doc.querySelector("parsererror");
+      if (parseErr) throw new Error("El código no contiene un XML válido de Path of Building.");
+
+      const buildEl = doc.querySelector("Build");
+      const clsRaw = (buildEl && buildEl.getAttribute("className")) || "Duelist";
+      const ascRaw = (buildEl && buildEl.getAttribute("ascendClassName")) || "Sin ascendencia";
+      const lvlRaw = (buildEl && buildEl.getAttribute("level")) || "";
+
+      // Extract active skills & supports
+      const skills = [];
+      const skillEls = doc.querySelectorAll("Skills > Skill");
+      skillEls.forEach(skEl => {
+        if (skEl.getAttribute("enabled") === "false") return;
+        const gemEls = [...skEl.querySelectorAll("Gem")].filter(g => g.getAttribute("enabled") !== "false");
+        if (!gemEls.length) return;
+        const activeGems = [];
+        const supportGems = [];
+        gemEls.forEach(g => {
+          const gName = g.getAttribute("nameSpec") || g.getAttribute("skillId") || "";
+          if (!gName) return;
+          const isSupport = (g.getAttribute("skillId") || "").toLowerCase().includes("support") ||
+                            gName.toLowerCase().includes("support") ||
+                            (g.getAttribute("gemId") || "").toLowerCase().includes("support");
+          if (isSupport) supportGems.push(gName.replace(/\s*Support$/i, "").trim());
+          else activeGems.push(gName.trim());
+        });
+        const mainName = activeGems[0] || skEl.getAttribute("label") || "";
+        if (!mainName) return;
+        skills.push({
+          name: mainName,
+          role: skEl.getAttribute("label") || "Habilidad importada de PoB",
+          attr: "PoB",
+          supports: supportGems.slice(0, 6)
+        });
+      });
+
+      // Extract unique items
+      const uniques = [];
+      const seenUniques = new Set();
+      doc.querySelectorAll("Items > Item").forEach(itEl => {
+        const text = (itEl.textContent || "").trim();
+        if (!text) return;
+        const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const rarityLine = lines.find(l => /^Rarity:/i.test(l)) || "";
+        if (/UNIQUE/i.test(rarityLine)) {
+          const nameLine = lines[1] || "";
+          if (nameLine && !seenUniques.has(nameLine)) {
+            seenUniques.add(nameLine);
+            uniques.push(nameLine);
+          }
+        }
+      });
+
+      const titleMainSkill = skills.length ? skills[0].name : "Build Importada";
+      return {
+        name: `${titleMainSkill} ${ascRaw !== "None" ? ascRaw : clsRaw}${lvlRaw ? " (Nv. " + lvlRaw + ")" : ""}`,
+        cls: CLASS_SPRITES[clsRaw] ? clsRaw : clsRaw,
+        ascendancy: ascRaw && ascRaw !== "None" ? ascRaw : clsRaw,
+        level: lvlRaw,
+        skills,
+        uniques
+      };
+    }
+
+    const addBuildModal = document.getElementById("add-build-modal");
+    const addBuildModalContent = document.getElementById("add-build-modal-content");
+    let pobTab = "pob"; // "pob" | "manual"
+
+    function openAddBuildModal(prefill = null) {
+      const data = prefill || {
+        name: "",
+        cls: "Duelist",
+        ascendancy: "",
+        tier: "Tier A",
+        difficulty: "Media",
+        budget: "Bajo",
+        excels: "Mapas y jefes",
+        summary: "",
+        skillsText: "",
+        spiritText: "",
+        uniquesText: ""
+      };
+
+      const classOptions = Object.keys(CLASS_SPRITES).map(c =>
+        `<option value="${c}" ${data.cls === c ? "selected" : ""}>${c}</option>`
+      ).join("");
+
+      addBuildModalContent.innerHTML = `
+        <div class="modal-top">
+          <h2>➕ Añadir mi propia build</h2>
+          <button id="close-add-build-btn" class="close-modal" type="button">✕</button>
+        </div>
+
+        <div class="pob-tabs">
+          <button type="button" class="pob-tab ${pobTab === "pob" ? "active" : ""}" data-pob-tab="pob">📋 Pegar código PoB / poe.ninja</button>
+          <button type="button" class="pob-tab ${pobTab === "manual" ? "active" : ""}" data-pob-tab="manual">✏️ Editar / Manual</button>
+        </div>
+
+        <div id="pob-import-pane" class="${pobTab === "pob" ? "" : "hidden"}">
+          <div class="modal-field">
+            <label for="pob-code-input">Pega aquí el código largo que empieza por <code>eNr...</code> de poe.ninja o Path of Building:</label>
+            <textarea id="pob-code-input" rows="5" placeholder="eNrtPduWmzqyz..."></textarea>
+          </div>
+          <button type="button" id="parse-pob-btn" class="primary-btn" style="width:100%;">⚡ Leer código y rellenar ficha</button>
+          <span id="pob-status-msg" class="pob-status hidden"></span>
+        </div>
+
+        <form id="custom-build-form" class="${pobTab === "manual" ? "" : "hidden"}">
+          <div class="modal-field">
+            <label for="cb-name">Nombre de la build *</label>
+            <input id="cb-name" type="text" required value="${escapeHtml(data.name)}" placeholder="Ej: Cyclone Bleed Endgame" />
+          </div>
+          <div class="pob-grid-2">
+            <div class="modal-field">
+              <label for="cb-cls">Clase</label>
+              <select id="cb-cls">${classOptions}</select>
+            </div>
+            <div class="modal-field">
+              <label for="cb-asc">Ascendencia</label>
+              <input id="cb-asc" type="text" value="${escapeHtml(data.ascendancy)}" placeholder="Ej: Master at Arms" />
+            </div>
+          </div>
+          <div class="pob-grid-2">
+            <div class="modal-field">
+              <label for="cb-tier">Tier</label>
+              <select id="cb-tier">
+                <option value="Tier S" ${data.tier === "Tier S" ? "selected" : ""}>Tier S</option>
+                <option value="Tier A" ${data.tier === "Tier A" ? "selected" : ""}>Tier A</option>
+                <option value="Tier B" ${data.tier === "Tier B" ? "selected" : ""}>Tier B</option>
+              </select>
+            </div>
+            <div class="modal-field">
+              <label for="cb-diff">Dificultad</label>
+              <select id="cb-diff">
+                <option value="Fácil" ${data.difficulty === "Fácil" ? "selected" : ""}>Fácil</option>
+                <option value="Media" ${data.difficulty === "Media" ? "selected" : ""}>Media</option>
+              </select>
+            </div>
+          </div>
+          <div class="pob-grid-2">
+            <div class="modal-field">
+              <label for="cb-budget">Presupuesto</label>
+              <select id="cb-budget">
+                <option value="Bajo" ${data.budget === "Bajo" ? "selected" : ""}>Bajo</option>
+                <option value="Medio" ${data.budget === "Medio" ? "selected" : ""}>Medio</option>
+                <option value="Alto" ${data.budget === "Alto" ? "selected" : ""}>Alto</option>
+              </select>
+            </div>
+            <div class="modal-field">
+              <label for="cb-excels">Destaca en</label>
+              <input id="cb-excels" type="text" value="${escapeHtml(data.excels)}" placeholder="Mapas y jefes" />
+            </div>
+          </div>
+          <div class="modal-field">
+            <label for="cb-skills">Habilidades principales (una por línea; usa <code>:</code> para soportes)</label>
+            <textarea id="cb-skills" rows="4" placeholder="Cyclone: Rage, Added Physical Damage&#10;Perforate: Ruthless, Cruelty">${escapeHtml(data.skillsText)}</textarea>
+          </div>
+          <div class="modal-field">
+            <label for="cb-spirit">Gemas de espíritu (separadas por comas)</label>
+            <input id="cb-spirit" type="text" value="${escapeHtml(data.spiritText)}" placeholder="Herald of Blood, Defiance Banner" />
+          </div>
+          <div class="modal-field">
+            <label for="cb-uniques">Objetos únicos (separados por comas)</label>
+            <input id="cb-uniques" type="text" value="${escapeHtml(data.uniquesText)}" placeholder="The Taming, Trampletoe" />
+          </div>
+          <div class="modal-field">
+            <label for="cb-summary">Resumen / Notas</label>
+            <textarea id="cb-summary" rows="2" placeholder="Descripción breve de la build…">${escapeHtml(data.summary)}</textarea>
+          </div>
+          <button type="submit" class="primary-btn" style="width:100%;">💾 Guardar build en mi tracker</button>
+        </form>
+      `;
+
+      addBuildModal.classList.remove("hidden");
+
+      document.getElementById("close-add-build-btn").addEventListener("click", () => {
+        addBuildModal.classList.add("hidden");
+      });
+
+      addBuildModalContent.querySelectorAll("[data-pob-tab]").forEach(tab => {
+        tab.addEventListener("click", () => {
+          pobTab = tab.dataset.pobTab;
+          addBuildModalContent.querySelectorAll("[data-pob-tab]").forEach(t => t.classList.toggle("active", t === tab));
+          document.getElementById("pob-import-pane").classList.toggle("hidden", pobTab !== "pob");
+          document.getElementById("custom-build-form").classList.toggle("hidden", pobTab !== "manual");
+        });
+      });
+
+      const parseBtn = document.getElementById("parse-pob-btn");
+      if (parseBtn) {
+        parseBtn.addEventListener("click", async () => {
+          const status = document.getElementById("pob-status-msg");
+          status.className = "pob-status";
+          status.classList.remove("hidden");
+          status.textContent = "Descomprimiendo código…";
+          try {
+            const raw = document.getElementById("pob-code-input").value;
+            const parsed = await decodePobCode(raw);
+            pobTab = "manual";
+            const skillsText = parsed.skills.map(s =>
+              s.supports && s.supports.length ? `${s.name}: ${s.supports.join(", ")}` : s.name
+            ).join("\n");
+            openAddBuildModal({
+              name: parsed.name,
+              cls: CLASS_SPRITES[parsed.cls] ? parsed.cls : "Duelist",
+              ascendancy: parsed.ascendancy,
+              tier: "Tier A",
+              difficulty: "Media",
+              budget: "Medio",
+              excels: "Importada desde PoB / poe.ninja",
+              summary: `Build importada desde código de Path of Building / poe.ninja (${parsed.skills.length} habilidades, ${parsed.uniques.length} únicos detectados).`,
+              skillsText,
+              spiritText: "",
+              uniquesText: parsed.uniques.join(", ")
+            });
+          } catch (err) {
+            status.className = "pob-status err";
+            status.textContent = "❌ " + (err && err.message ? err.message : "No se pudo leer el código.");
+          }
+        });
+      }
+
+      const form = document.getElementById("custom-build-form");
+      if (form) {
+        form.addEventListener("submit", e => {
+          e.preventDefault();
+          const name = document.getElementById("cb-name").value.trim();
+          if (!name) return;
+          const cls = document.getElementById("cb-cls").value;
+          const ascendancy = document.getElementById("cb-asc").value.trim() || cls;
+          const tier = document.getElementById("cb-tier").value;
+          const difficulty = document.getElementById("cb-diff").value;
+          const budget = document.getElementById("cb-budget").value;
+          const excels = document.getElementById("cb-excels").value.trim() || "Personalizada";
+          const summary = document.getElementById("cb-summary").value.trim() || "Build añadida personalmente por el usuario.";
+
+          const skillsLines = document.getElementById("cb-skills").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+          const skills = skillsLines.map(line => {
+            const parts = line.split(":");
+            const skName = parts[0].trim();
+            const sups = parts[1] ? parts[1].split(",").map(s => s.trim()).filter(Boolean) : [];
+            return { name: skName, role: "Habilidad de build", attr: "Custom", supports: sups };
+          });
+          if (!skills.length) {
+            skills.push({ name: "Habilidad principal", role: "Por definir", attr: "Custom", supports: [] });
+          }
+
+          const spirit = document.getElementById("cb-spirit").value.split(",").map(s => s.trim()).filter(Boolean);
+          const uniquesStr = document.getElementById("cb-uniques").value.trim();
+
+          const newBuild = {
+            id: "custom_" + Date.now(),
+            isCustom: true,
+            name,
+            cls,
+            ascendancy,
+            tier,
+            difficulty,
+            budget,
+            excels,
+            source: "PoB / Propia",
+            author: "Mi Build",
+            guideDate: new Date().toLocaleDateString("es-ES"),
+            sourceUrl: "https://poe.ninja/",
+            summary,
+            pros: ["Build personalizada guardada en tu tracker"],
+            cons: ["Puedes editar sus detalles o notas en cualquier momento"],
+            variants: [{ stage: "Configuración", detail: "Importada desde poe.ninja / PoB o creada manualmente." }],
+            skills,
+            spirit: spirit.length ? spirit : ["No verificado"],
+            leveling: ["Usa tus notas personales para apuntar el progreso."],
+            rotation: { clear: "Configurar según tu estilo de juego.", boss: "Configurar según tu estilo de juego." },
+            ascendancyOrder: ["No verificado"],
+            gear: {
+              priorities: [{ slot: "Arma", stat: "Priorizar daño y velocidad según PoB" }, { slot: "Armadura", stat: "Vida, resistencias al 75 %" }],
+              uniques: uniquesStr || "Ninguno obligatorio.",
+              runesJewels: "No verificado."
+            },
+            passives: ["Importadas desde Path of Building / poe.ninja"],
+            atlas: "No verificado.",
+            tips: ["Usa las notas rápidas de esta ficha para añadir precios o recordatorios."],
+            popularity: "Build personal"
+          };
+
+          const list = loadCustomBuilds();
+          list.unshift(newBuild);
+          saveCustomBuilds(list);
+          BUILDS.unshift(newBuild);
+          populateClassFilter();
+          addBuildModal.classList.add("hidden");
+          pobTab = "pob";
+          renderList();
+          location.hash = "#" + newBuild.id;
+        });
+      }
+    }
+
     /* === GESTIÓN DE USUARIO Y TRACKER === */
     const STORAGE_KEY = "poe2_tracker_app_v1";
     let appState = loadState();
@@ -2824,12 +3282,8 @@
     const userModal = document.getElementById("user-modal");
     const userModalContent = document.getElementById("user-modal-content");
 
-    [...new Set(BUILDS.map(b => b.cls))].sort().forEach(cls => {
-      const opt = document.createElement("option");
-      opt.value = cls;
-      opt.textContent = cls;
-      classEl.appendChild(opt);
-    });
+    injectCustomBuilds();
+    populateClassFilter();
 
     function updateHeaderAndBanner() {
       const user = getActiveUser();
@@ -2917,7 +3371,7 @@
           <a class="card ${showProgress ? "tracked" : ""}" href="#${b.id}">
             <div class="card-banner" style="background-position: ${sprite.x} ${sprite.y};">
               <div class="card-banner-overlay">
-                <span class="card-class-tag">${escapeHtml(b.cls)}</span>
+                <span style="display:flex;gap:5px;align-items:center;"><span class="card-class-tag">${escapeHtml(b.cls)}</span>${b.isCustom ? `<span class="custom-build-badge">Propia</span>` : ""}</span>
                 ${showProgress ? `<span class="card-track-pill">⭐ ${stats.pct}%</span>` : ""}
               </div>
             </div>
@@ -2971,7 +3425,10 @@
       detailView.innerHTML = `
         <div class="back-bar">
           <button class="back-btn" id="btn-back" type="button">← Volver a builds</button>
-          <button class="toggle-all-btn" id="btn-toggle-all" type="button">Expandir todo</button>
+          <div style="display:flex;gap:8px;align-items:center;">
+            ${build.isCustom ? `<button class="del-build-btn" id="btn-delete-custom-build" type="button">🗑️ Eliminar</button>` : ""}
+            <button class="toggle-all-btn" id="btn-toggle-all" type="button">Expandir todo</button>
+          </div>
         </div>
 
         <div class="hero-banner" style="background-position: ${sprite.x} ${sprite.y};">
@@ -3194,6 +3651,19 @@
       document.getElementById("btn-back").addEventListener("click", () => {
         location.hash = "";
       });
+
+      const delBuildBtn = document.getElementById("btn-delete-custom-build");
+      if (delBuildBtn) {
+        delBuildBtn.addEventListener("click", () => {
+          const remaining = loadCustomBuilds().filter(cb => cb.id !== build.id);
+          saveCustomBuilds(remaining);
+          const idx = BUILDS.findIndex(x => x.id === build.id);
+          if (idx !== -1) BUILDS.splice(idx, 1);
+          populateClassFilter();
+          location.hash = "";
+          renderList();
+        });
+      }
 
       document.getElementById("btn-toggle-all").addEventListener("click", () => {
         const boxes = [...detailView.querySelectorAll("details.section")];
@@ -3520,6 +3990,14 @@
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
+
+    document.getElementById("open-add-build-btn").addEventListener("click", () => {
+      pobTab = "pob";
+      openAddBuildModal();
+    });
+    addBuildModal.addEventListener("click", e => {
+      if (e.target === addBuildModal) addBuildModal.classList.add("hidden");
+    });
 
     document.getElementById("toggle-res-calc-btn").addEventListener("click", () => {
       const p = document.getElementById("res-calc-panel");
