@@ -1298,9 +1298,1834 @@
       return `<img class="${className}" src="icons/${encodeURIComponent(file)}" alt="" loading="lazy" onerror="this.style.display='none'" />`;
     }
 
-    /* === MAPEO DE COORDENADAS EN LA HOJA DE SPRITES DE EQUIPO (6x6) === */
+    /* === MAPEO DE COORDENADAS EN LA HOJA DE SPRITES DE EQUIPO (6x6) ===
+       Fila 0: Espada 2H, Espada 1H, Hacha 2H, Hacha 1H, Maza, Daga
+       Fila 1: Varita, Cetro, Bastón (Quarterstaff), Lanza, Arco, Ballesta
+       Fila 2: Escudo Torre, Broquel/Escudo, Carcaj, Casco Placa, Capucha, Corona/Diadema
+       Fila 3: Pechera Placa, Pechera Cuero, Túnica/Manto, Guanteletes, Guantes Cuero, Grebas
+       Fila 4: Botas Cuero, Cinturón, Anillo Rubí, Anillo Zafiro, Amuleto Oro, Talismán Hueso
+       Fila 5: Frasco Vida, Frasco Maná, Joya/Símbolo, Joya Esmeralda, Joya Rubí, Runa/Medallón
+    */
     function getGearIconStyle(type) {
       const t = String(type || "").toLowerCase();
       let row = 0, col = 0;
-      
-      if (t.includes("gran espada") || t.includes("esp
+
+      if (t.includes("espada 2h") || t.includes("gran espada") || t.includes("two-hand sword")) { row = 0; col = 0; }
+      else if (t.includes("espada")) { row = 0; col = 1; }
+      else if (t.includes("hacha 2h")) { row = 0; col = 2; }
+      else if (t.includes("hacha") || t.includes("axe")) { row = 0; col = 3; }
+      else if (t.includes("maza") || t.includes("mace") || t.includes("trenchtimbre")) { row = 0; col = 4; }
+      else if (t.includes("daga") || t.includes("dagger") || t.includes("knife") || t.includes("claw") || t.includes("garra")) { row = 0; col = 5; }
+      else if (t.includes("varita") || t.includes("wand") || t.includes("foco") || t.includes("focus")) { row = 1; col = 0; }
+      else if (t.includes("cetro") || t.includes("sceptre") || t.includes("scepter")) { row = 1; col = 1; }
+      else if (t.includes("bastón") || t.includes("quarterstaff") || t.includes("staff") || t.includes("chimes")) { row = 1; col = 2; }
+      else if (t.includes("lanza") || t.includes("spear")) { row = 1; col = 3; }
+      else if (t.includes("arco") || t.includes("bow") || t.includes("quill rain") || t.includes("death's harp")) { row = 1; col = 4; }
+      else if (t.includes("ballesta") || t.includes("crossbow")) { row = 1; col = 5; }
+      else if (t.includes("escudo") || t.includes("shield") || t.includes("banner") || t.includes("surrender") || t.includes("remorse") || t.includes("guardian")) { row = 2; col = 0; }
+      else if (t.includes("buckler") || t.includes("broquel")) { row = 2; col = 1; }
+      else if (t.includes("carcaj") || t.includes("quiver")) { row = 2; col = 2; }
+      else if (t.includes("casco") || t.includes("helm") || t.includes("thrillsteel") || t.includes("bonemeld")) { row = 2; col = 3; }
+      else if (t.includes("capucha") || t.includes("hood")) { row = 2; col = 4; }
+      else if (t.includes("corona") || t.includes("crown")) { row = 2; col = 5; }
+      else if (t.includes("túnica") || t.includes("manto") || t.includes("cloak") || t.includes("robe") || t.includes("sacrosanctum")) { row = 3; col = 2; }
+      else if (t.includes("pecho") || t.includes("pechera") || t.includes("armadura") || t.includes("body") || t.includes("carcass") || t.includes("impulse") || t.includes("hyrri")) { row = 3; col = 0; }
+      else if (t.includes("guantes") || t.includes("gloves") || t.includes("gauntlets") || t.includes("grip") || t.includes("snakebite") || t.includes("plaguefinger") || t.includes("winds")) { row = 3; col = 4; }
+      else if (t.includes("botas") || t.includes("boots") || t.includes("trampletoe") || t.includes("wanderlust") || t.includes("ullr") || t.includes("bushwhack")) { row = 4; col = 0; }
+      else if (t.includes("cinturón") || t.includes("belt") || t.includes("goregirdle") || t.includes("mageblood")) { row = 4; col = 1; }
+      else if (t.includes("anillo") || t.includes("ring") || t.includes("taming") || t.includes("ming") || t.includes("blackheart") || t.includes("brotherhood") || t.includes("polcirkeln") || t.includes("evergrasping")) { row = 4; col = 2; }
+      else if (t.includes("amuleto") || t.includes("amulet") || t.includes("effigy")) { row = 4; col = 4; }
+      else if (t.includes("talismán") || t.includes("talisman")) { row = 4; col = 5; }
+      else if (t.includes("frasco") || t.includes("flask")) { row = 5; col = 0; }
+      else if (t.includes("joya") || t.includes("jewel") || t.includes("gaze") || t.includes("darkness") || t.includes("rakiata")) { row = 5; col = 3; }
+      else if (t.includes("runa") || t.includes("rune")) { row = 5; col = 5; }
+      else if (t.includes("accesorio")) { row = 4; col = 2; }
+      else { row = 5; col = 5; }
+
+      const x = (col * 20) + "%";
+      const y = (row * 20) + "%";
+      return `background-position: ${x} ${y};`;
+    }
+
+    function parseUniqueItems(uniquesStr) {
+      if (!uniquesStr || isUnverifiedText(uniquesStr)) return [];
+      const raw = String(uniquesStr).trim();
+      if (/^ninguno/i.test(raw)) return [];
+      return raw.split(/,|;|\by\b/gi)
+        .map(s => s.replace(/\.$/, "").trim())
+        .filter(s => s.length > 2 && !s.toLowerCase().includes("no verificado"));
+    }
+
+    function inferUniqueTypeLabel(name) {
+      const n = String(name || "").toLowerCase();
+      if (n.includes("sword") || n.includes("espada")) return "Espada";
+      if (n.includes("axe") || n.includes("hacha")) return "Hacha";
+      if (n.includes("mace") || n.includes("maza") || n.includes("trenchtimbre")) return "Maza / Cetro";
+      if (n.includes("knife") || n.includes("dagger") || n.includes("daga")) return "Daga";
+      if (n.includes("spear") || n.includes("lanza")) return "Lanza";
+      if (n.includes("sceptre") || n.includes("cetro")) return "Cetro";
+      if (n.includes("bow") || n.includes("rain") || n.includes("harp")) return "Arco";
+      if (n.includes("shield") || n.includes("banner") || n.includes("surrender") || n.includes("remorse") || n.includes("guardian")) return "Escudo";
+      if (n.includes("helm") || n.includes("thrillsteel") || n.includes("bonemeld")) return "Casco";
+      if (n.includes("cloak") || n.includes("jack") || n.includes("ire") || n.includes("heart") || n.includes("sacrosanctum")) return "Armadura";
+      if (n.includes("grip") || n.includes("snakebite") || n.includes("plaguefinger") || n.includes("winds")) return "Guantes";
+      if (n.includes("boots") || n.includes("trampletoe") || n.includes("wanderlust") || n.includes("ullr") || n.includes("bushwhack")) return "Botas";
+      if (n.includes("belt") || n.includes("goregirdle") || n.includes("mageblood")) return "Cinturón";
+      if (n.includes("ring") || n.includes("taming") || n.includes("ming") || n.includes("blackheart") || n.includes("brotherhood") || n.includes("polcirkeln")) return "Anillo";
+      if (n.includes("effigy")) return "Amuleto";
+      if (n.includes("gaze") || n.includes("darkness") || n.includes("rakiata")) return "Joya";
+      if (n.includes("chimes")) return "Bastón / Foco";
+      return "Objeto Único";
+    }
+
+    const BUILDS = [
+      {
+        id: "b0",
+        name: "Cyclone / Perforate Bleed Master at Arms",
+        cls: "Duelist",
+        ascendancy: "Master at Arms",
+        tier: "Tier S",
+        difficulty: "Fácil",
+        budget: "Bajo",
+        excels: "Mapas rápidos, campaña y jefes",
+        source: "MMOPixel / Mobalytics",
+        author: "Cyclon & MMOPixel",
+        guideDate: "12 dic 2026",
+        sourceUrl: "https://mobalytics.gg/poe-2/builds/cyclons-definitiv-guide-to-cyclone",
+        summary: "Aprovecha el nuevo Duelist de la 1.0 con sangrado automático gracias a Blood of the Arena. Limpias mapas manteniendo pulsado Cyclone mientras Herald of Blood encadena explosiones, y en jefes cambias de set de arma para perforar con Perforate y detonar el sangrado acumulado con Rending Dash.",
+        pros: ["Limpieza comodísima de un botón con Cyclone y explosiones", "Sangrado automático sin parries complejos", "Sin objetos únicos obligatorios"],
+        cons: ["Muy dependiente del daño físico del arma", "Consumo continuo de maná", "Combate cuerpo a cuerpo expuesto"],
+        variants: [
+          { stage: "Campaña (Actos 1–6)", detail: "Bloodied Blade en Acto 1. Perforate al nv. 14. Cyclone al nv. 22." },
+          { stage: "Endgame temprano", detail: "Weapon Set 1 para Cyclone (área) y Set 2 para Perforate (daño enfocado)." },
+          { stage: "Endgame", detail: "Integración de Banners permanentes, Overleech y armas raras de alto daño físico." }
+        ],
+        skills: [
+          { name: "Cyclone", role: "Limpieza principal (Set 1)", attr: "FUE / DES", supports: ["Rage", "Added Physical Damage", "Maim"] },
+          { name: "Perforate", role: "Daño a jefes (Set 2)", attr: "FUE / DES", supports: ["Ruthless", "Cruelty", "Bleeding Magnify"] },
+          { name: "Rending Dash", role: "Movilidad y detonador", attr: "DES", supports: ["Faster Attacks"] }
+        ],
+        spirit: ["Herald of Blood (Explosiones por sangrado)", "War Banner (Daño contra jefes)", "Defiance Banner"],
+        leveling: ["Acto 1: Bloodied Blade", "Nv. 14: Perforate", "Nv. 22: Cyclone", "Acto 2 Prueba: Blood of the Arena"],
+        rotation: {
+          clear: "Atraviesa los grupos manteniendo Cyclone; Herald of Blood limpia el resto.",
+          boss: "Set 2: Perforate hasta acumular sangrados, Rending Dash para rematar."
+        },
+        ascendancyOrder: ["1. Blood of the Arena", "2. Manifold Master", "3. Weapon Mastery", "4. Iron Fortitude"],
+        gear: {
+          priorities: [
+            { slot: "Arma (Espada 2H)", stat: "Daño Físico base alto, % Daño Físico, Velocidad de ataque" },
+            { slot: "Armadura", stat: "Vida máxima, Armadura alta, Resistencias" },
+            { slot: "Accesorios", stat: "Daño físico plano, Vida, Resistencia al Caos" }
+          ],
+          uniques: "The Taming, Trampletoe, Redblade Banner",
+          runesJewels: "Runas de daño físico en arma, Joyas de vida y velocidad de ataque"
+        },
+        passives: ["Nodos de daño con espada de 2 manos", "Rage al golpear", "Vida y reducción de daño físico"],
+        atlas: "Mecánicas densas de monstruos (Breach, Delirium)",
+        tips: ["Actualiza tu espada de dos manos cada 5 niveles", "No busques crítico hasta el endgame tardío"],
+        popularity: "15,2 % del ladder en poe.ninja (Top #1)"
+      },
+      {
+        id: "b1",
+        name: "Lacerate & Cleave Gladiator",
+        cls: "Duelist",
+        ascendancy: "Gladiator",
+        tier: "Tier A",
+        difficulty: "Fácil",
+        budget: "Bajo",
+        excels: "Supervivencia, bloqueo y mapas",
+        source: "Maxroll.gg",
+        author: "Crouching_Tuna",
+        guideDate: "11 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/gladiator-lacerate-guide",
+        summary: "Gladiador clásico adaptado a la 1.0 que alcanza el bloqueo máximo de ataques y hechizos con escudo, mientras desgarra enemigos con Lacerate y Cleave aplicando sangrados masivos y explosiones de sangre.",
+        pros: ["Bloqueo de ataques y hechizos al 75%+", "Explosiones de sangre pasivas que limpian pantallas", "Muy seguro en Bosses"],
+        cons: ["Daño a un solo objetivo más pausado", "Dependiente de buen escudo de armadura"],
+        variants: [
+          { stage: "Campaña", detail: "Cleave y Sunder hasta el Acto 3, luego Lacerate." },
+          { stage: "Endgame", detail: "Bloqueo máximo con pasivos de escudo y daño por sangrado." }
+        ],
+        skills: [
+          { name: "Lacerate", role: "Ataque principal", attr: "FUE / DES", supports: ["Bleeding Touch", "Melee Physical Damage"] },
+          { name: "Cleave", role: "Daño en área", attr: "FUE", supports: ["Maim", "Faster Attacks"] }
+        ],
+        spirit: ["Blood and Sand", "War Banner"],
+        leveling: ["Cleave en Acto 1", "Sunder en Acto 2", "Lacerate + Escudo en Acto 3"],
+        rotation: { clear: "Lacerate en abanico; explosiones de Gladiator limpian.", boss: "Lacerate para sangrado + Shield Bash para aturdir." },
+        ascendancyOrder: ["1. Blood in the Water", "2. Gratuitous Violence", "3. Painforged", "4. Versatile Combatant"],
+        gear: {
+          priorities: [
+            { slot: "Arma (Hacha 1H)", stat: "Daño físico plano, velocidad" },
+            { slot: "Escudo", stat: "Probabilidad de Bloqueo, Armadura alta" }
+          ],
+          uniques: "Jack the Axe, Surrender (Endgame)",
+          runesJewels: "Runas de bloqueo y daño por sangrado"
+        },
+        passives: ["Nodos de escudo, probabilidad de bloqueo, daño de sangrado físico"],
+        atlas: "Expediciones, Heist y rituales",
+        tips: ["No sacrifiques bloqueo por un poco de daño", "Usa Shield Charge para moverte rápido"],
+        popularity: "6,4 % en poe.ninja"
+      },
+      {
+        id: "b2",
+        name: "Blade of Night & Viper Strike Assassin",
+        cls: "Shadow",
+        ascendancy: "Assassin",
+        tier: "Tier S",
+        difficulty: "Media",
+        budget: "Bajo",
+        excels: "Velocidad de campaña, mapas y burst a jefes",
+        source: "Mobalytics",
+        author: "m1py",
+        guideDate: "13 dic 2026",
+        sourceUrl: "https://mobalytics.gg/poe-2/builds/m1py-shadow-daggers-levelling",
+        summary: "Build de dagas para Shadow en 1.0. Set 1 limpia a toda velocidad encadenando sigilo (Shroud) con Blade of Night, y el Set 2 derrite jefes combinando Ethereal Knives con veneno letal mediante Viper Strike.",
+        pros: ["Movilidad extrema con reset de Shroud", "Burst de veneno colosal en jefes", "Evasión alta"],
+        cons: ["Estilo de juego activo de 2 armas", "Frágil ante golpes grandes directos"],
+        variants: [
+          { stage: "Campaña", detail: "Shroud + Ethereal Knives + Viper Strike en Acto 1." },
+          { stage: "Endgame temprano", detail: "Doble set de dagas bloqueadas; rotación rítmica." }
+        ],
+        skills: [
+          { name: "Blade of Night", role: "Limpieza principal (Set 1)", attr: "DES / INT", supports: ["Lightning Attunement", "Innervate"] },
+          { name: "Viper Strike", role: "Veneno masivo (Set 2)", attr: "DES / INT", supports: ["Escalating Poison", "Corrosion"] },
+          { name: "Shroud", role: "Sigilo y reset de cooldown", attr: "DES", supports: ["Faster Attacks"] }
+        ],
+        spirit: ["Shroud", "Herald of Agony"],
+        leveling: ["Acto 1: Shroud + Viper Strike", "Nv. 12: Blade of Night", "Prueba: First Blood"],
+        rotation: { clear: "Shroud -> Blade of Night -> Shroud en cadena.", boss: "Shroud -> Ethereal Knives -> Viper Strike x2." },
+        ascendancyOrder: ["1. First Blood", "2. Reaper's Touch", "3. Soul Collector", "4. Into the Shadows"],
+        gear: {
+          priorities: [
+            { slot: "Dagas (Ambas manos)", stat: "Daño físico, Daño de veneno, Prob. Crítico" },
+            { slot: "Pecho", stat: "Evasión alta, Escudo de energía, Vida" }
+          ],
+          uniques: "Bino's Kitchen Knife, Snakebite",
+          runesJewels: "Runas de veneno y daño crítico"
+        },
+        passives: ["Daño con dagas, multiplicador de veneno, evasión y velocidad"],
+        atlas: "Essence, Harvest y mapas rápidos",
+        tips: ["Mantén Shroud activo antes de atacar", "Usa dagas con velocidad de ataque base alta"],
+        popularity: "7,8 % en poe.ninja"
+      },
+      {
+        id: "b3",
+        name: "Ethereal Knives Poison Trickster",
+        cls: "Shadow",
+        ascendancy: "Trickster",
+        tier: "Tier A",
+        difficulty: "Media",
+        budget: "Medio",
+        excels: "Mapeo veloz, defensa híbrida EV/ES",
+        source: "poe.ninja",
+        author: "Dan_PoE",
+        guideDate: "12 dic 2026",
+        sourceUrl: "https://poe2db.tw",
+        summary: "Aprovecha la velocidad de lanzamiento y el daño de área de Ethereal Knives convertido a veneno gracias a las ventajas defensivas del Trickster, logrando un mapa fluidísimo y regeneración de escudo insuperable.",
+        pros: ["Velocidad de movimiento y casteo altísima", "Sustento pasivo masivo al matar", "Inmune a ralentizaciones"],
+        cons: ["Escalado de daño requiere armas con +Nivel", "Maná ajustado al principio"],
+        variants: [
+          { stage: "Leveo", detail: "Ethereal Knives puro en Acto 1; venenos en Acto 3." },
+          { stage: "Endgame", detail: "Escape Artist y Soul Drinker con garras/dagas de hechizo." }
+        ],
+        skills: [
+          { name: "Ethereal Knives", role: "Habilidad principal", attr: "DES / INT", supports: ["Poison Chance", "Unbound Ailments", "Pierce"] },
+          { name: "Whirling Blades", role: "Movilidad", attr: "DES", supports: ["Faster Attacks"] }
+        ],
+        spirit: ["Herald of Agony", "Grace"],
+        leveling: ["Ethereal Knives desde nivel 1", "Pierce soporte en Acto 2", "Inmunidades de Trickster"],
+        rotation: { clear: "Whirling Blades -> Ethereal Knives en abanico.", boss: "Planta Wither Totem -> Spam de Ethereal Knives." },
+        ascendancyOrder: ["1. Polymath", "2. Escape Artist", "3. Soul Drinker", "4. One with the Shadows"],
+        gear: {
+          priorities: [
+            { slot: "Daga/Varita", stat: "+Nivel de hechizos, Daño de veneno, Velocidad de lanzamiento" },
+            { slot: "Pecho", stat: "Híbrido Evasión/Escudo de Energía alto" }
+          ],
+          uniques: "Carcass Jack, Ming's Heart",
+          runesJewels: "Runas de daño de hechizo y vida"
+        },
+        passives: ["Daño físico y de caos, escudo de energía, evasión"],
+        atlas: "Legion, Breach y mapas abiertos",
+        tips: ["Busca daño de veneno en joyas", "Usa un frasco de Jade con % Evasión"],
+        popularity: "4,1 % en poe.ninja"
+      },
+      {
+        id: "b4",
+        name: "Shield Wall Warbringer",
+        cls: "Warrior",
+        ascendancy: "Warbringer",
+        tier: "Tier S",
+        difficulty: "Fácil",
+        budget: "Bajo",
+        excels: "Todo terreno: mapas, jefes y SSF/Hardcore",
+        source: "Maxroll.gg",
+        author: "carn",
+        guideDate: "11 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/shield-wall-warbringer-build-guide",
+        summary: "Levanta fisuras gigantescas de Shield Wall que cruzan la pantalla y detónalas con gritos de guerra, saltos o Sunder. Combina daño explosivo con una dureza excepcional basada en Armadura y Bloqueo.",
+        pros: ["Dureza extrema (Armadura y bloqueo)", "Daño en área masivo y detonaciones", "Excelente para SSF / HC"],
+        cons: ["Shield Wall se obtiene al nivel 22", "Depende de ritmo de gritos de guerra"],
+        variants: [
+          { stage: "Campaña (1–21)", detail: "Habilidades cuerpo a cuerpo de Warrior." },
+          { stage: "Nv. 22+", detail: "Cambio total a Shield Wall con escudo pesado." }
+        ],
+        skills: [
+          { name: "Shield Wall", role: "Generador de fisuras", attr: "FUE", supports: ["Ahn's Citadel", "Kaom's Madness"] },
+          { name: "Fortifying Cry", role: "Detonador y generación de Rage", attr: "FUE", supports: ["Warcaller"] },
+          { name: "Sunder", role: "Rotura de armadura y daño", attr: "FUE", supports: ["Melee Physical Damage"] }
+        ],
+        spirit: ["War Banner", "Determination"],
+        leveling: ["Leveo con Heavy Strike / Sunder", "Nv. 22: Shield Wall", "Añade Fortifying Cry"],
+        rotation: { clear: "Lanza Shield Wall -> detona con Fortifying Cry o Leap Slam.", boss: "Infernal Cry -> Shield Wall -> Fortifying Cry -> Sunder." },
+        ascendancyOrder: ["1. Warcaller's Bellow", "2. Ancestral Might", "3. Unstoppable Force", "4. Battle-Hardened"],
+        gear: {
+          priorities: [
+            { slot: "Escudo", stat: "Armadura máxima (escala Shield Wall), Bloqueo" },
+            { slot: "Arma (Maza 1H)", stat: "Daño físico, Velocidad de ataque, Aturdimiento" }
+          ],
+          uniques: "Thrillsteel, Lioneye's Remorse",
+          runesJewels: "Runas de armadura y daño físico"
+        },
+        passives: ["Nodos de armadura, escudo, vida y daño de golpes con maza"],
+        atlas: "Expedition, Ritual, Bossing",
+        tips: ["Comercia o apuesta oro por el escudo con más armadura posible", "Usa Leap Slam para detonar fisuras al avanzar"],
+        popularity: "11,2 % en poe.ninja"
+      },
+      {
+        id: "b5",
+        name: "Permafrost Bolt Witchhunter",
+        cls: "Mercenary",
+        ascendancy: "Witchhunter",
+        tier: "Tier S",
+        difficulty: "Fácil",
+        budget: "Bajo",
+        excels: "Campaña sin únicos, mapas seguros y congelación",
+        source: "Maxroll.gg",
+        author: "aer0",
+        guideDate: "11 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/permafrost-bolt-witchhunter-build-guide",
+        summary: "Ballestero que congela pantallas enteras con ráfagas perforantes de Permafrost Bolts y hace estallar a los enemigos helados con Fragmentation Rounds. Defensivamente combina Evasión con Sorcery Ward.",
+        pros: ["Control total de enemigos (congelación)", "Limpieza instantánea con Fragmentation Rounds", "Seguridad a distancia"],
+        cons: ["Requiere disparar a media distancia", "Depende de recarga de munición"],
+        variants: [
+          { stage: "Campaña", detail: "Permafrost Bolts + Fragmentation Rounds en Set 1 y 2." },
+          { stage: "Endgame", detail: "Escalado de Evasión para engordar Sorcery Ward." }
+        ],
+        skills: [
+          { name: "Permafrost Bolts", role: "Congelación y limpieza", attr: "FUE / DES", supports: ["Close Combat II", "Pierce"] },
+          { name: "Fragmentation Rounds", role: "Detonación en área", attr: "FUE / DES", supports: ["Close Combat II", "Added Cold Damage"] },
+          { name: "Explosive Grenade", role: "Burst en jefes", attr: "DES", supports: ["Fire Damage"] }
+        ],
+        spirit: ["Sorcery Ward", "Herald of Ice"],
+        leveling: ["Permafrost Bolts desde Acto 1", "Fragmentation Rounds para limpiar", "Evasión en armadura"],
+        rotation: { clear: "Dispara Permafrost Bolts para congelar -> Fragmentation Rounds para estallar.", boss: "Permafrost Bolts a media distancia -> Explosive Grenade." },
+        ascendancyOrder: ["1. Pitiless Killer", "2. Judge, Jury, and Executioner", "3. Obsessive Rituals", "4. Ceremonial Ablution"],
+        gear: {
+          priorities: [
+            { slot: "Ballesta", stat: "Daño físico/frío, Velocidad de ataque" },
+            { slot: "Pecho", stat: "Evasión máxima (escala Sorcery Ward), Vida, Resistencias" }
+          ],
+          uniques: "Grip of Winter, Blackheart, Wanderlust",
+          runesJewels: "Runas de daño frío y penetración"
+        },
+        passives: ["Daño de ballesta, proyectiles, penetración de frío y evasión"],
+        atlas: "Blight, Strongboxes, Mapas lineales",
+        tips: ["Configura Permafrost y Fragmentation en dos teclas con la misma arma", "Acércate a los jefes para que impacten todos los proyectiles"],
+        popularity: "9,5 % en poe.ninja"
+      },
+      {
+        id: "b6",
+        name: "Minion Army Spirit Walker",
+        cls: "Huntress",
+        ascendancy: "Spirit Walker",
+        tier: "Tier S",
+        difficulty: "Fácil",
+        budget: "Bajo",
+        excels: "Mapas relajados, jefes y progresión SSF",
+        source: "Maxroll.gg",
+        author: "Equipo Maxroll",
+        guideDate: "13 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/minion-army-spirit-walker-build-guide",
+        summary: "Empieza la campaña con granadas de ballesta para avanzar rápido y transiciona en el Acto 2 a un ejército de esbirros con Wild Protector que limpia mapas y derrite jefes de forma pasiva.",
+        pros: ["Juego extremadamente seguro y relajado", "Leveo rápido con granadas en Acto 1", "Perfecta para SSF"],
+        cons: ["Cambio de estilo al Acto 2", "Depende de conseguir +Nivel de esbirros"],
+        variants: [
+          { stage: "Acto 1", detail: "Lanza y granadas (Explosive, Gas, Flash)." },
+          { stage: "Acto 2+", detail: "Ejército de esbirros con Wild Protector." }
+        ],
+        skills: [
+          { name: "Wild Protector", role: "Compañero y buff", attr: "INT / DES", supports: ["Lightning Attunement", "Hulking Minions"] },
+          { name: "Explosive Grenade", role: "Leveo inicial Acto 1", attr: "DES", supports: ["Elemental Armament"] }
+        ],
+        spirit: ["Wild Protector", "War Banner", "Minion Reservas"],
+        leveling: ["Granadas en Acto 1", "Cambio a esbirros en Acto 2", "Cetros con +Nivel de esbirros"],
+        rotation: { clear: "Avanza dejando que Wild Protector y tus esbirros arrasen.", boss: "Invoca esbirros -> Gas Grenade -> Mantente a salvo esquivando." },
+        ascendancyOrder: ["1. Wild Communion", "2. Bonded Pack", "3. Spirit Infusion", "4. Nature's Aegis"],
+        gear: {
+          priorities: [
+            { slot: "Cetro / Lanza", stat: "+Nivel a habilidades de esbirros, Spirit" },
+            { slot: "Casco / Pecho", stat: "Vida, Escudo de energía, Resistencias" }
+          ],
+          uniques: "Trenchtimbre, Bones of Ullr",
+          runesJewels: "Runas de daño de esbirros y vida"
+        },
+        passives: ["Vida de esbirros, daño de esbirros, velocidad de ataque de compañeros"],
+        atlas: "Ritual, Abyss, Essence",
+        tips: ["Busca cetros con +1 a gemas de esbirros en mercaderes", "Usa Flash Grenade para aturdir jefes"],
+        popularity: "5,8 % en poe.ninja"
+      },
+      {
+        id: "b7",
+        name: "Minion Army Lich",
+        cls: "Witch",
+        ascendancy: "Lich",
+        tier: "Tier A",
+        difficulty: "Fácil",
+        budget: "Bajo",
+        excels: "Seguridad en mapas, jefes y escalado a endgame",
+        source: "Maxroll.gg",
+        author: "helmbreaker",
+        guideDate: "13 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/minion-army-lich-build-guide",
+        summary: "Invocadora clásica llevada al extremo defensivo con la ascendencia Lich. Escudo de energía masivo con Eternal Life y Soulless Form, comandando esqueletos incendiarios, espíritus y espectros.",
+        pros: ["Defensa de Escudo de Energía inmensa", "Daño automático constante", "Excelente progresión"],
+        cons: ["Movilidad inicial algo pausada", "Necesita mucho Spirit en equipo"],
+        variants: [
+          { stage: "Campaña", detail: "Skeletal Arsonists + Volcano con Raging Spirits." },
+          { stage: "Endgame", detail: "Spectres, Bones of Ullr y escudo de energía masivo." }
+        ],
+        skills: [
+          { name: "Skeletal Arsonists", role: "Daño principal esbirros", attr: "INT", supports: ["Added Fire", "Minion Damage"] },
+          { name: "Volcano (Raging Spirits)", role: "Invocación en ráfaga", attr: "INT", supports: ["Last Gasp", "Rapid Attacks"] }
+        ],
+        spirit: ["Raging Spirits", "Skeletal Warriors", "Ravenous Swarm"],
+        leveling: ["Esqueletos en Acto 1", "Volcano en Acto 2", "Lich en Acto 3"],
+        rotation: { clear: "Avanza y lanza Volcano sobre packs para invocar espíritus.", boss: "Frost Bomb para reducir resistencias -> Spam de Volcano." },
+        ascendancyOrder: ["1. Eternal Life", "2. Soulless Form", "3. Commander of Darkness", "4. Bone Barrier"],
+        gear: {
+          priorities: [
+            { slot: "Cetro", stat: "+Nivel a todas las habilidades de esbirros, Daño de esbirros" },
+            { slot: "Pecho / Casco", stat: "Escudo de energía alto, Spirit, Resistencias" }
+          ],
+          uniques: "Bones of Ullr, Bonemeld, Evergrasping Ring",
+          runesJewels: "Amanamu's Gaze, Runas de esbirros"
+        },
+        passives: ["Nodos de esbirros, escudo de energía, vida y reservas"],
+        atlas: "Delve, Blight, Harbinger",
+        tips: ["Activa Raging Spirits desde el panel de habilidades", "No descuides la regeneración de tu Escudo de Energía"],
+        popularity: "6,9 % en poe.ninja"
+      },
+      {
+        id: "b8",
+        name: "Poisonburst Arrow Pathfinder",
+        cls: "Ranger",
+        ascendancy: "Pathfinder",
+        tier: "Tier A",
+        difficulty: "Media",
+        budget: "Bajo",
+        excels: "Velocidad extrema en mapas y farmeo eficiente",
+        source: "Maxroll.gg",
+        author: "Crouching_Tuna",
+        guideDate: "11 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/poisonburst-arrow-pathfinder",
+        summary: "Una de las limpiadoras más veloces en 1.0. Comienza con combos de rayo, cambia a Gas Arrow en la 1.ª Prueba y termina arrasando mapas con Poisonburst Arrow propagando venenos y explosiones de Herald of Plague.",
+        pros: ["Velocidad de movimiento inigualable", "Explosiones de veneno en cadena", "Sustento de frascos permanente"],
+        cons: ["Gasto de maná inicial elevado", "Requiere arco físico/caos de buen nivel"],
+        variants: [
+          { stage: "Acto 1", detail: "Lightning Rod + Lightning Arrow." },
+          { stage: "Acto 2+", detail: "Gas Arrow + Toxic Growth." },
+          { stage: "Endgame", detail: "Poisonburst Arrow + Herald of Plague." }
+        ],
+        skills: [
+          { name: "Poisonburst Arrow", role: "Limpieza y veneno", attr: "DES", supports: ["Bursting Plague", "Void Manipulation", "Pierce"] },
+          { name: "Gas Arrow", role: "Daño en área temprano", attr: "DES", supports: ["Scattershot", "Unbound Ailments"] }
+        ],
+        spirit: ["Herald of Plague", "Grace"],
+        leveling: ["Lightning Arrow en Acto 1", "Gas Arrow tras 1.ª Prueba", "Poisonburst en mapas"],
+        rotation: { clear: "Dispara Poisonburst Arrow y corre; Herald of Plague limpia.", boss: "Cubre con Gas Arrow -> Detona con Toxic Growth." },
+        ascendancyOrder: ["1. Overwhelming Toxicity", "2. Sustainable Practices", "3. Master Surgeon", "4. Nature's Reprisal"],
+        gear: {
+          priorities: [
+            { slot: "Arco", stat: "Daño físico/caos plano alto, Velocidad de ataque" },
+            { slot: "Carcaj", stat: "Daño de caos, Vida, Maná por baja" }
+          ],
+          uniques: "Plaguefinger, Quill Rain (leveo)",
+          runesJewels: "Joya Sapphire con Maná por baja, Runas de velocidad"
+        },
+        passives: ["Daño de proyectiles, duración de veneno, evasión y frascos"],
+        atlas: "Legion, Breach, Mapas abiertos",
+        tips: ["El veneno escala con el golpe físico inicial", "Consigue una joya con maná por baja cuanto antes"],
+        popularity: "4,8 % en poe.ninja"
+      },
+      {
+        id: "b9",
+        name: "Falling Thunder Martial Artist",
+        cls: "Monk",
+        ascendancy: "Martial Artist",
+        tier: "Tier A",
+        difficulty: "Media",
+        budget: "Bajo",
+        excels: "Limpieza en mapas abiertos y burst de rayo",
+        source: "Maxroll.gg",
+        author: "Equipo Maxroll",
+        guideDate: "11 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/falling-thunder-martial-artist-build-guide",
+        summary: "Monje ágil de rayo y hielo que genera Cargas de Poder mediante Killing Palm y las descarga con Falling Thunder para barrer pantallas enteras con explosiones.",
+        pros: ["Limpieza espectacular en mapas abiertos", "Gran movilidad y saltos", "Muy fluido con combos"],
+        cons: ["Requiere mantener cargas de poder", "Combate cuerpo a cuerpo activo"],
+        variants: [
+          { stage: "Campaña", detail: "Killing Palm + Falling Thunder." },
+          { stage: "Endgame", detail: "Motor de Combo con Whirling Assault y Tempest Bell." }
+        ],
+        skills: [
+          { name: "Falling Thunder", role: "Habilidad de descarga principal", attr: "DES / INT", supports: ["Nova Projectiles", "Added Lightning Damage"] },
+          { name: "Storm Wave", role: "Aplicar Shock", attr: "DES / INT", supports: ["Rage I", "Rapid Attacks"] }
+        ],
+        spirit: ["Herald of Ice", "Herald of Thunder"],
+        leveling: ["Killing Palm en Acto 1", "Falling Thunder en Acto 2", "Heraldos tras King in the Mists"],
+        rotation: { clear: "Devour para cargas -> Falling Thunder sobre packs.", boss: "Storm Wave -> Siphoning Strike -> Falling Thunder a máxima carga." },
+        ascendancyOrder: ["1. Martial Master", "2. Inner Peace", "3. Flurry of Blows", "4. Enlightened Flow"],
+        gear: {
+          priorities: [
+            { slot: "Bastón (Quarterstaff)", stat: "Daño elemental, Prob. Crítico, Velocidad" },
+            { slot: "Guantes", stat: "Velocidad de ataque, +Nivel cuerpo a cuerpo" }
+          ],
+          uniques: "Ailith's Chimes, Winds of Change",
+          runesJewels: "Runas de daño eléctrico y crítico"
+        },
+        passives: ["Daño de rayo, cargas de poder, velocidad de ataque y crítico"],
+        atlas: "Mapas abiertos, Delirium, Abyss",
+        tips: ["Cambia Nova Projectiles por Fist of War en jefes", "Mantén cargas activas antes de iniciar jefes"],
+        popularity: "2,2 % en poe.ninja"
+      },
+      {
+        id: "b10",
+        name: "Disciple of Varashta Plant",
+        cls: "Sorceress",
+        ascendancy: "Disciple of Varashta",
+        tier: "Tier S",
+        difficulty: "Media",
+        budget: "Bajo",
+        excels: "Supervivencia extrema (HC/jefes) y cobertura total",
+        source: "Maxroll.gg",
+        author: "goratha",
+        guideDate: "13 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/disciple-of-varashta-plant-build-guide",
+        summary: "Hechicera defensiva de plantas físicas (Entangle y Thrashing Vines) y Djinns aliados. Cobertura automática de pantalla con Escudo de Energía masivo y Chaos Inoculation.",
+        pros: ["Tanque de primer nivel (ideal HC)", "Entangle apunta automáticamente", "Lleva Bastón y Foco a la vez"],
+        cons: ["Dependiente de +Nivel a hechizos", "Rotación de múltiples botones en jefes"],
+        variants: [
+          { stage: "Campaña", detail: "Entangle + Contagion + Essence Drain." },
+          { stage: "Endgame", detail: "Chaos Inoculation con Escudo de Energía puro." }
+        ],
+        skills: [
+          { name: "Entangle", role: "Limpieza automática", attr: "INT", supports: ["Physical Spell Damage", "Efficacy"] },
+          { name: "Thrashing Vines", role: "Daño a jefes", attr: "INT", supports: ["Efficiency", "Cruelty"] }
+        ],
+        spirit: ["Mana Remnants", "Djinn Summons"],
+        leveling: ["Contagion en Acto 1", "Entangle en Acto 2", "Bastón + Foco en Acto 3"],
+        rotation: { clear: "Lanza Entangle -> Thunderstorm para detonar.", boss: "Sigil of Power -> Kelari's Brutality -> Entangle x3 -> Thrashing Vines." },
+        ascendancyOrder: ["1. Barya of Ruzhan", "2. Instruments of Power", "3. The Fourth Teaching", "4. Sacred Rituals"],
+        gear: {
+          priorities: [
+            { slot: "Bastón / Foco", stat: "+Nivel a hechizos físicos, Daño de hechizo, Velocidad" },
+            { slot: "Armadura", stat: "Escudo de energía máximo, Resistencias" }
+          ],
+          uniques: "Bushwhack, Effigy of Cruelty",
+          runesJewels: "Amanamu's Gaze, Runas de hechizos"
+        },
+        passives: ["Escudo de energía, daño físico de hechizos, reservas y velocidad"],
+        atlas: "Metamorph, Delve, Bossing",
+        tips: ["Usa Sigil of Power en el Weapon Set II contra jefes", "No actives CI hasta tener buen Escudo de Energía"],
+        popularity: "3,8 % en poe.ninja"
+      },
+      {
+        id: "b11",
+        name: "Walking Calamity Shaman (Bear Druid)",
+        cls: "Druid",
+        ascendancy: "Shaman",
+        tier: "Tier S",
+        difficulty: "Media",
+        budget: "Medio",
+        excels: "Limpieza caminando, tanque extremo y jefes",
+        source: "Maxroll.gg",
+        author: "cptngarbage & Dmitro",
+        guideDate: "12 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/walking-calamity-shaman-build-guide",
+        summary: "Conviértete en Oso: acumula Rage con Ferocious Roar y activa Walking Calamity para invocar una lluvia de meteoros constante a tu alrededor mientras caminas limpiando mapas.",
+        pros: ["Estilo cómodo (daño mientras caminas)", "Extremadamente tanque", "Excelente daño en jefes"],
+        cons: ["Gestión constante de Rage y bufos", "Equipamiento de endgame costoso"],
+        variants: [
+          { stage: "Campaña", detail: "Forma de Oso con Maul, Furious Slam y Shockwave Totem." },
+          { stage: "Endgame", detail: "Walking Calamity + Herald of Ice + Armadura pesada." }
+        ],
+        skills: [
+          { name: "Walking Calamity", role: "Lluvia de meteoros", attr: "FUE / INT", supports: ["Added Fire", "Area of Effect"] },
+          { name: "Maul", role: "Generador de Rage y sustento", attr: "FUE", supports: ["Rage III", "Mana Leech"] }
+        ],
+        spirit: ["Herald of Ice", "Savage Fury"],
+        leveling: ["Maul en Acto 1", "Furious Slam en Acto 2", "Walking Calamity en Acto 4"],
+        rotation: { clear: "Ferocious Roar -> Activa Walking Calamity -> Camina y limpia.", boss: "Mantén Walking Calamity -> Rampage -> Maul para recargar Rage." },
+        ascendancyOrder: ["1. Reactive Growth", "2. Sacred Flow", "3. Avatar of Evolution", "4. Wisdom of the Maji"],
+        gear: {
+          priorities: [
+            { slot: "Talismán", stat: "+Nivel a habilidades de ataque, Daño físico, Rage" },
+            { slot: "Pecho (Armadura)", stat: "Armadura alta, '% Armadura aplica a elemental', Vida" }
+          ],
+          uniques: "Cloak of Flame, Goregirdle, Polcirkeln",
+          runesJewels: "Runas de daño físico y fuego"
+        },
+        passives: ["Nodos de forma de oso, armadura, vida máxima, Rage"],
+        atlas: "Ritual, Breach, Delve",
+        tips: ["Nunca uses Goregirdle sin Cloak of Flame", "Pon Mana Leech en Maul si te falta maná"],
+        popularity: "4,6 % en poe.ninja"
+      },
+      {
+        id: "b12",
+        name: "Storm Call Arc Elementalist",
+        cls: "Sorceress",
+        ascendancy: "Elementalist",
+        tier: "Tier A",
+        difficulty: "Fácil",
+        budget: "Bajo",
+        excels: "Limpieza de pantalla y control de masas",
+        source: "poe.ninja",
+        author: "Mathil",
+        guideDate: "12 dic 2026",
+        sourceUrl: "https://poe2db.tw",
+        summary: "Hechicera de rayos clásica que encadena relámpagos masivos con Arc y desata tormentas concentradas con Storm Call, aplicando parálisis (Shock) y borrando oleadas de monstruos.",
+        pros: ["Limpieza instantánea a distancia", "Visuales espectaculares de relámpagos", "Segura y barata"],
+        cons: ["Frágil contra golpes físicos grandes", "Depende de posicionamiento"],
+        variants: [
+          { stage: "Campaña", detail: "Spark y Arc desde Acto 1." },
+          { stage: "Endgame", detail: "Storm Call para bosses con penetración eléctrica." }
+        ],
+        skills: [
+          { name: "Arc", role: "Limpieza en cadena", attr: "INT", supports: ["Added Lightning", "Elemental Focus", "Chain"] },
+          { name: "Storm Call", role: "Daño concentrado a jefes", attr: "INT", supports: ["Concentrated Effect", "Lightning Penetration"] }
+        ],
+        spirit: ["Wrath", "Herald of Thunder"],
+        leveling: ["Spark en Acto 1", "Arc al nv. 12", "Storm Call al nv. 24"],
+        rotation: { clear: "Spam de Arc para borrar pantallas.", boss: "Coloca Sigil of Power -> Lanza Storm Call en ráfaga." },
+        ascendancyOrder: ["1. Shaper of Storms", "2. Mastermind of Discord", "3. Heart of Destruction", "4. Bastion of Elements"],
+        gear: {
+          priorities: [
+            { slot: "Bastón", stat: "+Nivel a gemas de rayo, Daño de hechizo, Velocidad de lanzamiento" },
+            { slot: "Anillos", stat: "Vida, Velocidad de casteo, Resistencia eléctrica" }
+          ],
+          uniques: "Inpulse's Broken Heart, Call of the Brotherhood",
+          runesJewels: "Runas de daño eléctrico y crítico"
+        },
+        passives: ["Daño de rayo, velocidad de lanzamiento, escudo de energía, vida"],
+        atlas: "Blight, Legion, Harbinger",
+        tips: ["Usa Bastion of Elements para absorber daño", "Mantén distancia con los jefes"],
+        popularity: "5,3 % en poe.ninja"
+      },
+      {
+        id: "b13",
+        name: "Ice Shot Deadeye",
+        cls: "Ranger",
+        ascendancy: "Deadeye",
+        tier: "Tier A",
+        difficulty: "Media",
+        budget: "Bajo",
+        excels: "Mapeo ultrarrápido y control por frío",
+        source: "Maxroll.gg",
+        author: "Crouching_Tuna",
+        guideDate: "13 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/deadeye-ice-shot-starter",
+        summary: "Arquetipo de arquera de hielo por excelencia en 1.0. Congela y ralentiza a todos los enemigos con Ice Shot y ráfagas de flechas múltiples que rebotan por las paredes.",
+        pros: ["Velocidad de mapeo estelar", "Enemigos congelados permanentemente", "Daño a gran distancia"],
+        cons: ["Supervivencia ajustada ante jefes", "Requiere arco con buen daño elemental"],
+        variants: [
+          { stage: "Campaña", detail: "Ice Shot + Volley desde Acto 1." },
+          { stage: "Endgame", detail: "Rebotes y flechas múltiples con Deadeye." }
+        ],
+        skills: [
+          { name: "Ice Shot", role: "Ataque principal", attr: "DES", supports: ["Added Cold", "Greater Multiple Projectiles", "Pierce"] },
+          { name: "Snipe", role: "Disparo cargado a Bosses", attr: "DES", supports: ["Hypothermia", "Cold Penetration"] }
+        ],
+        spirit: ["Grace", "Herald of Ice"],
+        leveling: ["Ice Shot en Acto 1", "GMP en Acto 3", "Nodos de velocidad"],
+        rotation: { clear: "Ice Shot en ráfaga para congelar y estallar packs.", boss: "Snipe cargado a distancia." },
+        ascendancyOrder: ["1. Gathering Winds", "2. Ricochet", "3. Endless Munitions", "4. Focal Point"],
+        gear: {
+          priorities: [
+            { slot: "Arco", stat: "Daño de frío alto, Velocidad de ataque, Crítico" },
+            { slot: "Carcaj", stat: "Flechas adicionales, Daño de frío, Vida" }
+          ],
+          uniques: "Death's Harp, Hyrri's Ire",
+          runesJewels: "Runas de daño frío y velocidad"
+        },
+        passives: ["Daño de arco, proyectiles, velocidad de movimiento, frío"],
+        atlas: "Breach, Legion, Mapas de pasillo",
+        tips: ["Usa Ricochet para que las flechas reboten en espacios cerrados", "Usa Blink Arrow para reposicionarte"],
+        popularity: "6,1 % en poe.ninja"
+      },
+      {
+        id: "b14",
+        name: "Boneshatter Titan",
+        cls: "Warrior",
+        ascendancy: "Titan",
+        tier: "Tier A",
+        difficulty: "Fácil",
+        budget: "Bajo",
+        excels: "Aturdimiento en cadena, campaña y jefes",
+        source: "Maxroll.gg",
+        author: "cptngarbage",
+        guideDate: "13 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/boneshatter-titan-leveling-guide",
+        summary: "Guerrero de golpes contundentes centrado en preparar aturdimientos pesados y detonar ondas de choque con Boneshatter. Se mantiene intacto y muy fiable en la 1.0 gracias a su enorme capacidad de control físico y resistencia.",
+        pros: ["Aturde a grupos enteros y frena ataques peligrosos de jefes", "Progresión muy sólida en campaña y SSF sin necesitar únicos", "Gran reserva de vida y armadura física"],
+        cons: ["Velocidad de ataque y limpieza más pausada que builds de proyectiles", "Requiere calcular bien el umbral de aturdimiento antes de detonar Boneshatter"],
+        variants: [
+          { stage: "Campaña", detail: "Leveo de Warrior preparando Stun con golpes básicos/slams y detonando con Boneshatter." },
+          { stage: "Endgame", detail: "No verificado (consultar sección endgame actualizada de cptngarbage en Maxroll)." }
+        ],
+        skills: [
+          { name: "Boneshatter", role: "Detonador principal de enemigos preparados para Stun", attr: "FUE", supports: ["No verificado"] },
+          { name: "Preparación de Stun / Gritos", role: "Acumular aturdimiento en raros y jefes", attr: "FUE", supports: ["No verificado"] }
+        ],
+        spirit: ["No verificado"],
+        leveling: ["Sube con maza a dos manos buscando el mayor daño físico plano posible y activa Boneshatter sobre objetivos listos para aturdir."],
+        rotation: {
+          clear: "Golpea el pack para dejarlos listos para Stun y detona todo el grupo de un golpe con Boneshatter.",
+          boss: "Acumula aturdimiento con habilidades de impacto pesado y descarga Boneshatter en las ventanas de Stun."
+        },
+        ascendancyOrder: ["No verificado (priorizar nodos de Stun, daño físico y defensa de Titan)."],
+        gear: {
+          priorities: [
+            { slot: "Arma (Maza 2H)", stat: "Daño físico plano alto, % Daño físico, acumulación de Stun" },
+            { slot: "Armadura", stat: "Armadura alta, Vida máxima y Resistencias elementales al 75 %" }
+          ],
+          uniques: "Ninguno obligatorio. No verificado para endgame.",
+          runesJewels: "No verificado."
+        },
+        passives: ["No verificado (priorizar daño físico a dos manos, acumulación de aturdimiento, Vida y Armadura)."],
+        atlas: "No verificado.",
+        tips: ["No lances Boneshatter en vacío: asegúrate de que el enemigo tenga el indicador de listo para aturdir para disparar la onda expansiva.", "Renueva tu maza a dos manos cada pocos niveles en los mercaderes."],
+        popularity: "~5 % en los tres ladders top 1.000 en el lanzamiento de la 1.0."
+      },
+      {
+        id: "b15",
+        name: "Grenade Mercenary Tactician",
+        cls: "Mercenary",
+        ascendancy: "Tactician",
+        tier: "Tier A",
+        difficulty: "Fácil",
+        budget: "Bajo",
+        excels: "Daño explosivo a jefes, área y control con Pin",
+        source: "Maxroll.gg",
+        author: "ZIGGYD",
+        guideDate: "14 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/grenade-mercenary-leveling-guide",
+        summary: "Bombardeo constante de granadas que cubre pantallas enteras de explosiones, inmoviliza a todos los enemigos mediante Pin gracias a Tactician y escala una defensa masiva de Armadura y Deflexión.",
+        pros: ["Daño altísimo contra jefes y limpieza en área enorme", "Inmoviliza (Pin) a los enemigos con todo el daño de proyectiles desde Acto 3", "También puede jugarse como Witchhunter o Gemling Legionnaire"],
+        cons: ["Mucho brillo y saturación visual por las explosiones continuas", "En 1.0 las granadas consumen enfriamiento por cada disparo en secuencia"],
+        variants: [
+          { stage: "Campaña", detail: "Combinación de Flash, Oil, Gas y Explosive Grenade mientras desbloqueas nodos de recarga." },
+          { stage: "Endgame", detail: "Tactician con Iron Reflexes, conversión de Armadura a Deflection y la nueva gema Scrap Collector." }
+        ],
+        skills: [
+          { name: "Explosive Grenade", role: "Daño principal en área y jefes", attr: "FUE / DES", supports: ["Evitar exceso de Multishot I en 1.0"] },
+          { name: "Gas Grenade", role: "Nubes tóxicas detonables (bufada en 1.0)", attr: "DES", supports: ["No verificado"] },
+          { name: "Flash Grenade / Oil Grenade", role: "Aturdimiento, ralentización y escape", attr: "FUE / DES", supports: ["No verificado"] }
+        ],
+        spirit: ["Scrap Collector (nueva gema de espíritu añadida en la versión 1.0)."],
+        leveling: ["Lanza siempre las granadas por delante antes de entrar en salas peligrosas y usa Flash Grenade si te rodean."],
+        rotation: {
+          clear: "Abre con Flash u Oil Grenade para frenar/inmovilizar al grupo y cubre la zona con Explosive y Gas Grenade.",
+          boss: "Inmoviliza con Pin y rota Explosive Grenade, Gas Grenade y Flash Grenade a medida que se recargan."
+        },
+        ascendancyOrder: [
+          "1. Right Where We Want Them (en Acto 3, aplica Pin con todo daño de proyectil).",
+          "2. Polish That Gear (otorga Deflection a partir de tu Armadura).",
+          "3. No verificado.",
+          "4. No verificado."
+        ],
+        gear: {
+          priorities: [
+            { slot: "Ballesta", stat: "Daño físico y elemental plano alto, velocidad de ataque/recarga" },
+            { slot: "Armadura (Pecho, Guantes, Botas)", stat: "Armadura y Evasión (Iron Reflexes), Vida máxima, Fuerza y Resistencias" }
+          ],
+          uniques: "No verificado.",
+          runesJewels: "No verificado."
+        },
+        passives: ["Clústeres de Grenadier y cooldown de granadas", "Suppressing Fire + Fearful Paralysis", "Iron Reflexes, Polymathy, Leather Bound Gauntlets y Glancing Blows"],
+        atlas: "No verificado.",
+        tips: ["No corras hacia los monstruos antes de tirar Flash u Oil Grenade.", "Actualiza tus frascos de vida con frecuencia y prioriza Fuerza para ganar más Vida."],
+        popularity: "No verificado."
+      },
+      {
+        id: "b16",
+        name: "Lightning Spear Amazon",
+        cls: "Huntress",
+        ascendancy: "Amazon",
+        tier: "Tier A",
+        difficulty: "Media",
+        budget: "Bajo",
+        excels: "Limpieza ultrarrápida y daño consistente a jefes",
+        source: "Maxroll.gg",
+        author: "Equipo Maxroll",
+        guideDate: "13 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/lightning-spear-amazon",
+        summary: "Arroja lanzas eléctricas que estallan al impactar en múltiples arcos secundarios que barren packs enteros, mientras combina Storm Lance y Explosive Spear potenciados con cargas de Frenzy para derretir jefes.",
+        pros: ["Limpieza de mapas rapidísima con arcos de rayo en área", "Daño muy consistente a un objetivo combinando Storm Lance y Explosive Spear", "Gran capa defensiva híbrida de Evasión, Escudo de Energía y Deflexión"],
+        cons: ["Exige ir renovando la lanza cada pocos niveles durante la campaña", "Requiere gestionar cargas de Frenzy y el maná en jefes largos"],
+        variants: [
+          { stage: "Campaña temprana (Actos 1–3)", detail: "Parry con Buckler + Disengage para generar Frenzy Charges y potenciar Explosive Spear; Frost Bomb en jefes." },
+          { stage: "Campaña tardía y Endgame", detail: "Sustituye el Buckler por un Shrine Sceptre de pureza elemental, escala Spectral Ward con Evasión y añade Mirage Archer." }
+        ],
+        skills: [
+          { name: "Lightning Spear", role: "Limpieza principal en área", attr: "DES", supports: ["Lightning Attunement", "Elemental Armament I", "Deliberation"] },
+          { name: "Storm Lance", role: "Daño sostenido a jefes con Frenzy Charges", attr: "DES", supports: ["Lightning Attunement"] },
+          { name: "Explosive Spear", role: "Detonar lanzas y burst inmediato", attr: "DES", supports: ["Overabundance I", "Short Fuse I"] },
+          { name: "Sniper's Mark", role: "Sustento de maná en peleas largas", attr: "DES", supports: ["Mark of Siphoning"] }
+        ],
+        spirit: ["Herald of Thunder", "Wind Dancer", "Ghost Dance", "Mirage Archer (enlazado a Lightning Spear al conseguir +20 Spirit extra)"],
+        leveling: ["Usa Iron Rings en Acto 1, bloquea ataques con Parry + Disengage para ganar Frenzy Charges, y al nivel 51 craftea o compra una Seaglass Spear (hasta llegar a Akoyan Spear)."],
+        rotation: {
+          clear: "Lanza Lightning Spear sobre los grupos; los proyectiles secundarios electrocutan y barren el pack.",
+          boss: "Aplica Sniper's Mark y Frost Bomb → arroja Storm Lance hasta el límite gastando Frenzy Charges → detona con Explosive Spear."
+        },
+        ascendancyOrder: ["No verificado (orden exacto de las 4 pruebas de Amazon en 1.0)."],
+        gear: {
+          priorities: [
+            { slot: "Lanza (Spear)", stat: "Daño plano de Rayo o Físico alto (Seaglass Spear en nv. 51 → Akoyan Spear)" },
+            { slot: "Guantes y Anillos", stat: "Daño plano de Rayo o Físico a ataques, Vida y Resistencias" },
+            { slot: "Pechera, Casco y Botas", stat: "Evasión alta en pechera (escala Spectral Ward), Escudo de Energía y Velocidad" }
+          ],
+          uniques: "Shrine Sceptre, Against the Darkness",
+          runesJewels: "Lesser Desert Rune, Lesser Storm Rune, Lesser Glacial Rune y Lesser Iron Rune."
+        },
+        passives: ["Spectral Ward (+1 ES máximo por cada 12 de Evasión en pechera)", "Resto de nodos: No verificado."],
+        atlas: "No verificado.",
+        tips: ["Visita al mercader cada vez que subas de nivel para cazar lanzas con mejor daño base.", "Cambia el Buckler por un Shrine Sceptre en Acto 3 cuando tu daño te permita prescindir de Parry."],
+        popularity: "No verificado."
+      },
+      {
+        id: "b17",
+        name: "Minion Army Infernalist",
+        cls: "Witch",
+        ascendancy: "Infernalist",
+        tier: "Tier A",
+        difficulty: "Fácil",
+        budget: "Bajo",
+        excels: "Seguridad total, jefes y ejército de esbirros ígneos",
+        source: "Maxroll.gg",
+        author: "Equipo Maxroll",
+        guideDate: "15 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/minion-army-infernalist-build-guide",
+        summary: "Comanda una legión de esqueletos incendiarios, Raging Spirits invocados con Volcano, esbirros levantados con Unearth y tu Sabueso Infernal (Loyal Hellhound) que aplica Ignición y Fire Exposure mientras absorbe parte del daño que recibes.",
+        pros: ["Estilo comodísimo y muy seguro mientras tus esbirros limpian y distraen enemigos", "Gran mitigación física y elemental combinando Altered Flesh con resistencias altas", "Progresión clarísima desde Acto 1 hasta el endgame min-max"],
+        cons: ["Muy dependiente de conseguir +Nivel a todas las habilidades de esbirros y Spirit", "Requiere gestionar varias maldiciones, ofertas y activaciones de espíritu"],
+        variants: [
+          { stage: "Campaña", detail: "Skeletal Arsonists + Volcano invocando Raging Spirits + Unearth + Elemental Weakness y Frost Bomb." },
+          { stage: "Mapas tempranos", detail: "Bonemeld (+2 Minion Skills), botas Bones of Ullr y amuleto con Essence Infusion." },
+          { stage: "Endgame / Min-Max", detail: "Pechera Sacrosanctum, escudo Prism Guardian, anillo Evergrasping Ring y Espectros con Minion Splash II." }
+        ],
+        skills: [
+          { name: "Volcano", role: "Disparador principal para invocar Raging Spirits e incendiar", attr: "INT", supports: ["Overabundance I"] },
+          { name: "Skeletal Arsonists", role: "Bombardeo principal de esbirros", attr: "INT", supports: ["No verificado"] },
+          { name: "Unearth", role: "Levantar esbirros temporales de cadáveres", attr: "INT", supports: ["No verificado"] },
+          { name: "Pain Offering + Elemental Weakness / Frost Bomb", role: "Bufo a esbirros y reducción de resistencias", attr: "INT", supports: ["No verificado"] }
+        ],
+        spirit: ["Raging Spirits (activar clic derecho en el panel de gemas)", "Skeletal Arsonists", "Skeletal Warriors"],
+        leveling: ["Retira el Skeletal Warrior sobrante al conseguir tu primera gema nv. 3 para invocar dos Skeletal Arsonists; sube Raging Spirits con la gema de espíritu de The Lost City."],
+        rotation: {
+          clear: "Lanza Volcano sobre los grupos para invocar Raging Spirits continuamente y usa Unearth sobre cadáveres.",
+          boss: "Aplica Elemental Weakness y Frost Bomb → activa Pain Offering → mantén 10 Raging Spirits activos lanzando Volcano."
+        },
+        ascendancyOrder: [
+          "1. Loyal Hellhound (enlazado con Fire Exposure y Loyalty para 10 % de reducción de daño).",
+          "2. Altered Flesh (mitigación de daño físico y elemental).",
+          "3. Nodo de Spirit máximo a cambio de reservar 25 % de Vida.",
+          "4. Beidat's Hand (o dos nodos de Vida si tienes menos de 1.400 de Vida)."
+        ],
+        gear: {
+          priorities: [
+            { slot: "Cetro, Casco y Amuleto", stat: "+Nivel a todas las habilidades de esbirros por encima de todo" },
+            { slot: "Pechera y Guantes", stat: "Spirit extra, Escudo de Energía alto, Vida y Resistencias al 75 %" }
+          ],
+          uniques: "Bonemeld, Bones of Ullr, Sacrosanctum, Prism Guardian, Evergrasping Ring, Mageblood",
+          runesJewels: "Primate Talisman en cetro; Talisman of Ralakesh en casco; Instill Essence Infusion en amuleto."
+        },
+        passives: ["No verificado (priorizar daño y vida de esbirros, Spirit, Escudo de Energía y Vida máxima)."],
+        atlas: "No verificado.",
+        tips: ["Cualquier cetro aleatorio con +Nivel a habilidades de esbirros supera a un Rattling Sceptre sin esa estadística.", "Recuerda activar Raging Spirits con clic derecho en la pestaña de habilidades."],
+        popularity: "No verificado."
+      },
+      {
+        id: "b18",
+        name: "Ice Strike Invoker",
+        cls: "Monk",
+        ascendancy: "Invoker",
+        tier: "Tier A",
+        difficulty: "Media",
+        budget: "Bajo",
+        excels: "Combate cuerpo a cuerpo ultrarrápido y burst a jefes",
+        source: "Maxroll.gg",
+        author: "Equipo Maxroll",
+        guideDate: "11 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/tempest-flurry-invoker-leveling-guide",
+        summary: "Monje cuerpo a cuerpo de hielo y rayo que golpea a velocidad vertiginosa con Ice Strike para disparar ondas expansivas de Charged Staff, limpia packs al instante con Shattering Palm y coloca dobles campanas Tempest Bell sobre los jefes.",
+        pros: ["Limpieza explosiva encadenando Shattering Palm con Ice Strike y Charged Staff", "Daño brutal contra jefes con doble Tempest Bell", "Puede escalar en endgame hasta 10.000 de Escudo de Energía con Chaos Inoculation y Meditate"],
+        cons: ["Muy dependiente de encontrar un Quarterstaff con alta velocidad de ataque y daño elemental", "Mejoras de endgame como Rakiata's Flow son muy caras"],
+        variants: [
+          { stage: "Campaña Acto 1", detail: "Killing Palm, Frozen Locus y Frost Bomb hasta desbloquear Ice Strike." },
+          { stage: "Campaña media / Mapas", detail: "Ice Strike + Charged Staff sostenido con Combat Frenzy y Resonance." },
+          { stage: "Endgame (CI)", detail: "Transición a Chaos Inoculation con Escudo de Energía masivo (hasta 10.000 ES + Meditate)." }
+        ],
+        skills: [
+          { name: "Ice Strike", role: "Ataque principal cuerpo a cuerpo", attr: "DES / INT", supports: ["No verificado"] },
+          { name: "Tempest Bell", role: "Burst masivo en jefes (colocar 2 campanas)", attr: "DES / INT", supports: ["No verificado"] },
+          { name: "Shattering Palm", role: "Iniciador de limpieza en packs grandes", attr: "DES / INT", supports: ["No verificado"] },
+          { name: "Hand of Chayula", role: "Generar Power y Frenzy Charges", attr: "DES / INT", supports: ["Sniper's Mark", "Ailith's Chimes"] }
+        ],
+        spirit: ["Charged Staff", "Combat Frenzy", "Wind Dancer", "Ghost Dance", "Elemental Conflux"],
+        leveling: ["Completa los encuentros de Acto 1 (Miller para Killing Palm, Brambleghast para Frozen Locus, Red Vale para Glacial Cascade) y activa Combat Frenzy al conseguir una gema de espíritu nv. 8."],
+        rotation: {
+          clear: "Entra en los packs grandes con Shattering Palm y hazlos estallar con Ice Strike mientras Charged Staff está activo.",
+          boss: "Llega con Charged Staff activo → 4 golpes de Ice Strike → coloca 1.ª Tempest Bell → 4 golpes más → 2.ª Tempest Bell → golpea ambas campanas."
+        },
+        ascendancyOrder: [
+          "1. I am the Thunder… (añade daño de rayo para electrocutar).",
+          "2. …and I Shall Rage (gran enfriamiento de burst).",
+          "3. Lead me through Grace… (otorga Spirit según tu Evasión y Escudo de Energía).",
+          "4. Sunder my Enemies… (o Meditate en versión defensiva CI)."
+        ],
+        gear: {
+          priorities: [
+            { slot: "Arma (Quarterstaff)", stat: "Velocidad de ataque > +% Daño elemental > Prob. Crítico > Daño plano" },
+            { slot: "Armadura", stat: "Mínimo ~850 Evasión y ~300 ES para sostener el Spirit; en endgame CI puro ES" }
+          ],
+          uniques: "Ailith's Chimes, Rakiata's Flow",
+          runesJewels: "No verificado."
+        },
+        passives: ["Resonance (convierte Frenzy en Power Charges)", "Dampening Shield y umbrales de Stun basados en ES"],
+        atlas: "No verificado.",
+        tips: ["Congelar Tempest Bell contra un jefe también activa Combat Frenzy para darte Power Charges.", "Si te falta Inteligencia para Elemental Conflux, bájale un par de niveles a esa gema."],
+        popularity: "No verificado."
+      },
+      {
+        id: "b19",
+        name: "Lunar Assault Werewolf Oracle",
+        cls: "Druid",
+        ascendancy: "Oracle",
+        tier: "Tier A",
+        difficulty: "Media",
+        budget: "Bajo",
+        excels: "Congelación constante, combos ágiles y manada de lobos",
+        source: "Maxroll.gg",
+        author: "zen_m",
+        guideDate: "11 dic 2026",
+        sourceUrl: "https://maxroll.gg/poe2/build-guides/lunar-assault-werewolf-oracle-build-guide",
+        summary: "Druida metamorfo en forma de Hombre Lobo centrado en frío: barre packs con el arco helado de Lunar Assault y Herald of Ice, salta con Pounce para invocar hasta 7 lobos compañeros y desgarra jefes congelados con Shred + Cross Slash.",
+        pros: ["Control total del combate gracias a la acumulación ultrarrápida de congelación", "Sinergia muy divertida entre forma de lobo, fragmentos de hielo y hasta 7 lobos compañeros", "Gran movilidad entrando y saliendo con Pounce y Cross Slash"],
+        cons: ["Rotación de jefes con varias habilidades encadenadas", "Dependiente de mantener un buen Talismán actualizado"],
+        variants: [
+          { stage: "Acto 1", detail: "Talismán en forma de Werewolf con Shred, Lunar Assault, Pounce, Frost Bomb y Herald of Ice." },
+          { stage: "Acto 2 en adelante", detail: "Añade Arctic Howl (congelación instantánea al 70 %+) y Cross Slash para concentrar los Ice Fragments." }
+        ],
+        skills: [
+          { name: "Lunar Assault", role: "Limpieza principal en arco frontal y congelación", attr: "FUE / INT", supports: ["No verificado"] },
+          { name: "Shred", role: "Combo cuerpo a cuerpo que arranca Ice Fragments en jefes", attr: "FUE / INT", supports: ["No verificado"] },
+          { name: "Pounce", role: "Salto, Predator's Mark e invocación de hasta 7 lobos", attr: "FUE / INT", supports: ["No verificado"] },
+          { name: "Arctic Howl + Cross Slash + Frost Bomb", role: "Congelación instantánea y Exposure", attr: "FUE / INT", supports: ["No verificado"] }
+        ],
+        spirit: ["Herald of Ice (hace estallar enemigos congelados al limpiar mapas)."],
+        leveling: ["Equipa un Talismán y selecciona la forma de Werewolf en tu inventario; en Acto 2 añade Arctic Howl y Cross Slash para completar el combo."],
+        rotation: {
+          clear: "Salta con Pounce para marcar e invocar lobos y barre los grupos con Lunar Assault + explosiones de Herald of Ice.",
+          boss: "Lanza Frost Bomb → congela con Lunar Assault (usa Arctic Howl al llegar al 70 %+) → golpea con Shred → junta los fragmentos con Cross Slash."
+        },
+        ascendancyOrder: ["No verificado (orden exacto de las 4 pruebas de Oracle en 1.0)."],
+        gear: {
+          priorities: [
+            { slot: "Talismán", stat: "Forma de Werewolf seleccionada, daño físico y de frío alto, velocidad de ataque" },
+            { slot: "Armadura y Accesorios", stat: "Vida máxima, Resistencias elementales al 75 % y daño plano de frío/físico" }
+          ],
+          uniques: "No verificado.",
+          runesJewels: "No verificado."
+        },
+        passives: ["No verificado (priorizar daño de forma de lobo, daño de frío, acumulación de congelación y supervivencia)."],
+        atlas: "No verificado.",
+        tips: ["Asegúrate de llegar a los jefes con el máximo posible de 7 lobos activos.", "Usa Arctic Howl en cuanto la barra de congelación del jefe pase del 70 % para congelarlo al instante."],
+        popularity: "No verificado."
+      }
+    ];
+
+    /* === GESTIÓN DE USUARIO Y TRACKER === */
+    const STORAGE_KEY = "poe2_tracker_app_v1";
+    let appState = loadState();
+    let onlyTracked = false;
+    let checklistFilter = "all"; // "all" | "miss" | "have"
+    let pendingAction = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            return {
+              currentUser: parsed.currentUser || null,
+              users: parsed.users || {}
+            };
+          }
+        }
+      } catch (e) {}
+      return { currentUser: null, users: {} };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function getActiveUser() {
+      if (!appState.currentUser) return null;
+      return appState.users[appState.currentUser] || null;
+    }
+
+    function registerOrLoginUser(rawName) {
+      const name = String(rawName || "").trim();
+      if (!name) return false;
+      if (!appState.users[name]) {
+        appState.users[name] = {
+          name,
+          createdAt: new Date().toLocaleDateString("es-ES"),
+          trackedBuilds: {}
+        };
+      }
+      appState.currentUser = name;
+      saveState();
+      return true;
+    }
+
+    function ensureBuildRecord(user, buildId) {
+      if (!user.trackedBuilds[buildId]) {
+        user.trackedBuilds[buildId] = {
+          tracking: true,
+          checked: {},
+          customItems: []
+        };
+      }
+      return user.trackedBuilds[buildId];
+    }
+
+    function isUnverifiedText(txt) {
+      const lower = String(txt || "").toLowerCase();
+      return lower.startsWith("no verificado") || lower.startsWith("resto: no verificado") || lower.includes("no verificado (orden exacto");
+    }
+
+    function getBuildChecklist(build) {
+      const user = getActiveUser();
+      const record = user && user.trackedBuilds[build.id] ? user.trackedBuilds[build.id] : { checked: {}, customItems: [] };
+      const groups = [];
+
+      // 1. Habilidades y soportes
+      const skillItems = [];
+      build.skills.forEach((s, i) => {
+        skillItems.push({
+          id: `sk_${i}`,
+          label: `Habilidad: ${s.name} (${s.role})`,
+          done: Boolean(record.checked[`sk_${i}`]),
+          custom: false
+        });
+        s.supports.forEach((sup, j) => {
+          if (!isUnverifiedText(sup)) {
+            skillItems.push({
+              id: `sup_${i}_${j}`,
+              label: `Soporte: ${sup} (para ${s.name})`,
+              done: Boolean(record.checked[`sup_${i}_${j}`]),
+              custom: false
+            });
+          }
+        });
+      });
+      if (skillItems.length) groups.push({ title: "⚔️ Habilidades y Soportes", items: skillItems });
+
+      // 2. Gemas de espíritu
+      const spiritItems = [];
+      build.spirit.forEach((sp, i) => {
+        if (!isUnverifiedText(sp)) {
+          spiritItems.push({
+            id: `sp_${i}`,
+            label: sp,
+            done: Boolean(record.checked[`sp_${i}`]),
+            custom: false
+          });
+        }
+      });
+      if (spiritItems.length) groups.push({ title: "🌟 Gemas de Espíritu", items: spiritItems });
+
+      // 3. Equipo y Únicos (separados individualmente)
+      const gearItems = [];
+      build.gear.priorities.forEach((g, i) => {
+        gearItems.push({
+          id: `gr_${i}`,
+          label: `${g.slot}: ${g.stat}`,
+          done: Boolean(record.checked[`gr_${i}`]),
+          custom: false
+        });
+      });
+      const uniqueList = parseUniqueItems(build.gear.uniques);
+      uniqueList.forEach((uName, i) => {
+        const uid = `unq_${i}`;
+        gearItems.push({
+          id: uid,
+          label: `Único (${inferUniqueTypeLabel(uName)}): ${uName}`,
+          done: Boolean(record.checked[uid]),
+          custom: false
+        });
+      });
+      if (gearItems.length) groups.push({ title: "🛡️ Equipo y Objetos Únicos", items: gearItems });
+
+      // 4. Pruebas de Ascendencia
+      const ascItems = [];
+      build.ascendancyOrder.forEach((asc, i) => {
+        if (!isUnverifiedText(asc) && !asc.toLowerCase().includes("no verificado.")) {
+          ascItems.push({
+            id: `asc_${i}`,
+            label: asc,
+            done: Boolean(record.checked[`asc_${i}`]),
+            custom: false
+          });
+        }
+      });
+      if (ascItems.length) groups.push({ title: "🏅 Pruebas de Ascendencia", items: ascItems });
+
+      // 5. Objetivos personalizados del usuario
+      if (record.customItems && record.customItems.length) {
+        groups.push({
+          title: "📌 Mis Objetivos Añadidos",
+          items: record.customItems.map(c => ({
+            id: c.id,
+            label: c.text,
+            done: Boolean(c.done),
+            custom: true
+          }))
+        });
+      }
+
+      let total = 0;
+      let have = 0;
+      groups.forEach(g => {
+        g.items.forEach(it => {
+          total++;
+          if (it.done) have++;
+        });
+      });
+
+      return {
+        groups,
+        total,
+        have,
+        miss: total - have,
+        pct: total > 0 ? Math.round((have / total) * 100) : 0,
+        isTracking: Boolean(user && user.trackedBuilds[build.id] && user.trackedBuilds[build.id].tracking)
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    /* === ELEMENTOS DEL DOM === */
+    const listView = document.getElementById("list-view");
+    const detailView = document.getElementById("detail-view");
+    const grid = document.getElementById("builds-grid");
+    const searchEl = document.getElementById("search");
+    const classEl = document.getElementById("filter-class");
+    const tierEl = document.getElementById("filter-tier");
+    const diffEl = document.getElementById("filter-difficulty");
+    const countEl = document.getElementById("results-count");
+    const resetBtn = document.getElementById("reset-filters");
+    const trackedFilterBtn = document.getElementById("filter-tracked-btn");
+    const userBanner = document.getElementById("user-banner");
+    const openUserBtn = document.getElementById("open-user-btn");
+    const userModal = document.getElementById("user-modal");
+    const userModalContent = document.getElementById("user-modal-content");
+
+    [...new Set(BUILDS.map(b => b.cls))].sort().forEach(cls => {
+      const opt = document.createElement("option");
+      opt.value = cls;
+      opt.textContent = cls;
+      classEl.appendChild(opt);
+    });
+
+    function updateHeaderAndBanner() {
+      const user = getActiveUser();
+      if (user) {
+        openUserBtn.textContent = `👤 ${user.name}`;
+        openUserBtn.classList.add("logged");
+        trackedFilterBtn.classList.remove("hidden");
+        trackedFilterBtn.classList.toggle("active", onlyTracked);
+
+        const trackedIds = Object.keys(user.trackedBuilds).filter(id => user.trackedBuilds[id].tracking);
+        let totalHave = 0;
+        let totalMiss = 0;
+        trackedIds.forEach(id => {
+          const b = BUILDS.find(x => x.id === id);
+          if (b) {
+            const stats = getBuildChecklist(b);
+            totalHave += stats.have;
+            totalMiss += stats.miss;
+          }
+        });
+
+        userBanner.innerHTML = `
+          <div class="tracker-banner-text">
+            <strong>👤 ${escapeHtml(user.name)} · ${trackedIds.length} ${trackedIds.length === 1 ? "build en seguimiento" : "builds en seguimiento"}</strong>
+            <span>${trackedIds.length ? `✅ ${totalHave} objetos/gemas conseguidos · ⏳ ${totalMiss} pendientes` : "Entra en cualquier build y marca lo que ya tienes y lo que te falta."}</span>
+          </div>
+          <button class="secondary-btn" id="banner-profile-btn" type="button">Ver mi progreso</button>
+        `;
+        document.getElementById("banner-profile-btn").addEventListener("click", openUserModal);
+      } else {
+        openUserBtn.textContent = "👤 Registrar usuario";
+        openUserBtn.classList.remove("logged");
+        trackedFilterBtn.classList.add("hidden");
+        onlyTracked = false;
+
+        userBanner.innerHTML = `
+          <div class="tracker-banner-text">
+            <strong>Crea tu perfil de Tracker personal</strong>
+            <span>Registra tu usuario en 5 segundos para marcar qué equipo y habilidades tienes y qué te falta.</span>
+          </div>
+          <button class="primary-btn" id="banner-register-btn" type="button">Registrar usuario</button>
+        `;
+        document.getElementById("banner-register-btn").addEventListener("click", openUserModal);
+      }
+    }
+
+    function renderList() {
+      updateHeaderAndBanner();
+      const user = getActiveUser();
+      const q = searchEl.value.trim().toLowerCase();
+      const cls = classEl.value;
+      const tier = tierEl.value;
+      const diff = diffEl.value;
+
+      const hasFilters = Boolean(q || cls || tier || diff || onlyTracked);
+      resetBtn.classList.toggle("hidden", !hasFilters);
+
+      const filtered = BUILDS.filter(b => {
+        if (onlyTracked && (!user || !user.trackedBuilds[b.id] || !user.trackedBuilds[b.id].tracking)) return false;
+        if (cls && b.cls !== cls) return false;
+        if (tier && b.tier !== tier) return false;
+        if (diff && b.difficulty !== diff) return false;
+        if (!q) return true;
+        const haystack = [
+          b.name, b.cls, b.ascendancy, b.summary, b.excels,
+          ...b.skills.map(s => s.name), ...b.spirit
+        ].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+
+      countEl.textContent = `Mostrando ${filtered.length} de ${BUILDS.length} builds`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty">${onlyTracked ? "Aún no tienes ninguna build marcada en seguimiento. Entra en una build y pulsa «Seguir build»." : "No hay builds que coincidan con la búsqueda."}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(b => {
+        const sprite = CLASS_SPRITES[b.cls] || { x: "0%", y: "2%" };
+        const tierClass = b.tier.toLowerCase().replace(" ", "-");
+        const stats = getBuildChecklist(b);
+        const showProgress = user && (stats.isTracking || stats.have > 0);
+
+        return `
+          <a class="card ${showProgress ? "tracked" : ""}" href="#${b.id}">
+            <div class="card-banner" style="background-position: ${sprite.x} ${sprite.y};">
+              <div class="card-banner-overlay">
+                <span class="card-class-tag">${escapeHtml(b.cls)}</span>
+                ${showProgress ? `<span class="card-track-pill">⭐ ${stats.pct}%</span>` : ""}
+              </div>
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">${escapeHtml(b.name)}</h2>
+              <div class="card-ascendancy">${escapeHtml(b.ascendancy)}</div>
+              <div class="badges">
+                <span class="badge tier ${tierClass}">${escapeHtml(b.tier)}</span>
+                <span class="badge">Dif.: ${escapeHtml(b.difficulty)}</span>
+                <span class="badge accent">${escapeHtml(b.budget)}</span>
+              </div>
+              <p class="card-summary">${escapeHtml(b.summary)}</p>
+            </div>
+            ${showProgress ? `
+              <div class="card-progress">
+                <div class="progress-labels">
+                  <span class="progress-have">✅ Tengo: ${stats.have}</span>
+                  <span class="progress-miss">⏳ Me faltan: ${stats.miss}</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${stats.pct}%;"></div>
+                </div>
+              </div>
+            ` : ""}
+            <div class="card-footer">
+              <span>${escapeHtml(b.excels)}</span>
+              <strong>${escapeHtml(b.source.split(" / ")[0])}</strong>
+            </div>
+          </a>
+        `;
+      }).join("");
+    }
+
+    function renderDetail(build) {
+      updateHeaderAndBanner();
+      const user = getActiveUser();
+      const sprite = CLASS_SPRITES[build.cls] || { x: "0%", y: "2%" };
+      const tierClass = build.tier.toLowerCase().replace(" ", "-");
+      const stats = getBuildChecklist(build);
+      const uniqueItems = parseUniqueItems(build.gear.uniques);
+
+      const filteredGroups = stats.groups.map(g => {
+        const items = g.items.filter(it => {
+          if (checklistFilter === "have") return it.done;
+          if (checklistFilter === "miss") return !it.done;
+          return true;
+        });
+        return { title: g.title, items };
+      }).filter(g => g.items.length > 0);
+
+      detailView.innerHTML = `
+        <div class="back-bar">
+          <button class="back-btn" id="btn-back" type="button">← Volver a builds</button>
+          <button class="toggle-all-btn" id="btn-toggle-all" type="button">Expandir todo</button>
+        </div>
+
+        <div class="hero-banner" style="background-position: ${sprite.x} ${sprite.y};">
+          <div class="hero-overlay">
+            <span class="hero-subtitle">${escapeHtml(build.cls)} · ${escapeHtml(build.ascendancy)}</span>
+            <h2 class="hero-title">${escapeHtml(build.name)}</h2>
+            <div class="badges">
+              <span class="badge tier ${tierClass}">${escapeHtml(build.tier)}</span>
+              <span class="badge accent">Presupuesto: ${escapeHtml(build.budget)}</span>
+              <span class="badge">Dificultad: ${escapeHtml(build.difficulty)}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRACKER DE LO QUE TIENES Y LO QUE TE FALTA -->
+        <section class="tracker-box">
+          <div class="tracker-header">
+            <h3>📋 Mi Seguimiento ${user ? `(${escapeHtml(user.name)})` : ""}</h3>
+            <button id="btn-track-build" class="${stats.isTracking ? "secondary-btn active" : "primary-btn"}" type="button">
+              ${stats.isTracking ? "⭐ Siguiendo build" : "+ Seguir esta build"}
+            </button>
+          </div>
+
+          <div class="tracker-stats">
+            <div class="stat-pill">
+              <strong style="color:var(--good);">${stats.have}</strong>
+              <small>Ya lo tengo</small>
+            </div>
+            <div class="stat-pill">
+              <strong style="color:var(--warn);">${stats.miss}</strong>
+              <small>Me falta</small>
+            </div>
+            <div class="stat-pill">
+              <strong style="color:var(--accent-bright);">${stats.pct}%</strong>
+              <small>Completado</small>
+            </div>
+          </div>
+
+          <div class="progress-track" style="margin-bottom:12px;">
+            <div class="progress-fill" style="width:${stats.pct}%;"></div>
+          </div>
+
+          <div class="tracker-tabs">
+            <button type="button" class="tab-btn ${checklistFilter === "all" ? "active" : ""}" data-tab="all">Todos (${stats.total})</button>
+            <button type="button" class="tab-btn ${checklistFilter === "miss" ? "active" : ""}" data-tab="miss">⏳ Me falta (${stats.miss})</button>
+            <button type="button" class="tab-btn ${checklistFilter === "have" ? "active" : ""}" data-tab="have">✅ Ya lo tengo (${stats.have})</button>
+          </div>
+
+          <div id="checklist-container">
+            ${filteredGroups.length ? filteredGroups.map(g => `
+              <div class="checklist-group">
+                <div class="checklist-group-title">${escapeHtml(g.title)}</div>
+                ${g.items.map(it => `
+                  <label class="check-item ${it.done ? "done" : ""}">
+                    <span class="check-left">
+                      <input type="checkbox" data-item-id="${escapeHtml(it.id)}" data-custom="${it.custom ? "1" : "0"}" ${it.done ? "checked" : ""} />
+                      <span class="check-text">${escapeHtml(it.label)}</span>
+                    </span>
+                    <span style="display:flex;align-items:center;gap:4px;">
+                      <span class="status-tag ${it.done ? "have" : "miss"}">${it.done ? "Lo tengo" : "Falta"}</span>
+                      ${it.custom ? `<button type="button" class="del-custom-btn" data-del-id="${escapeHtml(it.id)}" title="Eliminar">✕</button>` : ""}
+                    </span>
+                  </label>
+                `).join("")}
+              </div>
+            `).join("") : `<div style="text-align:center;padding:14px;color:var(--text-muted);font-size:0.85rem;">No hay elementos en esta vista.</div>`}
+          </div>
+
+          <form id="add-custom-form" class="add-custom-form">
+            <input id="custom-item-input" type="text" placeholder="Añadir objeto, gema o nota que te falte…" maxlength="120" />
+            <button class="secondary-btn" type="submit">+ Añadir</button>
+          </form>
+        </section>
+
+        <div class="meta-grid">
+          <div class="meta-box"><small>Destaca en</small><strong>${escapeHtml(build.excels)}</strong></div>
+          <div class="meta-box"><small>Autor</small><strong>${escapeHtml(build.author)}</strong></div>
+          <div class="meta-box"><small>Actualizado</small><strong>${escapeHtml(build.guideDate)}</strong></div>
+          <div class="meta-box"><small>Parche</small><strong>v1.0 PoE 2</strong></div>
+        </div>
+
+        <details class="section" open>
+          <summary>📖 Resumen y Estilo de Juego</summary>
+          <div class="section-body"><p>${escapeHtml(build.summary)}</p></div>
+        </details>
+
+        <details class="section" open>
+          <summary>⚖️ Fortalezas y Debilidades</summary>
+          <div class="section-body">
+            <div class="pros-cons">
+              <div class="box-pros">
+                <h4>Fortalezas</h4>
+                <ul>${build.pros.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
+              </div>
+              <div class="box-cons">
+                <h4>Debilidades</h4>
+                <ul>${build.cons.map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="section">
+          <summary>⚔️ Habilidades y Soportes Clave</summary>
+          <div class="section-body">
+            ${build.skills.map(s => `
+              <div class="skill-card">
+                <div class="skill-head">
+                  <div class="skill-title-wrap">
+                    ${getSkillIconHtml(s.name, "skill-icon")}
+                    <span class="skill-name">${escapeHtml(s.name)}</span>
+                  </div>
+                  <span class="skill-attr">${escapeHtml(s.attr)}</span>
+                </div>
+                <div class="skill-role">${escapeHtml(s.role)}</div>
+                <div class="supports-list">
+                  ${s.supports.map(sup => `<span class="support-pill">${escapeHtml(sup)}</span>`).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </details>
+
+        <details class="section">
+          <summary>🛡️ Equipo y Estadísticas Prioritarias</summary>
+          <div class="section-body">
+            <div class="gear-grid">
+              ${build.gear.priorities.map(g => `
+                <div class="gear-item">
+                  <div class="gear-icon" style="${getGearIconStyle(g.slot)}"></div>
+                  <div class="gear-content">
+                    <span class="gear-slot">${escapeHtml(g.slot)}</span>
+                    <div class="gear-stat">${escapeHtml(g.stat)}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+
+            ${uniqueItems.length ? `
+              <div class="uniques-box-separated">
+                <h4 class="uniques-title">✨ Objetos Únicos Recomendados (${uniqueItems.length})</h4>
+                <div class="uniques-list">
+                  ${uniqueItems.map(uName => `
+                    <div class="unique-item-card">
+                      <div class="unique-icon" style="${getGearIconStyle(uName)}"></div>
+                      <div class="unique-info">
+                        <span class="unique-name">${escapeHtml(uName)}</span>
+                        <span class="unique-type">${escapeHtml(inferUniqueTypeLabel(uName))}</span>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            ` : `
+              <div class="uniques-box-separated">
+                <h4 class="uniques-title">✨ Objetos Únicos Recomendados</h4>
+                <p style="margin:0;font-size:0.84rem;color:var(--text-muted);">${escapeHtml(build.gear.uniques)}</p>
+              </div>
+            `}
+
+            <div style="margin-top:12px;font-size:0.84rem;">
+              <strong>Runas y Joyas:</strong> ${escapeHtml(build.gear.runesJewels)}
+            </div>
+          </div>
+        </details>
+
+        <details class="section">
+          <summary>🌟 Gemas de Espíritu y Reserva</summary>
+          <div class="section-body">
+            <ul class="spirit-list">${build.spirit.map(sp => `<li class="spirit-item">${getSkillIconHtml(sp, "spirit-icon")}<span>${escapeHtml(sp)}</span></li>`).join("")}</ul>
+          </div>
+        </details>
+
+        <details class="section">
+          <summary>🗺️ Variantes y Progresión</summary>
+          <div class="section-body">
+            ${build.variants.map(v => `
+              <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+                <strong style="color:var(--accent);display:block;font-size:0.85rem;">${escapeHtml(v.stage)}</strong>
+                <span style="font-size:0.85rem;">${escapeHtml(v.detail)}</span>
+              </div>
+            `).join("")}
+          </div>
+        </details>
+
+        <details class="section">
+          <summary>🔄 Rotación y Consejos de Combate</summary>
+          <div class="section-body">
+            <p><strong>Limpieza de mapas:</strong> ${escapeHtml(build.rotation.clear)}</p>
+            <p><strong>Encuentros con jefes:</strong> ${escapeHtml(build.rotation.boss)}</p>
+            <h4 style="margin:12px 0 6px;font-size:0.88rem;color:var(--accent);">Consejos clave</h4>
+            <ul>${build.tips.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+          </div>
+        </details>
+
+        <details class="section">
+          <summary>🏅 Ascendencia y Pasivos</summary>
+          <div class="section-body">
+            <p><strong>Orden de Pruebas:</strong></p>
+            <ol>${build.ascendancyOrder.map(a => `<li>${escapeHtml(a)}</li>`).join("")}</ol>
+            <p><strong>Nodos clave del árbol:</strong> ${build.passives.join(", ")}</p>
+            <p><strong>Popularidad en ladder poe.ninja:</strong> ${escapeHtml(build.popularity)}</p>
+          </div>
+        </details>
+
+        <footer class="credit-footer">
+          <span>Fuente: <strong>${escapeHtml(build.source)}</strong> · Autor: <strong>${escapeHtml(build.author)}</strong></span>
+          <a href="${escapeHtml(build.sourceUrl)}" target="_blank" rel="noopener noreferrer">Guía Original en ${escapeHtml(build.source.split(" / ")[0])} ↗</a>
+        </footer>
+      `;
+
+      document.getElementById("btn-back").addEventListener("click", () => {
+        location.hash = "";
+      });
+
+      document.getElementById("btn-toggle-all").addEventListener("click", () => {
+        const boxes = [...detailView.querySelectorAll("details.section")];
+        const shouldOpen = boxes.some(d => !d.open);
+        boxes.forEach(d => d.open = shouldOpen);
+      });
+
+      document.getElementById("btn-track-build").addEventListener("click", () => {
+        const u = getActiveUser();
+        if (!u) {
+          pendingAction = () => {
+            const nu = getActiveUser();
+            const rec = ensureBuildRecord(nu, build.id);
+            rec.tracking = true;
+            saveState();
+            renderDetail(build);
+          };
+          openUserModal();
+          return;
+        }
+        const rec = ensureBuildRecord(u, build.id);
+        rec.tracking = !rec.tracking;
+        saveState();
+        renderDetail(build);
+      });
+
+      detailView.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          checklistFilter = btn.dataset.tab;
+          renderDetail(build);
+        });
+      });
+
+      detailView.querySelectorAll('input[type="checkbox"][data-item-id]').forEach(chk => {
+        chk.addEventListener("change", () => {
+          const itemId = chk.dataset.itemId;
+          const isCustom = chk.dataset.custom === "1";
+          const checkedVal = chk.checked;
+
+          const applyCheck = () => {
+            const u = getActiveUser();
+            const rec = ensureBuildRecord(u, build.id);
+            rec.tracking = true;
+            if (isCustom) {
+              const found = rec.customItems.find(c => c.id === itemId);
+              if (found) found.done = checkedVal;
+            } else {
+              rec.checked[itemId] = checkedVal;
+            }
+            saveState();
+            renderDetail(build);
+          };
+
+          if (!getActiveUser()) {
+            pendingAction = applyCheck;
+            openUserModal();
+          } else {
+            applyCheck();
+          }
+        });
+      });
+
+      detailView.querySelectorAll(".del-custom-btn").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.preventDefault();
+          e.stopPropagation();
+          const u = getActiveUser();
+          if (!u) return;
+          const rec = ensureBuildRecord(u, build.id);
+          rec.customItems = rec.customItems.filter(c => c.id !== btn.dataset.delId);
+          saveState();
+          renderDetail(build);
+        });
+      });
+
+      document.getElementById("add-custom-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const input = document.getElementById("custom-item-input");
+        const val = input.value.trim();
+        if (!val) return;
+
+        const addItem = () => {
+          const u = getActiveUser();
+          const rec = ensureBuildRecord(u, build.id);
+          rec.tracking = true;
+          rec.customItems.push({ id: "c_" + Date.now(), text: val, done: false });
+          saveState();
+          renderDetail(build);
+        };
+
+        if (!getActiveUser()) {
+          pendingAction = addItem;
+          openUserModal();
+        } else {
+          addItem();
+        }
+      });
+    }
+
+    /* === MODAL DE REGISTRO Y PERFIL === */
+    function openUserModal() {
+      const user = getActiveUser();
+      const allUserNames = Object.keys(appState.users);
+      const trackedList = user
+        ? Object.keys(user.trackedBuilds)
+            .filter(id => user.trackedBuilds[id].tracking)
+            .map(id => BUILDS.find(b => b.id === id))
+            .filter(Boolean)
+        : [];
+
+      const exportCode = user ? btoa(unescape(encodeURIComponent(JSON.stringify(user)))) : "";
+
+      userModalContent.innerHTML = `
+        <div class="modal-top">
+          <h2>${user ? `👤 Perfil: ${escapeHtml(user.name)}` : "👤 Registro de Usuario"}</h2>
+          <button id="close-modal-btn" class="close-modal" type="button">✕</button>
+        </div>
+
+        <form id="register-form">
+          <div class="modal-field">
+            <label for="reg-username">${user ? "Registrar otro usuario o cambiar de cuenta" : "Tu nombre o ID de Path of Exile (ej. drizzillo#9823)"}</label>
+            <input id="reg-username" type="text" placeholder="drizzillo#9823" maxlength="40" required />
+          </div>
+          <button class="primary-btn" style="width:100%;" type="submit">
+            ${user ? "Crear / Cambiar a este usuario" : "Guardar usuario y empezar"}
+          </button>
+        </form>
+
+        ${allUserNames.length ? `
+          <div style="margin-top:14px;">
+            <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">Usuarios guardados en este dispositivo:</div>
+            <div class="user-chip-list">
+              ${allUserNames.map(uName => `
+                <button type="button" class="user-chip ${user && user.name === uName ? "current" : ""}" data-switch-user="${escapeHtml(uName)}">
+                  ${escapeHtml(uName)}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        ${user ? `
+          <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:14px;">
+            <div style="font-size:0.84rem;font-weight:800;color:var(--accent-bright);margin-bottom:8px;">
+              ⭐ Tus builds en seguimiento (${trackedList.length})
+            </div>
+            ${trackedList.length ? trackedList.map(b => {
+              const st = getBuildChecklist(b);
+              return `
+                <a class="tracked-summary-item" href="#${b.id}" data-jump-build="${b.id}">
+                  <div>
+                    <strong style="display:block;font-size:0.86rem;">${escapeHtml(b.name)}</strong>
+                    <span style="font-size:0.75rem;color:var(--text-muted);">✅ ${st.have} tengo · ⏳ ${st.miss} me faltan</span>
+                  </div>
+                  <span class="badge accent">${st.pct}%</span>
+                </a>
+              `;
+            }).join("") : `<p style="font-size:0.82rem;color:var(--text-muted);margin:0;">Todavía no has seguido ninguna build. Abre una ficha y marca los objetos que vayas consiguiendo.</p>`}
+          </div>
+
+          <details style="margin-top:14px;border-top:1px solid var(--border);padding-top:10px;">
+            <summary style="cursor:pointer;font-size:0.8rem;color:var(--text-muted);font-weight:700;">📲 Pasar progreso entre PC y iPhone</summary>
+            <div style="margin-top:10px;">
+              <div class="modal-field">
+                <label>1. Copia tu código de respaldo actual:</label>
+                <textarea id="export-box" rows="2" readonly>${exportCode}</textarea>
+              </div>
+              <button type="button" id="copy-code-btn" class="secondary-btn" style="width:100%;margin-bottom:10px;">Copiar código</button>
+              <div class="modal-field">
+                <label>2. O pega aquí el código de otro dispositivo:</label>
+                <textarea id="import-box" rows="2" placeholder="Pega aquí tu código…"></textarea>
+              </div>
+              <button type="button" id="import-code-btn" class="primary-btn" style="width:100%;">Restaurar progreso</button>
+            </div>
+          </details>
+
+          <div style="margin-top:14px;text-align:right;">
+            <button type="button" id="logout-btn" class="reset-btn">Cerrar sesión</button>
+          </div>
+        ` : ""}
+      `;
+
+      userModal.classList.remove("hidden");
+
+      document.getElementById("close-modal-btn").addEventListener("click", closeUserModal);
+
+      document.getElementById("register-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const val = document.getElementById("reg-username").value;
+        if (registerOrLoginUser(val)) {
+          closeUserModal();
+          if (pendingAction) {
+            const fn = pendingAction;
+            pendingAction = null;
+            fn();
+          } else {
+            route();
+            renderList();
+          }
+        }
+      });
+
+      userModalContent.querySelectorAll("[data-switch-user]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          appState.currentUser = btn.dataset.switchUser;
+          saveState();
+          closeUserModal();
+          route();
+          renderList();
+        });
+      });
+
+      userModalContent.querySelectorAll("[data-jump-build]").forEach(link => {
+        link.addEventListener("click", () => {
+          closeUserModal();
+        });
+      });
+
+      const logoutBtn = document.getElementById("logout-btn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          appState.currentUser = null;
+          saveState();
+          closeUserModal();
+          route();
+          renderList();
+        });
+      }
+
+      const copyBtn = document.getElementById("copy-code-btn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          const box = document.getElementById("export-box");
+          box.select();
+          navigator.clipboard?.writeText(box.value).catch(() => {});
+          copyBtn.textContent = "✅ Código copiado";
+        });
+      }
+
+      const importBtn = document.getElementById("import-code-btn");
+      if (importBtn) {
+        importBtn.addEventListener("click", () => {
+          try {
+            const code = document.getElementById("import-box").value.trim();
+            if (!code) return;
+            const restored = JSON.parse(decodeURIComponent(escape(atob(code))));
+            if (restored && restored.name && restored.trackedBuilds) {
+              appState.users[restored.name] = restored;
+              appState.currentUser = restored.name;
+              saveState();
+              closeUserModal();
+              route();
+              renderList();
+            }
+          } catch (err) {
+            importBtn.textContent = "Código no válido";
+          }
+        });
+      }
+    }
+
+    function closeUserModal() {
+      userModal.classList.add("hidden");
+    }
+
+    function route() {
+      const hash = location.hash.replace("#", "");
+      const build = BUILDS.find(b => b.id === hash);
+      if (build) {
+        renderDetail(build);
+        listView.classList.add("hidden");
+        detailView.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "instant" });
+      } else {
+        detailView.classList.add("hidden");
+        listView.classList.remove("hidden");
+        renderList();
+      }
+    }
+
+    openUserBtn.addEventListener("click", openUserModal);
+    userModal.addEventListener("click", e => {
+      if (e.target === userModal) closeUserModal();
+    });
+    document.getElementById("home-link").addEventListener("click", () => {
+      if (location.hash) location.hash = "";
+      else route();
+    });
+
+    searchEl.addEventListener("input", renderList);
+    classEl.addEventListener("change", renderList);
+    tierEl.addEventListener("change", renderList);
+    diffEl.addEventListener("change", renderList);
+    trackedFilterBtn.addEventListener("click", () => {
+      onlyTracked = !onlyTracked;
+      renderList();
+    });
+    resetBtn.addEventListener("click", () => {
+      searchEl.value = "";
+      classEl.value = "";
+      tierEl.value = "";
+      diffEl.value = "";
+      onlyTracked = false;
+      renderList();
+    });
+
+    window.addEventListener("hashchange", route);
+
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    renderList();
+    route();
+  </script>
+</body>
+</html>
