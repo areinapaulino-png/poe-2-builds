@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Path of Exile 2 Tracker de Builds</title>
-  <meta name="description" content="Path of Exile 2 Tracker de Builds — Registro de usuario y seguimiento de equipo y habilidades v1.6" />
+  <meta name="description" content="Path of Exile 2 Tracker de Builds — Registro de usuario y seguimiento de equipo y habilidades v1.7" />
   <meta name="theme-color" content="#0b0908" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,7 +17,7 @@
   <link class="apple-touch-icon" rel="apple-touch-icon" href="Path_of_Exile_2_Logo.png" />
 
   <!-- Manifest embebido -->
-  <link rel="manifest" href='data:application/manifest+json,{"name":"Path of Exile 2 Tracker de Builds","short_name":"PoE2 Tracker","description":"Tracker personal y guías de Path of Exile 2 v1.6","start_url":"./","display":"standalone","background_color":"#0b0908","theme_color":"#0b0908","lang":"es","icons":[{"src":"Path_of_Exile_2_Logo.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}' />
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Path of Exile 2 Tracker de Builds","short_name":"PoE2 Tracker","description":"Tracker personal y guías de Path of Exile 2 v1.7","start_url":"./","display":"standalone","background_color":"#0b0908","theme_color":"#0b0908","lang":"es","icons":[{"src":"Path_of_Exile_2_Logo.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}' />
 
   <style>
     :root {
@@ -1819,6 +1819,100 @@
     .wax-seal.tier-a { background-position: 50% 50%; }
     .wax-seal.tier-b { background-position: 100% 50%; }
 
+
+    /* === REDISEÑO v1.7: ASSETS PNG REALES (BANNER, BOTONES, MARCOS Y BUSCADOR) === */
+    .tracker-banner {
+      background: url('ui-banner.png') no-repeat center center;
+      background-size: 100% 100%;
+      border: none;
+      box-shadow: none;
+      clip-path: none;
+      color: #241b13;
+      padding: 26px 68px 26px 64px;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.72));
+    }
+
+    @media (max-width: 600px) {
+      .tracker-banner {
+        padding: 22px 40px;
+      }
+    }
+
+    .quick-tool-btn,
+    .secondary-btn,
+    .user-btn,
+    .back-btn,
+    .toggle-all-btn,
+    .primary-btn {
+      background: url('ui-btn.png') no-repeat center center;
+      background-size: 100% 100%;
+      background-color: transparent;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      color: #f3dfb3;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
+      padding: 12px 22px;
+      transition: transform 0.12s ease, filter 0.18s ease;
+    }
+
+    .quick-tool-btn:hover,
+    .secondary-btn:hover,
+    .user-btn:hover,
+    .back-btn:hover,
+    .toggle-all-btn:hover,
+    .primary-btn:hover {
+      filter: drop-shadow(0 4px 12px rgba(216, 169, 78, 0.45)) brightness(1.08);
+    }
+
+    .quick-tool-btn:active,
+    .secondary-btn:active,
+    .user-btn:active,
+    .back-btn:active,
+    .primary-btn:active {
+      transform: scale(0.97);
+    }
+
+    .quick-tool-btn.accent-btn,
+    .primary-btn {
+      color: #fff2cf;
+      filter: drop-shadow(0 4px 12px rgba(216, 169, 78, 0.35));
+    }
+
+    .search-input {
+      background: url('ui-search-bar.png') no-repeat center center;
+      background-size: 100% 100%;
+      background-color: transparent;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      color: #efe6d5;
+      padding: 15px 46px 15px 48px;
+      filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.72));
+    }
+
+    .search-input:focus {
+      box-shadow: none;
+      filter: drop-shadow(0 0 10px rgba(216, 169, 78, 0.45));
+    }
+
+    .card {
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='0.08'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #ecdec0 0%, #dbc59a 55%, #ccb281 100%);
+      border: 18px solid transparent;
+      border-image: url('ui-card-frame.png') 62 stretch;
+      outline: none;
+      border-radius: 0;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+    }
+
+    .card:hover {
+      outline: none;
+      filter: brightness(1.03) drop-shadow(0 0 14px rgba(216, 169, 78, 0.35));
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1829,7 +1923,7 @@
         <img class="poe-emblem" src="Path_of_Exile_2_Logo.png" alt="Path of Exile 2" />
         <div class="brand">
           <h1>Path of Exile 2 Tracker de Builds</h1>
-          <span>Conquerors of Wraeclast · v1.6</span>
+          <span>Conquerors of Wraeclast · v1.7</span>
         </div>
       </div>
       <button id="open-user-btn" class="user-btn" type="button">👤 Registrar usuario</button>
