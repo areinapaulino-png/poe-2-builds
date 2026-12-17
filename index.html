@@ -815,8 +815,56 @@
     .skill-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 8px;
+    }
+
+    .skill-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .skill-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid var(--border-gold);
+      background: #0d0a08;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .spirit-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .spirit-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+    }
+
+    .spirit-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border-gold);
+      background: #0d0a08;
+      flex-shrink: 0;
     }
 
     .skill-name { font-weight: 800; font-size: 0.95rem; color: #fff; }
@@ -1093,6 +1141,62 @@
       "Sorceress": { x: "75%",  y: "72%" },
       "Druid":     { x: "100%", y: "72%" }
     };
+
+    /* === MAPEO DE ICONOS (.webp dentro de ./icons/) === */
+    const SKILL_ICONS = {
+      "Cyclone": "DuelistSwordCyclone.webp",
+      "Perforate": "duelistperforate.webp",
+      "Rending Dash": "duelistdash.webp",
+      "Herald of Blood": "HeraldOfBloodSkill.webp",
+      "Defiance Banner": "DefianceBannerSkill.webp",
+      "Herald of Agony": "HeraldOfAgonySkill.webp",
+      "Herald of Ice": "HeraldOfIceSkill.webp",
+      "Herald of Thunder": "HeraldOfThunderSkill.webp",
+      "Herald of Ash": "HeraldOfAshSkill.webp",
+      "Shield Wall": "bruteshieldwall.webp",
+      "Sunder": "brutesunder.webp",
+      "Boneshatter": "bruteboneshatter.webp",
+      "Permafrost Bolts": "burstshotpermafrost.webp",
+      "Explosive Grenade": "explosivegrenade.webp",
+      "Gas Grenade": "toxicgrenade.webp",
+      "Flash Grenade / Oil Grenade": "flashbanggrenade.webp",
+      "Poisonburst Arrow": "rangerpoisonburstarrow.webp",
+      "Ice Shot": "rangericeshot.webp",
+      "Volcano": "druidvolcano.webp",
+      "Volcano (Raging Spirits)": "druidvolcano.webp",
+      "Entangle": "druidentangle.webp",
+      "Walking Calamity": "druidwalkingcalamity.webp",
+      "Maul": "DruidBearMaul.webp",
+      "Lunar Assault": "DruidLunarAssault.webp",
+      "Storm Wave": "monkstormwave.webp",
+      "Tempest Bell": "monktempestbell.webp",
+      "Shattering Palm": "monkshatteringpalm.webp",
+      "Hand of Chayula": "monkhandofchayula.webp",
+      "Charged Staff": "monkchargedstaff.webp",
+      "Combat Frenzy": "rangercombatfrenzyskill (12).webp",
+      "Ghost Dance": "MonkGhostDance.webp",
+      "Elemental Conflux": "ElementalConfluxSkill.webp",
+      "Lightning Spear": "HuntressStormSpear.webp",
+      "Elemental Weakness": "elementalweakness.webp",
+      "Pain Offering + Elemental Weakness / Frost Bomb": "elementalweakness.webp",
+      "Arctic Howl + Cross Slash + Frost Bomb": "druidcrossslash.webp",
+      "Herald of Plague": "RangerPlagueBearerSkill.webp"
+    };
+
+    function getSkillIconHtml(name, className = "skill-icon") {
+      if (!name) return "";
+      let file = SKILL_ICONS[name];
+      if (!file) {
+        const clean = name.split("(")[0].trim();
+        file = SKILL_ICONS[clean];
+      }
+      if (!file) {
+        const key = Object.keys(SKILL_ICONS).find(k => name.toLowerCase().startsWith(k.toLowerCase()));
+        if (key) file = SKILL_ICONS[key];
+      }
+      if (!file) return "";
+      return `<img class="${className}" src="icons/${encodeURIComponent(file)}" alt="" loading="lazy" onerror="this.style.display='none'" />`;
+    }
 
     const BUILDS = [
       {
@@ -2419,7 +2523,10 @@
             ${build.skills.map(s => `
               <div class="skill-card">
                 <div class="skill-head">
-                  <span class="skill-name">⚡ ${escapeHtml(s.name)}</span>
+                  <div class="skill-title-wrap">
+                    ${getSkillIconHtml(s.name, "skill-icon")}
+                    <span class="skill-name">${escapeHtml(s.name)}</span>
+                  </div>
                   <span class="skill-attr">${escapeHtml(s.attr)}</span>
                 </div>
                 <div class="skill-role">${escapeHtml(s.role)}</div>
@@ -2455,7 +2562,7 @@
         <details class="section">
           <summary>🌟 Gemas de Espíritu y Reserva</summary>
           <div class="section-body">
-            <ul>${build.spirit.map(sp => `<li>${escapeHtml(sp)}</li>`).join("")}</ul>
+            <ul class="spirit-list">${build.spirit.map(sp => `<li class="spirit-item">${getSkillIconHtml(sp, "spirit-icon")}<span>${escapeHtml(sp)}</span></li>`).join("")}</ul>
           </div>
         </details>
 
