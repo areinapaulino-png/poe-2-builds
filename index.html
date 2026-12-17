@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Path of Exile 2 Tracker de Builds</title>
-  <meta name="description" content="Path of Exile 2 Tracker de Builds — Registro de usuario y seguimiento de equipo y habilidades v1.8" />
+  <meta name="description" content="Path of Exile 2 Tracker de Builds — Registro de usuario y seguimiento de equipo y habilidades v1.9" />
   <meta name="theme-color" content="#0b0908" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,7 +17,7 @@
   <link class="apple-touch-icon" rel="apple-touch-icon" href="Path_of_Exile_2_Logo.png" />
 
   <!-- Manifest embebido -->
-  <link rel="manifest" href='data:application/manifest+json,{"name":"Path of Exile 2 Tracker de Builds","short_name":"PoE2 Tracker","description":"Tracker personal y guías de Path of Exile 2 v1.8","start_url":"./","display":"standalone","background_color":"#0b0908","theme_color":"#0b0908","lang":"es","icons":[{"src":"Path_of_Exile_2_Logo.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}' />
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Path of Exile 2 Tracker de Builds","short_name":"PoE2 Tracker","description":"Tracker personal y guías de Path of Exile 2 v1.9","start_url":"./","display":"standalone","background_color":"#0b0908","theme_color":"#0b0908","lang":"es","icons":[{"src":"Path_of_Exile_2_Logo.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}' />
 
   <style>
     :root {
@@ -1963,6 +1963,57 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
     }
 
+
+    /* === AJUSTES v1.9: MARCO EN ENCABEZADO Y BOTÓN 'AÑADIR MI BUILD' UNIFORME === */
+    .topbar {
+      background: linear-gradient(180deg, #211c17 0%, #14110e 100%);
+      border: 14px solid transparent;
+      border-image: url('ui-card-frame.png') 62 stretch;
+      border-radius: 0;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+      padding: calc(6px + env(safe-area-inset-top)) 14px 6px;
+    }
+
+    .quick-tools-bar .quick-tool-btn,
+    .quick-tools-bar .quick-tool-btn.accent-btn {
+      background: url('ui-btn.png') no-repeat center center;
+      background-size: 100% 100%;
+      background-color: transparent;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      color: #f3dfb3;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
+      width: 215px;
+      min-width: 215px;
+      max-width: 215px;
+      height: 50px;
+      padding: 8px 18px;
+      font-size: 0.75rem;
+      line-height: 1.15;
+      white-space: normal;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quick-tools-bar .quick-tool-btn.accent-btn:hover,
+    .quick-tools-bar .quick-tool-btn:hover {
+      filter: drop-shadow(0 4px 12px rgba(216, 169, 78, 0.45)) brightness(1.08);
+    }
+
+    @media (max-width: 600px) {
+      .quick-tools-bar .quick-tool-btn,
+      .quick-tools-bar .quick-tool-btn.accent-btn {
+        width: 100%;
+        max-width: 240px;
+        min-width: 180px;
+        height: 46px;
+      }
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1973,7 +2024,7 @@
         <img class="poe-emblem" src="Path_of_Exile_2_Logo.png" alt="Path of Exile 2" />
         <div class="brand">
           <h1>Path of Exile 2 Tracker de Builds</h1>
-          <span>Conquerors of Wraeclast · v1.8</span>
+          <span>Conquerors of Wraeclast · v1.9</span>
         </div>
       </div>
       <button id="open-user-btn" class="user-btn" type="button">👤 Registrar usuario</button>
