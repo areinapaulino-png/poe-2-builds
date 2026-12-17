@@ -1166,6 +1166,179 @@
       border: 1px solid var(--border);
     }
 
+
+    /* === UTILIDADES RÁPIDAS === */
+    .quick-tools-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 540px) {
+      .quick-tools-bar { grid-template-columns: 1fr; }
+    }
+
+    .quick-tool-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(180deg, rgba(38, 28, 18, 0.92) 0%, rgba(20, 15, 12, 0.96) 100%);
+      color: var(--accent-bright);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .quick-tool-btn:hover { border-color: var(--accent); }
+    .quick-tool-btn:active { transform: scale(0.985); }
+
+    .util-panel {
+      background: linear-gradient(180deg, #1b1612 0%, #120f0c 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .util-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .util-panel-head h3 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      color: var(--accent-bright);
+    }
+
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .res-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .res-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .res-card.capped {
+      border-color: rgba(74, 222, 128, 0.45);
+      background: rgba(74, 222, 128, 0.06);
+    }
+
+    .res-card.missing {
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .res-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .res-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .res-input {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .res-input:focus { border-color: var(--accent); }
+
+    .res-status {
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .res-status.ok { color: var(--good); }
+    .res-status.warn { color: var(--warn); }
+
+    .notes-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .notes-box label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .notes-textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-family: inherit;
+      resize: vertical;
+      outline: none;
+    }
+
+    .notes-textarea:focus { border-color: var(--accent); }
+
+    .notes-saved {
+      font-size: 0.72rem;
+      color: var(--good);
+      font-weight: 700;
+    }
+
+    .campaign-act {
+      margin-bottom: 12px;
+    }
+
+    .campaign-act-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1187,6 +1360,15 @@
     <!-- VISTA DE LISTA -->
     <section id="list-view">
       <div id="user-banner" class="tracker-banner"></div>
+
+      <!-- UTILIDADES RÁPIDAS -->
+      <div class="quick-tools-bar">
+        <button id="toggle-res-calc-btn" class="quick-tool-btn" type="button">🛡️ Calculadora de Resistencias (75%)</button>
+        <button id="toggle-campaign-btn" class="quick-tool-btn" type="button">🗺️ Checklist de Spirit y Pasivas</button>
+      </div>
+
+      <section id="res-calc-panel" class="util-panel hidden"></section>
+      <section id="campaign-panel" class="util-panel hidden"></section>
 
       <div class="controls">
         <input id="search" class="search-input" type="search" placeholder="Buscar por build, habilidad, clase o ascendencia…" autocomplete="off" />
@@ -2256,6 +2438,198 @@
       }
     ];
 
+    /* === UTILIDADES RÁPIDAS: CAMPAÑA Y RESISTENCIAS === */
+    const CAMPAIGN_BONUSES = [
+      {
+        act: "Acto 1",
+        items: [
+          { id: "cmp_a1_frost", text: "Claro del Bosque (Brambleghast / Beira): +10 % Resistencia al Frío permanente" },
+          { id: "cmp_a1_spirit", text: "King in the Mists (Freythorn): +30 Spirit permanente" },
+          { id: "cmp_a1_pass", text: "Cemetery of the Eternals / Ogham: +2 Puntos de Pasivas de arma" }
+        ]
+      },
+      {
+        act: "Acto 2",
+        items: [
+          { id: "cmp_a2_light", text: "Spires of Deshar (Sisters of Garukhan): +10 % Resistencia al Rayo permanente" },
+          { id: "cmp_a2_pass1", text: "Keth (Kabala, Constrictor Queen): +2 Puntos de Pasivas de arma" },
+          { id: "cmp_a2_pass2", text: "Deshar (Final Letter): +2 Puntos de Pasivas de arma" }
+        ]
+      },
+      {
+        act: "Acto 3",
+        items: [
+          { id: "cmp_a3_fire", text: "Molten Vault / Aggorat (Blackjaw): +10 % Resistencia al Fuego permanente" },
+          { id: "cmp_a3_spirit", text: "The Azak Bog (Ignagduk): +30 Spirit permanente" },
+          { id: "cmp_a3_pass", text: "Jungle Ruins (Mighty Silverfist): +2 Puntos de Pasivas de arma" }
+        ]
+      },
+      {
+        act: "Pruebas de Ascendencia (Endgame / Campaña)",
+        items: [
+          { id: "cmp_asc_1", text: "1.ª Prueba de Ascendencia (2 puntos)" },
+          { id: "cmp_asc_2", text: "2.ª Prueba de Ascendencia (4 puntos)" },
+          { id: "cmp_asc_3", text: "3.ª Prueba de Ascendencia (6 puntos)" },
+          { id: "cmp_asc_4", text: "4.ª Prueba de Ascendencia (8 puntos)" }
+        ]
+      }
+    ];
+
+    const UTILS_STORAGE_KEY = "poe2_quick_utils_v1";
+    let utilsState = loadUtilsState();
+
+    function loadUtilsState() {
+      try {
+        const raw = localStorage.getItem(UTILS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            return {
+              res: parsed.res || { fire: "", cold: "", light: "", chaos: "" },
+              campaign: parsed.campaign || {},
+              notes: parsed.notes || {}
+            };
+          }
+        }
+      } catch (e) {}
+      return { res: { fire: "", cold: "", light: "", chaos: "" }, campaign: {}, notes: {} };
+    }
+
+    function saveUtilsState() {
+      try {
+        localStorage.setItem(UTILS_STORAGE_KEY, JSON.stringify(utilsState));
+      } catch (e) {}
+    }
+
+    function renderResCalc() {
+      const panel = document.getElementById("res-calc-panel");
+      if (!panel) return;
+      const defs = [
+        { key: "fire", label: "🔥 Fuego", color: "#f97316", cap: 75 },
+        { key: "cold", label: "❄️ Frío", color: "#38bdf8", cap: 75 },
+        { key: "light", label: "⚡ Rayo", color: "#facc15", cap: 75 },
+        { key: "chaos", label: "☠️ Caos", color: "#c084fc", cap: 75 }
+      ];
+
+      panel.innerHTML = `
+        <div class="util-panel-head">
+          <h3>🛡️ Calculadora de Resistencias (Cap ${75}%)</h3>
+          <button type="button" class="close-modal" id="close-res-calc-btn" title="Cerrar">✕</button>
+        </div>
+        <div class="res-grid">
+          ${defs.map(d => {
+            const rawVal = utilsState.res[d.key];
+            const num = rawVal === "" ? null : Number(rawVal);
+            const isCapped = num !== null && !Number.isNaN(num) && num >= d.cap;
+            const diff = num === null || Number.isNaN(num) ? d.cap : d.cap - num;
+            const statusText = num === null || Number.isNaN(num)
+              ? "Introduce tu %"
+              : isCapped
+                ? `✅ Capado (+${num - d.cap}%)`
+                : `⏳ Faltan ${diff}%`;
+            return `
+              <div class="res-card ${isCapped ? "capped" : (num !== null ? "missing" : "")}">
+                <span class="res-label" style="color:${d.color};">${d.label}</span>
+                <div class="res-input-wrap">
+                  <input class="res-input" type="number" data-res-key="${d.key}" value="${rawVal}" placeholder="0" />
+                  <span style="font-size:0.85rem;color:var(--text-muted);font-weight:700;">%</span>
+                </div>
+                <span class="res-status ${isCapped ? "ok" : "warn"}">${statusText}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+        <p style="margin:10px 0 0;font-size:0.76rem;color:var(--text-muted);">
+          Introduce los valores que ves en tu hoja de personaje. Se guardan automáticamente en este dispositivo.
+        </p>
+      `;
+
+      panel.querySelector("#close-res-calc-btn").addEventListener("click", () => {
+        panel.classList.add("hidden");
+      });
+
+      panel.querySelectorAll("[data-res-key]").forEach(inp => {
+        inp.addEventListener("input", () => {
+          utilsState.res[inp.dataset.resKey] = inp.value;
+          saveUtilsState();
+          // update only the status & card class without losing focus
+          const card = inp.closest(".res-card");
+          const statusEl = card.querySelector(".res-status");
+          const num = inp.value === "" ? null : Number(inp.value);
+          const isCapped = num !== null && !Number.isNaN(num) && num >= 75;
+          const diff = num === null || Number.isNaN(num) ? 75 : 75 - num;
+          card.classList.toggle("capped", isCapped);
+          card.classList.toggle("missing", num !== null && !Number.isNaN(num) && !isCapped);
+          statusEl.className = `res-status ${isCapped ? "ok" : "warn"}`;
+          statusEl.textContent = num === null || Number.isNaN(num)
+            ? "Introduce tu %"
+            : isCapped
+              ? `✅ Capado (+${num - 75}%)`
+              : `⏳ Faltan ${diff}%`;
+        });
+      });
+    }
+
+    function renderCampaignChecklist() {
+      const panel = document.getElementById("campaign-panel");
+      if (!panel) return;
+      let total = 0, done = 0;
+      CAMPAIGN_BONUSES.forEach(g => g.items.forEach(it => {
+        total++;
+        if (utilsState.campaign[it.id]) done++;
+      }));
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      panel.innerHTML = `
+        <div class="util-panel-head">
+          <h3>🗺️ Checklist de Spirit, Pasivas y Resistencias (${done}/${total})</h3>
+          <button type="button" class="close-modal" id="close-campaign-btn" title="Cerrar">✕</button>
+        </div>
+        <div class="progress-track" style="margin-bottom:12px;">
+          <div class="progress-fill" style="width:${pct}%;"></div>
+        </div>
+        ${CAMPAIGN_BONUSES.map(g => `
+          <div class="campaign-act">
+            <div class="campaign-act-title">${escapeHtml(g.act)}</div>
+            ${g.items.map(it => {
+              const checked = Boolean(utilsState.campaign[it.id]);
+              return `
+                <label class="check-item ${checked ? "done" : ""}">
+                  <span class="check-left">
+                    <input type="checkbox" data-cmp-id="${escapeHtml(it.id)}" ${checked ? "checked" : ""} />
+                    <span class="check-text">${escapeHtml(it.text)}</span>
+                  </span>
+                  <span class="status-tag ${checked ? "have" : "miss"}">${checked ? "Hecho" : "Pendiente"}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        `).join("")}
+        <div style="text-align:right;margin-top:8px;">
+          <button type="button" id="reset-campaign-btn" class="reset-btn">Reiniciar checklist de campaña</button>
+        </div>
+      `;
+
+      panel.querySelector("#close-campaign-btn").addEventListener("click", () => {
+        panel.classList.add("hidden");
+      });
+
+      panel.querySelectorAll("[data-cmp-id]").forEach(chk => {
+        chk.addEventListener("change", () => {
+          utilsState.campaign[chk.dataset.cmpId] = chk.checked;
+          saveUtilsState();
+          renderCampaignChecklist();
+        });
+      });
+
+      panel.querySelector("#reset-campaign-btn").addEventListener("click", () => {
+        utilsState.campaign = {};
+        saveUtilsState();
+        renderCampaignChecklist();
+      });
+    }
+
+
     /* === GESTIÓN DE USUARIO Y TRACKER === */
     const STORAGE_KEY = "poe2_tracker_app_v1";
     let appState = loadState();
@@ -2670,6 +3044,14 @@
             <input id="custom-item-input" type="text" placeholder="Añadir objeto, gema o nota que te falte…" maxlength="120" />
             <button class="secondary-btn" type="submit">+ Añadir</button>
           </form>
+
+          <div class="notes-box">
+            <label for="build-notes-input">
+              <span>📝 Mis notas rápidas para esta build</span>
+              <span id="notes-saved-msg" class="notes-saved hidden">Guardado ✓</span>
+            </label>
+            <textarea id="build-notes-input" class="notes-textarea" placeholder="Ej: buscar guantes con +2 melee, ahorrando para anillo…">${escapeHtml(utilsState.notes[build.id] || "")}</textarea>
+          </div>
         </section>
 
         <div class="meta-grid">
@@ -2909,6 +3291,21 @@
           addItem();
         }
       });
+
+      const notesEl = document.getElementById("build-notes-input");
+      const notesMsg = document.getElementById("notes-saved-msg");
+      if (notesEl) {
+        let notesTimer = null;
+        notesEl.addEventListener("input", () => {
+          utilsState.notes[build.id] = notesEl.value;
+          saveUtilsState();
+          if (notesMsg) {
+            notesMsg.classList.remove("hidden");
+            clearTimeout(notesTimer);
+            notesTimer = setTimeout(() => notesMsg.classList.add("hidden"), 1500);
+          }
+        });
+      }
     }
 
     /* === MODAL DE REGISTRO Y PERFIL === */
@@ -3009,7 +3406,31 @@
             fn();
           } else {
             route();
-            renderList();
+            document.getElementById("toggle-res-calc-btn").addEventListener("click", () => {
+      const p = document.getElementById("res-calc-panel");
+      const c = document.getElementById("campaign-panel");
+      c.classList.add("hidden");
+      if (p.classList.contains("hidden")) {
+        renderResCalc();
+        p.classList.remove("hidden");
+      } else {
+        p.classList.add("hidden");
+      }
+    });
+
+    document.getElementById("toggle-campaign-btn").addEventListener("click", () => {
+      const p = document.getElementById("campaign-panel");
+      const r = document.getElementById("res-calc-panel");
+      r.classList.add("hidden");
+      if (p.classList.contains("hidden")) {
+        renderCampaignChecklist();
+        p.classList.remove("hidden");
+      } else {
+        p.classList.add("hidden");
+      }
+    });
+
+    renderList();
           }
         }
       });
