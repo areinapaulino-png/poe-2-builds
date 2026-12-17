@@ -3406,31 +3406,7 @@
             fn();
           } else {
             route();
-            document.getElementById("toggle-res-calc-btn").addEventListener("click", () => {
-      const p = document.getElementById("res-calc-panel");
-      const c = document.getElementById("campaign-panel");
-      c.classList.add("hidden");
-      if (p.classList.contains("hidden")) {
-        renderResCalc();
-        p.classList.remove("hidden");
-      } else {
-        p.classList.add("hidden");
-      }
-    });
-
-    document.getElementById("toggle-campaign-btn").addEventListener("click", () => {
-      const p = document.getElementById("campaign-panel");
-      const r = document.getElementById("res-calc-panel");
-      r.classList.add("hidden");
-      if (p.classList.contains("hidden")) {
-        renderCampaignChecklist();
-        p.classList.remove("hidden");
-      } else {
-        p.classList.add("hidden");
-      }
-    });
-
-    renderList();
+            renderList();
           }
         }
       });
@@ -3544,6 +3520,30 @@
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
+
+    document.getElementById("toggle-res-calc-btn").addEventListener("click", () => {
+      const p = document.getElementById("res-calc-panel");
+      const c = document.getElementById("campaign-panel");
+      if (c) c.classList.add("hidden");
+      if (p.classList.contains("hidden")) {
+        renderResCalc();
+        p.classList.remove("hidden");
+      } else {
+        p.classList.add("hidden");
+      }
+    });
+
+    document.getElementById("toggle-campaign-btn").addEventListener("click", () => {
+      const p = document.getElementById("campaign-panel");
+      const r = document.getElementById("res-calc-panel");
+      if (r) r.classList.add("hidden");
+      if (p.classList.contains("hidden")) {
+        renderCampaignChecklist();
+        p.classList.remove("hidden");
+      } else {
+        p.classList.add("hidden");
+      }
+    });
 
     renderList();
     route();
