@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Path of Exile 2 Tracker de Builds</title>
-  <meta name="description" content="Path of Exile 2 Tracker de Builds — Registro de usuario y seguimiento de equipo y habilidades v1.2" />
+  <meta name="description" content="Path of Exile 2 Tracker de Builds — Registro de usuario y seguimiento de equipo y habilidades v1.3" />
   <meta name="theme-color" content="#0b0908" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Uncial+Antiqua&display=swap" rel="stylesheet" />
 
   <!-- Meta etiquetas PWA para iPhone (iOS Safari) -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -17,7 +17,7 @@
   <link class="apple-touch-icon" rel="apple-touch-icon" href="Path_of_Exile_2_Logo.png" />
 
   <!-- Manifest embebido -->
-  <link rel="manifest" href='data:application/manifest+json,{"name":"Path of Exile 2 Tracker de Builds","short_name":"PoE2 Tracker","description":"Tracker personal y guías de Path of Exile 2 v1.2","start_url":"./","display":"standalone","background_color":"#0b0908","theme_color":"#0b0908","lang":"es","icons":[{"src":"Path_of_Exile_2_Logo.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}' />
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Path of Exile 2 Tracker de Builds","short_name":"PoE2 Tracker","description":"Tracker personal y guías de Path of Exile 2 v1.3","start_url":"./","display":"standalone","background_color":"#0b0908","theme_color":"#0b0908","lang":"es","icons":[{"src":"Path_of_Exile_2_Logo.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}' />
 
   <style>
     :root {
@@ -1494,6 +1494,217 @@
       object-fit: cover;
     }
 
+
+    /* === REDISEÑO v1.3: CÓDICE GÓTICO / TINTA Y PERGAMINO ENVEJECIDO === */
+    :root {
+      --bg: #0f0d0b;
+      --parchment: #e6d7b9;
+      --parchment-dark: #c9b489;
+      --parchment-edge: #9e8659;
+      --ink: #241b13;
+      --ink-muted: #574534;
+      --iron: #26221e;
+      --iron-light: #3b332c;
+      --iron-border: #5a4b38;
+      --brass: #b8924a;
+      --wax-s: #7d1919;
+      --wax-a: #8c4014;
+      --wax-b: #4e2a66;
+    }
+
+    body {
+      font-family: "Spectral", Georgia, "Times New Roman", serif;
+      background-color: #100e0c;
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(184, 146, 74, 0.12) 0%, transparent 55%),
+        radial-gradient(circle at 12% 85%, rgba(125, 25, 25, 0.16) 0%, transparent 45%),
+        linear-gradient(180deg, #161310 0%, #0b0908 100%);
+    }
+
+    /* Barra superior estilo hierro forjado */
+    .topbar {
+      background: linear-gradient(180deg, #211c17 0%, #14110e 100%);
+      border-bottom: 2px solid var(--iron-border);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.8), inset 0 -1px 0 rgba(184, 146, 74, 0.35);
+    }
+
+    /* Banner de usuario estilo pergamino */
+    .tracker-banner {
+      background: linear-gradient(180deg, #eadcc0 0%, #d8c39b 100%);
+      color: var(--ink);
+      border: 2px solid #755b35;
+      border-radius: 6px;
+      box-shadow: inset 0 0 22px rgba(117, 91, 53, 0.32), 0 6px 18px rgba(0, 0, 0, 0.6);
+    }
+
+    .tracker-banner-text strong {
+      font-family: "Cinzel", Georgia, serif;
+      color: #2b1d10;
+      font-weight: 800;
+    }
+
+    .tracker-banner-text span {
+      color: #4f3d2c;
+      font-weight: 600;
+    }
+
+    /* Botones estilo hierro martillado y bronce */
+    .quick-tool-btn, .secondary-btn, .user-btn, .back-btn, .toggle-all-btn {
+      font-family: "Cinzel", Georgia, serif;
+      letter-spacing: 0.03em;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #352d25 0%, #1e1914 100%);
+      border: 1px solid #6b563a;
+      color: #e8cfa0;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 232, 184, 0.18),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.6),
+        0 4px 12px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    }
+
+    .quick-tool-btn:hover, .secondary-btn:hover, .user-btn:hover, .back-btn:hover {
+      border-color: #d8a94e;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 232, 184, 0.3),
+        0 0 12px rgba(216, 169, 78, 0.35),
+        0 4px 12px rgba(0, 0, 0, 0.65);
+    }
+
+    .quick-tool-btn.accent-btn, .primary-btn {
+      font-family: "Cinzel", Georgia, serif;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #6e4f23 0%, #3d2a11 100%);
+      border: 1px solid #c99d4a;
+      color: #f9e8c3;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 236, 190, 0.35),
+        0 4px 14px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Buscador y filtros en piedra oscura */
+    .search-input, select {
+      border-radius: 5px;
+      background: #171310;
+      border: 1px solid #4e3f2d;
+      color: #efe6d5;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+      font-family: "Spectral", Georgia, serif;
+    }
+
+    .search-input:focus, select:focus {
+      border-color: #b8924a;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(184, 146, 74, 0.25);
+    }
+
+    /* Tarjetas de build estilo Códice de Pergamino con marco de hierro */
+    .card {
+      background: linear-gradient(180deg, #e8d9bc 0%, #d5be94 100%);
+      color: var(--ink);
+      border: 3px solid #2b241e;
+      outline: 1px solid #6e5838;
+      border-radius: 6px;
+      box-shadow:
+        inset 0 0 26px rgba(92, 68, 36, 0.28),
+        0 10px 26px rgba(0, 0, 0, 0.78);
+    }
+
+    .card:hover {
+      outline-color: #d8a94e;
+      box-shadow:
+        inset 0 0 26px rgba(92, 68, 36, 0.22),
+        0 14px 32px rgba(0, 0, 0, 0.85),
+        0 0 14px rgba(216, 169, 78, 0.35);
+    }
+
+    .card-banner {
+      border-bottom: 2px solid #3a2f24;
+      filter: sepia(0.28) contrast(1.06) saturate(0.88);
+    }
+
+    .card-banner-overlay {
+      background: linear-gradient(180deg, rgba(20, 14, 10, 0.05) 40%, rgba(28, 20, 14, 0.88) 100%);
+    }
+
+    .card-title {
+      color: #1f150c !important;
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 800;
+    }
+
+    .card-ascendancy {
+      color: #6b4318 !important;
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+
+    .card-summary {
+      color: #36281c !important;
+      font-family: "Spectral", Georgia, serif;
+      font-weight: 400;
+    }
+
+    /* Sellos de lacre para los Tiers */
+    .badge.tier {
+      font-family: "Cinzel", Georgia, serif;
+      border-radius: 999px;
+      padding: 4px 10px;
+      letter-spacing: 0.05em;
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.28),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.45),
+        0 2px 5px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge.tier-s { background: radial-gradient(circle at 35% 30%, #b02828, #631111); border: 1px solid #d48c46; }
+    .badge.tier-a { background: radial-gradient(circle at 35% 30%, #b8561e, #662809); border: 1px solid #c99755; }
+    .badge.tier-b { background: radial-gradient(circle at 35% 30%, #6b3b8c, #3b1c52); border: 1px solid #9f79b8; }
+
+    .card .badge:not(.tier) {
+      background: rgba(54, 40, 28, 0.12);
+      border: 1px solid rgba(92, 68, 36, 0.4);
+      color: #2b1d10;
+    }
+
+    .card .badge.accent {
+      background: rgba(154, 108, 36, 0.18);
+      border-color: rgba(122, 82, 24, 0.55);
+      color: #3d240b;
+    }
+
+    .card-progress {
+      background: rgba(54, 40, 28, 0.09);
+      border-top: 1px solid rgba(92, 68, 36, 0.35);
+    }
+
+    .card .progress-have { color: #1f5c2e; }
+    .card .progress-miss { color: #7d4a08; }
+    .card .progress-track { background: rgba(36, 27, 19, 0.22); border: 1px solid rgba(74, 54, 33, 0.35); }
+
+    .card-footer {
+      background: #231d17;
+      border-top: 2px solid #4a3a28;
+      color: #c7b89c;
+    }
+    .card-footer strong { color: #e5c37e; }
+
+    /* Etiqueta de clase y habilidad en tarjeta */
+    .card-class-tag {
+      background: rgba(24, 18, 13, 0.88);
+      border: 1px solid #b8924a;
+      color: #f3dfb3;
+      font-family: "Cinzel", Georgia, serif;
+      border-radius: 3px;
+    }
+
+    .card-skill-badge {
+      border: 2px solid #8a6b38;
+      border-radius: 6px;
+      background: #17120e;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1504,7 +1715,7 @@
         <img class="poe-emblem" src="Path_of_Exile_2_Logo.png" alt="Path of Exile 2" />
         <div class="brand">
           <h1>Path of Exile 2 Tracker de Builds</h1>
-          <span>Conquerors of Wraeclast · v1.2</span>
+          <span>Conquerors of Wraeclast · v1.3</span>
         </div>
       </div>
       <button id="open-user-btn" class="user-btn" type="button">👤 Registrar usuario</button>
