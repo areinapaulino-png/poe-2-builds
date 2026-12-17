@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Path of Exile 2 Tracker de Builds</title>
-  <meta name="description" content="Path of Exile 2 Tracker de Builds — Registro de usuario y seguimiento de equipo y habilidades v1.5" />
+  <meta name="description" content="Path of Exile 2 Tracker de Builds — Registro de usuario y seguimiento de equipo y habilidades v1.6" />
   <meta name="theme-color" content="#0b0908" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,7 +17,7 @@
   <link class="apple-touch-icon" rel="apple-touch-icon" href="Path_of_Exile_2_Logo.png" />
 
   <!-- Manifest embebido -->
-  <link rel="manifest" href='data:application/manifest+json,{"name":"Path of Exile 2 Tracker de Builds","short_name":"PoE2 Tracker","description":"Tracker personal y guías de Path of Exile 2 v1.5","start_url":"./","display":"standalone","background_color":"#0b0908","theme_color":"#0b0908","lang":"es","icons":[{"src":"Path_of_Exile_2_Logo.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}' />
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Path of Exile 2 Tracker de Builds","short_name":"PoE2 Tracker","description":"Tracker personal y guías de Path of Exile 2 v1.6","start_url":"./","display":"standalone","background_color":"#0b0908","theme_color":"#0b0908","lang":"es","icons":[{"src":"Path_of_Exile_2_Logo.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}' />
 
   <style>
     :root {
@@ -1791,52 +1791,33 @@
       padding-right: 48px;
     }
 
-    /* Sello de lacre circular en relieve arriba a la derecha del título */
+    /* Sello de lacre real en PNG (sprite horizontal S / A / B) */
     .wax-seal {
       position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 44px;
-      height: 44px;
-      border-radius: 47% 53% 51% 49% / 52% 46% 54% 48%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-family: "Cinzel", Georgia, serif;
-      color: #f6e1c1;
-      line-height: 1;
-      box-shadow:
-        inset 0 2px 4px rgba(255, 210, 180, 0.35),
-        inset 0 -3px 5px rgba(0, 0, 0, 0.6),
-        0 3px 8px rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(255, 215, 160, 0.25);
-      transform: rotate(-6deg);
+      top: 6px;
+      right: 8px;
+      width: 56px;
+      height: 56px;
+      background-image: url('wax-seals.png');
+      background-size: 300% auto;
+      background-repeat: no-repeat;
+      background-color: transparent;
+      border: none;
+      box-shadow: none;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
+      font-size: 0;
+      transform: rotate(-5deg);
       z-index: 2;
     }
 
-    .wax-seal small {
-      font-size: 0.48rem;
-      letter-spacing: 0.08em;
-      opacity: 0.9;
-    }
-
+    .wax-seal small,
     .wax-seal strong {
-      font-size: 0.95rem;
-      font-weight: 800;
+      display: none;
     }
 
-    .wax-seal.tier-s {
-      background: radial-gradient(circle at 35% 30%, #b82a2a 0%, #6d1212 65%, #4a0a0a 100%);
-    }
-
-    .wax-seal.tier-a {
-      background: radial-gradient(circle at 35% 30%, #c05a20 0%, #6e2b0a 65%, #4a1a05 100%);
-    }
-
-    .wax-seal.tier-b {
-      background: radial-gradient(circle at 35% 30%, #744196 0%, #411f59 65%, #2b133d 100%);
-    }
+    .wax-seal.tier-s { background-position: 0% 50%; }
+    .wax-seal.tier-a { background-position: 50% 50%; }
+    .wax-seal.tier-b { background-position: 100% 50%; }
 
     .hidden { display: none !important; }
   </style>
@@ -1848,7 +1829,7 @@
         <img class="poe-emblem" src="Path_of_Exile_2_Logo.png" alt="Path of Exile 2" />
         <div class="brand">
           <h1>Path of Exile 2 Tracker de Builds</h1>
-          <span>Conquerors of Wraeclast · v1.5</span>
+          <span>Conquerors of Wraeclast · v1.6</span>
         </div>
       </div>
       <button id="open-user-btn" class="user-btn" type="button">👤 Registrar usuario</button>
