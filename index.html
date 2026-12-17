@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Path of Exile 2 Tracker de Builds</title>
-  <meta name="description" content="Path of Exile 2 Tracker de Builds — Registro de usuario y seguimiento de equipo y habilidades v1.4" />
+  <meta name="description" content="Path of Exile 2 Tracker de Builds — Registro de usuario y seguimiento de equipo y habilidades v1.5" />
   <meta name="theme-color" content="#0b0908" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,7 +17,7 @@
   <link class="apple-touch-icon" rel="apple-touch-icon" href="Path_of_Exile_2_Logo.png" />
 
   <!-- Manifest embebido -->
-  <link rel="manifest" href='data:application/manifest+json,{"name":"Path of Exile 2 Tracker de Builds","short_name":"PoE2 Tracker","description":"Tracker personal y guías de Path of Exile 2 v1.4","start_url":"./","display":"standalone","background_color":"#0b0908","theme_color":"#0b0908","lang":"es","icons":[{"src":"Path_of_Exile_2_Logo.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}' />
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Path of Exile 2 Tracker de Builds","short_name":"PoE2 Tracker","description":"Tracker personal y guías de Path of Exile 2 v1.5","start_url":"./","display":"standalone","background_color":"#0b0908","theme_color":"#0b0908","lang":"es","icons":[{"src":"Path_of_Exile_2_Logo.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}' />
 
   <style>
     :root {
@@ -314,7 +314,7 @@
       aspect-ratio: 16 / 10;
       position: relative;
       background-image: url('881479-0-final.jpg');
-      background-size: 500% auto;
+      background-size: 500% 200%;
       background-repeat: no-repeat;
       border-bottom: 1px solid var(--border);
     }
@@ -493,7 +493,7 @@
       max-width: 520px;
       margin: 0 auto 16px;
       background-image: url('881479-0-final.jpg');
-      background-size: 500% auto;
+      background-size: 500% 200%;
       background-repeat: no-repeat;
       border-radius: var(--radius);
       border: 1px solid var(--border-gold);
@@ -1848,7 +1848,7 @@
         <img class="poe-emblem" src="Path_of_Exile_2_Logo.png" alt="Path of Exile 2" />
         <div class="brand">
           <h1>Path of Exile 2 Tracker de Builds</h1>
-          <span>Conquerors of Wraeclast · v1.4</span>
+          <span>Conquerors of Wraeclast · v1.5</span>
         </div>
       </div>
       <button id="open-user-btn" class="user-btn" type="button">👤 Registrar usuario</button>
@@ -1917,16 +1917,16 @@
 
   <script>
     const CLASS_SPRITES = {
-      "Duelist":   { x: "0%",   y: "2%" },
-      "Shadow":    { x: "25%",  y: "2%" },
-      "Warrior":   { x: "50%",  y: "2%" },
-      "Mercenary": { x: "75%",  y: "2%" },
-      "Huntress":  { x: "100%", y: "2%" },
-      "Witch":     { x: "0%",   y: "72%" },
-      "Ranger":    { x: "25%",  y: "72%" },
-      "Monk":      { x: "50%",  y: "72%" },
-      "Sorceress": { x: "75%",  y: "72%" },
-      "Druid":     { x: "100%", y: "72%" }
+      "Duelist":   { x: "0%",   y: "0%" },
+      "Shadow":    { x: "25%",  y: "0%" },
+      "Warrior":   { x: "50%",  y: "0%" },
+      "Mercenary": { x: "75%",  y: "0%" },
+      "Huntress":  { x: "100%", y: "0%" },
+      "Witch":     { x: "0%",   y: "100%" },
+      "Ranger":    { x: "25%",  y: "100%" },
+      "Monk":      { x: "50%",  y: "100%" },
+      "Sorceress": { x: "75%",  y: "100%" },
+      "Druid":     { x: "100%", y: "100%" }
     };
 
     /* === MAPEO DE ICONOS (.webp dentro de ./icons/) === */
