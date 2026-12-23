@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Path of Exile 2 Tracker de Builds</title>
-  <meta name="description" content="Path of Exile 2 Tracker de Builds — Registro de usuario y seguimiento de equipo y habilidades v1.9" />
+  <meta name="description" content="Path of Exile 2 Tracker de Builds — Registro de usuario y seguimiento de equipo y habilidades v2.0" />
   <meta name="theme-color" content="#0b0908" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,7 +17,7 @@
   <link class="apple-touch-icon" rel="apple-touch-icon" href="Path_of_Exile_2_Logo.png" />
 
   <!-- Manifest embebido -->
-  <link rel="manifest" href='data:application/manifest+json,{"name":"Path of Exile 2 Tracker de Builds","short_name":"PoE2 Tracker","description":"Tracker personal y guías de Path of Exile 2 v1.9","start_url":"./","display":"standalone","background_color":"#0b0908","theme_color":"#0b0908","lang":"es","icons":[{"src":"Path_of_Exile_2_Logo.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}' />
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Path of Exile 2 Tracker de Builds","short_name":"PoE2 Tracker","description":"Tracker personal y guías de Path of Exile 2 v2.0","start_url":"./","display":"standalone","background_color":"#0b0908","theme_color":"#0b0908","lang":"es","icons":[{"src":"Path_of_Exile_2_Logo.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}' />
 
   <style>
     :root {
@@ -66,7 +66,6 @@
       min-height: 100vh;
     }
 
-    /* Encabezado estilo PoE 2 */
     .topbar {
       position: sticky;
       top: 0;
@@ -164,7 +163,6 @@
       padding: 16px;
     }
 
-    /* Banner de bienvenida / resumen del tracker */
     .tracker-banner {
       background: linear-gradient(135deg, rgba(34, 24, 17, 0.95) 0%, rgba(20, 15, 13, 0.95) 100%);
       border: 1px solid var(--border-gold);
@@ -217,7 +215,6 @@
       border-color: var(--accent);
     }
 
-    /* Controles y filtros */
     .controls {
       display: flex;
       flex-direction: column;
@@ -283,7 +280,6 @@
       cursor: pointer;
     }
 
-    /* Grid de tarjetas */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -408,7 +404,6 @@
       overflow: hidden;
     }
 
-    /* Barra de progreso en tarjeta */
     .card-progress {
       padding: 10px 14px;
       background: rgba(216, 169, 78, 0.06);
@@ -453,7 +448,6 @@
 
     .card-footer strong { color: var(--accent); }
 
-    /* Vista Detalle */
     .back-bar {
       display: flex;
       align-items: center;
@@ -529,7 +523,6 @@
       letter-spacing: 0.06em;
     }
 
-    /* Panel Tracker dentro de la ficha */
     .tracker-box {
       background: linear-gradient(180deg, #1b1511 0%, #130f0c 100%);
       border: 1px solid var(--border-gold);
@@ -604,9 +597,7 @@
       color: var(--accent-bright);
     }
 
-    .checklist-group {
-      margin-top: 12px;
-    }
+    .checklist-group { margin-top: 12px; }
 
     .checklist-group-title {
       font-size: 0.76rem;
@@ -670,15 +661,8 @@
       flex-shrink: 0;
     }
 
-    .status-tag.have {
-      background: var(--good-bg);
-      color: var(--good);
-    }
-
-    .status-tag.miss {
-      background: var(--warn-bg);
-      color: var(--warn);
-    }
+    .status-tag.have { background: var(--good-bg); color: var(--good); }
+    .status-tag.miss { background: var(--warn-bg); color: var(--warn); }
 
     .del-custom-btn {
       background: none;
@@ -742,7 +726,6 @@
       color: #f5ebd9;
     }
 
-    /* Secciones desplegables */
     details.section {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -783,6 +766,174 @@
       padding: 16px;
       border-top: 1px solid var(--border);
       font-size: 0.9rem;
+    }
+
+    /* === ESTILOS DEL ÁRBOL DE PASIVAS DESPLEGABLE (v2.0) === */
+    .ptree-summary-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(216, 169, 78, 0.16);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-bright);
+      margin-left: auto;
+    }
+
+    .ptree-progress-box {
+      background: linear-gradient(180deg, #eadcc0 0%, #d5be94 100%);
+      color: #241b13;
+      border: 1px solid #7d5f34;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      box-shadow: inset 0 0 18px rgba(102, 70, 32, 0.25);
+    }
+
+    .ptree-progress-title {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .ptree-progress-track {
+      height: 10px;
+      background: #332517;
+      border-radius: 5px;
+      border: 1px solid #6b4e27;
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+
+    .ptree-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #8a6427, #d4a644);
+      transition: width 0.28s ease;
+    }
+
+    .ptree-progress-caption {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #4f3924;
+    }
+
+    .ptree-map-wrap {
+      background: radial-gradient(circle at center, #1c222a 0%, #0d1014 100%);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.9);
+    }
+
+    .ptree-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 250px;
+    }
+
+    .ptree-node-group { cursor: pointer; }
+
+    .ptree-node-label {
+      font-family: "Spectral", Georgia, serif;
+      font-size: 10.5px;
+      fill: #d8ccb4;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    .ptree-node-number {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 10px;
+      font-weight: 800;
+      fill: #f0d7a3;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    .ptree-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ptree-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      background: linear-gradient(180deg, #eadcc0 0%, #d5be94 100%);
+      border: 1px solid #7d5f34;
+      border-radius: 6px;
+      color: #241b13;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .ptree-item:active { transform: scale(0.99); }
+
+    .ptree-item.done {
+      background: linear-gradient(180deg, #d7be8f 0%, #c19f67 100%);
+    }
+
+    .ptree-wax-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1.5px solid #593e1f;
+      background: rgba(58, 39, 20, 0.12);
+      color: transparent;
+    }
+
+    .ptree-item.done .ptree-wax-check {
+      background: radial-gradient(circle at 35% 30%, #a32626, #7a1c1c 75%);
+      border-color: #4a0e0e;
+      color: #f6e0b3;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+    }
+
+    .ptree-item-text {
+      flex: 1;
+      min-width: 0;
+      line-height: 1.28;
+    }
+
+    .ptree-item-title {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #24180e;
+    }
+
+    .ptree-item-desc {
+      font-size: 0.78rem;
+      color: #4f3924;
+    }
+
+    .ptree-item-pts {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #5b3b18;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ptree-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 10px;
     }
 
     .pros-cons {
@@ -892,7 +1043,6 @@
       color: var(--text);
     }
 
-    /* ESTILOS DE EQUIPO Y ÚNICOS */
     .gear-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -925,10 +1075,7 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
     }
 
-    .gear-content {
-      min-width: 0;
-      flex: 1;
-    }
+    .gear-content { min-width: 0; flex: 1; }
 
     .gear-slot {
       font-size: 0.72rem;
@@ -945,7 +1092,6 @@
       color: #f5ebd9;
     }
 
-    /* Desglose de Objetos Únicos */
     .uniques-box-separated {
       margin-top: 14px;
       background: rgba(26, 17, 12, 0.7);
@@ -999,10 +1145,7 @@
       box-shadow: 0 2px 8px rgba(154, 83, 24, 0.4);
     }
 
-    .unique-info {
-      min-width: 0;
-      flex: 1;
-    }
+    .unique-info { min-width: 0; flex: 1; }
 
     .unique-name {
       font-weight: 800;
@@ -1045,7 +1188,6 @@
       margin-top: 4px;
     }
 
-    /* Modal de Usuario */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1169,17 +1311,13 @@
       border: 1px solid var(--border);
     }
 
-
-    /* === UTILIDADES RÁPIDAS === */
     .quick-tools-bar {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 540px) {
-      .quick-tools-bar { grid-template-columns: 1fr; }
+      display: flex !important;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .quick-tool-btn {
@@ -1198,9 +1336,6 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
       transition: border-color 0.16s ease, transform 0.12s ease;
     }
-
-    .quick-tool-btn:hover { border-color: var(--accent); }
-    .quick-tool-btn:active { transform: scale(0.985); }
 
     .util-panel {
       background: linear-gradient(180deg, #1b1612 0%, #120f0c 100%);
@@ -1251,9 +1386,7 @@
       background: rgba(74, 222, 128, 0.06);
     }
 
-    .res-card.missing {
-      border-color: rgba(251, 191, 36, 0.45);
-    }
+    .res-card.missing { border-color: rgba(251, 191, 36, 0.45); }
 
     .res-label {
       font-size: 0.78rem;
@@ -1263,11 +1396,7 @@
       justify-content: space-between;
     }
 
-    .res-input-wrap {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .res-input-wrap { display: flex; align-items: center; gap: 4px; }
 
     .res-input {
       width: 100%;
@@ -1282,12 +1411,7 @@
     }
 
     .res-input:focus { border-color: var(--accent); }
-
-    .res-status {
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-
+    .res-status { font-size: 0.74rem; font-weight: 700; }
     .res-status.ok { color: var(--good); }
     .res-status.warn { color: var(--warn); }
 
@@ -1322,16 +1446,8 @@
     }
 
     .notes-textarea:focus { border-color: var(--accent); }
-
-    .notes-saved {
-      font-size: 0.72rem;
-      color: var(--good);
-      font-weight: 700;
-    }
-
-    .campaign-act {
-      margin-bottom: 12px;
-    }
+    .notes-saved { font-size: 0.72rem; color: var(--good); font-weight: 700; }
+    .campaign-act { margin-bottom: 12px; }
 
     .campaign-act-title {
       font-size: 0.78rem;
@@ -1340,22 +1456,6 @@
       color: var(--accent);
       font-weight: 800;
       margin: 0 0 6px;
-    }
-
-
-    /* === IMPORTADOR DE BUILDS / PoB === */
-    .quick-tools-bar {
-      grid-template-columns: repeat(3, 1fr) !important;
-    }
-
-    @media (max-width: 680px) {
-      .quick-tools-bar { grid-template-columns: 1fr !important; }
-    }
-
-    .quick-tool-btn.accent-btn {
-      background: linear-gradient(180deg, rgba(216, 169, 78, 0.25) 0%, rgba(44, 30, 14, 0.95) 100%);
-      border-color: var(--accent);
-      color: #fff3cf;
     }
 
     .pob-tabs {
@@ -1434,35 +1534,8 @@
       cursor: pointer;
     }
 
-
-    /* === MEJORA VISUAL: CINZEL + COLORES POR CLASE + ICONO EN TARJETA + TIER S === */
     .brand h1, .card-title, .hero-title, .tracker-header h3, .util-panel-head h3, .modal-top h2, .uniques-title {
       font-family: "Cinzel", Georgia, "Times New Roman", serif;
-    }
-
-    .card {
-      --cls-color: var(--border-gold);
-      border-top: 3px solid var(--cls-color);
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
-    }
-
-    .card:hover {
-      border-color: var(--cls-color);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.78), 0 0 16px color-mix(in srgb, var(--cls-color) 32%, transparent);
-      transform: translateY(-2px);
-    }
-
-    .card.tier-s-card {
-      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(245, 214, 139, 0.28);
-    }
-
-    .card.tier-s-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      border-radius: var(--radius);
-      border: 1px solid rgba(216, 169, 78, 0.28);
     }
 
     .card-cls-duelist, .card-cls-warrior { --cls-color: #c2410c; }
@@ -1479,8 +1552,8 @@
       width: 40px;
       height: 40px;
       border-radius: 9px;
-      border: 1px solid var(--border-gold);
-      background: rgba(12, 9, 8, 0.88);
+      border: 2px solid #8a6b38;
+      background: #17120e;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
       overflow: hidden;
       display: flex;
@@ -1488,53 +1561,36 @@
       justify-content: center;
     }
 
-    .card-skill-badge img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-
-    /* === REDISEÑO v1.3: CÓDICE GÓTICO / TINTA Y PERGAMINO ENVEJECIDO === */
-    :root {
-      --bg: #0f0d0b;
-      --parchment: #e6d7b9;
-      --parchment-dark: #c9b489;
-      --parchment-edge: #9e8659;
-      --ink: #241b13;
-      --ink-muted: #574534;
-      --iron: #26221e;
-      --iron-light: #3b332c;
-      --iron-border: #5a4b38;
-      --brass: #b8924a;
-      --wax-s: #7d1919;
-      --wax-a: #8c4014;
-      --wax-b: #4e2a66;
-    }
+    .card-skill-badge img { width: 100%; height: 100%; object-fit: cover; }
 
     body {
       font-family: "Spectral", Georgia, "Times New Roman", serif;
-      background-color: #100e0c;
+      background-color: #110e0c;
       background-image:
-        radial-gradient(ellipse at 50% 0%, rgba(184, 146, 74, 0.12) 0%, transparent 55%),
-        radial-gradient(circle at 12% 85%, rgba(125, 25, 25, 0.16) 0%, transparent 45%),
-        linear-gradient(180deg, #161310 0%, #0b0908 100%);
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 50% 0%, rgba(184, 146, 74, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 12% 85%, rgba(125, 25, 25, 0.18) 0%, transparent 45%),
+        linear-gradient(180deg, #171310 0%, #0b0908 100%);
+      background-attachment: fixed;
     }
 
-    /* Barra superior estilo hierro forjado */
     .topbar {
       background: linear-gradient(180deg, #211c17 0%, #14110e 100%);
-      border-bottom: 2px solid var(--iron-border);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.8), inset 0 -1px 0 rgba(184, 146, 74, 0.35);
+      border: 14px solid transparent;
+      border-image: url('ui-card-frame.png') 62 stretch;
+      border-radius: 0;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+      padding: calc(6px + env(safe-area-inset-top)) 14px 6px;
     }
 
-    /* Banner de usuario estilo pergamino */
     .tracker-banner {
-      background: linear-gradient(180deg, #eadcc0 0%, #d8c39b 100%);
-      color: var(--ink);
-      border: 2px solid #755b35;
-      border-radius: 6px;
-      box-shadow: inset 0 0 22px rgba(117, 91, 53, 0.32), 0 6px 18px rgba(0, 0, 0, 0.6);
+      background: url('ui-banner.png') no-repeat center center;
+      background-size: 100% 100%;
+      border: none;
+      box-shadow: none;
+      color: #241b13;
+      padding: 26px 76px 26px 104px;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.72));
     }
 
     .tracker-banner-text strong {
@@ -1548,294 +1604,8 @@
       font-weight: 600;
     }
 
-    /* Botones estilo hierro martillado y bronce */
-    .quick-tool-btn, .secondary-btn, .user-btn, .back-btn, .toggle-all-btn {
-      font-family: "Cinzel", Georgia, serif;
-      letter-spacing: 0.03em;
-      border-radius: 5px;
-      background: linear-gradient(180deg, #352d25 0%, #1e1914 100%);
-      border: 1px solid #6b563a;
-      color: #e8cfa0;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 232, 184, 0.18),
-        inset 0 -2px 4px rgba(0, 0, 0, 0.6),
-        0 4px 12px rgba(0, 0, 0, 0.55);
-      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
-    }
-
-    .quick-tool-btn:hover, .secondary-btn:hover, .user-btn:hover, .back-btn:hover {
-      border-color: #d8a94e;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 232, 184, 0.3),
-        0 0 12px rgba(216, 169, 78, 0.35),
-        0 4px 12px rgba(0, 0, 0, 0.65);
-    }
-
-    .quick-tool-btn.accent-btn, .primary-btn {
-      font-family: "Cinzel", Georgia, serif;
-      border-radius: 5px;
-      background: linear-gradient(180deg, #6e4f23 0%, #3d2a11 100%);
-      border: 1px solid #c99d4a;
-      color: #f9e8c3;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 236, 190, 0.35),
-        0 4px 14px rgba(0, 0, 0, 0.65);
-    }
-
-    /* Buscador y filtros en piedra oscura */
-    .search-input, select {
-      border-radius: 5px;
-      background: #171310;
-      border: 1px solid #4e3f2d;
-      color: #efe6d5;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
-      font-family: "Spectral", Georgia, serif;
-    }
-
-    .search-input:focus, select:focus {
-      border-color: #b8924a;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(184, 146, 74, 0.25);
-    }
-
-    /* Tarjetas de build estilo Códice de Pergamino con marco de hierro */
-    .card {
-      background: linear-gradient(180deg, #e8d9bc 0%, #d5be94 100%);
-      color: var(--ink);
-      border: 3px solid #2b241e;
-      outline: 1px solid #6e5838;
-      border-radius: 6px;
-      box-shadow:
-        inset 0 0 26px rgba(92, 68, 36, 0.28),
-        0 10px 26px rgba(0, 0, 0, 0.78);
-    }
-
-    .card:hover {
-      outline-color: #d8a94e;
-      box-shadow:
-        inset 0 0 26px rgba(92, 68, 36, 0.22),
-        0 14px 32px rgba(0, 0, 0, 0.85),
-        0 0 14px rgba(216, 169, 78, 0.35);
-    }
-
-    .card-banner {
-      border-bottom: 2px solid #3a2f24;
-      filter: sepia(0.28) contrast(1.06) saturate(0.88);
-    }
-
-    .card-banner-overlay {
-      background: linear-gradient(180deg, rgba(20, 14, 10, 0.05) 40%, rgba(28, 20, 14, 0.88) 100%);
-    }
-
-    .card-title {
-      color: #1f150c !important;
-      font-family: "Cinzel", Georgia, serif;
-      font-weight: 800;
-    }
-
-    .card-ascendancy {
-      color: #6b4318 !important;
-      font-family: "Cinzel", Georgia, serif;
-      font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-    }
-
-    .card-summary {
-      color: #36281c !important;
-      font-family: "Spectral", Georgia, serif;
-      font-weight: 400;
-    }
-
-    /* Sellos de lacre para los Tiers */
-    .badge.tier {
-      font-family: "Cinzel", Georgia, serif;
-      border-radius: 999px;
-      padding: 4px 10px;
-      letter-spacing: 0.05em;
-      box-shadow:
-        inset 0 1px 2px rgba(255, 255, 255, 0.28),
-        inset 0 -2px 3px rgba(0, 0, 0, 0.45),
-        0 2px 5px rgba(0, 0, 0, 0.45);
-    }
-
-    .badge.tier-s { background: radial-gradient(circle at 35% 30%, #b02828, #631111); border: 1px solid #d48c46; }
-    .badge.tier-a { background: radial-gradient(circle at 35% 30%, #b8561e, #662809); border: 1px solid #c99755; }
-    .badge.tier-b { background: radial-gradient(circle at 35% 30%, #6b3b8c, #3b1c52); border: 1px solid #9f79b8; }
-
-    .card .badge:not(.tier) {
-      background: rgba(54, 40, 28, 0.12);
-      border: 1px solid rgba(92, 68, 36, 0.4);
-      color: #2b1d10;
-    }
-
-    .card .badge.accent {
-      background: rgba(154, 108, 36, 0.18);
-      border-color: rgba(122, 82, 24, 0.55);
-      color: #3d240b;
-    }
-
-    .card-progress {
-      background: rgba(54, 40, 28, 0.09);
-      border-top: 1px solid rgba(92, 68, 36, 0.35);
-    }
-
-    .card .progress-have { color: #1f5c2e; }
-    .card .progress-miss { color: #7d4a08; }
-    .card .progress-track { background: rgba(36, 27, 19, 0.22); border: 1px solid rgba(74, 54, 33, 0.35); }
-
-    .card-footer {
-      background: #231d17;
-      border-top: 2px solid #4a3a28;
-      color: #c7b89c;
-    }
-    .card-footer strong { color: #e5c37e; }
-
-    /* Etiqueta de clase y habilidad en tarjeta */
-    .card-class-tag {
-      background: rgba(24, 18, 13, 0.88);
-      border: 1px solid #b8924a;
-      color: #f3dfb3;
-      font-family: "Cinzel", Georgia, serif;
-      border-radius: 3px;
-    }
-
-    .card-skill-badge {
-      border: 2px solid #8a6b38;
-      border-radius: 6px;
-      background: #17120e;
-    }
-
-
-    /* === REDISEÑO v1.4: TEXTURAS SVG, PERGAMINO RASGADO, REMACHES Y SELLOS DE LACRE === */
-    body {
-      background-color: #110e0c;
-      background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"),
-        radial-gradient(ellipse at 50% 0%, rgba(184, 146, 74, 0.14) 0%, transparent 55%),
-        radial-gradient(circle at 12% 85%, rgba(125, 25, 25, 0.18) 0%, transparent 45%),
-        linear-gradient(180deg, #171310 0%, #0b0908 100%);
-      background-attachment: fixed;
-    }
-
-    /* Banner de usuario estilo pergamino rasgado */
-    .tracker-banner {
-      position: relative;
-      background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.08'/%3E%3C/svg%3E"),
-        linear-gradient(180deg, #eddcb9 0%, #d9c398 52%, #cbb07f 100%);
-      color: #241b13;
-      border: 2px solid #6e542e;
-      border-radius: 3px;
-      box-shadow:
-        inset 0 0 28px rgba(102, 74, 38, 0.42),
-        0 8px 22px rgba(0, 0, 0, 0.72);
-      clip-path: polygon(
-        0% 4%, 2% 0%, 9% 2%, 18% 0%, 31% 1.5%, 45% 0%, 58% 2%, 72% 0%, 86% 1.5%, 97% 0%, 100% 5%,
-        99% 35%, 100% 68%, 98.5% 96%, 94% 100%, 82% 98.5%, 67% 100%, 51% 98%, 35% 100%, 19% 98.5%, 6% 100%, 0% 95%,
-        1% 62%, 0% 28%
-      );
-      padding: 16px 22px;
-    }
-
-    /* Botones de hierro martillado con 4 remaches de bronce en las esquinas */
-    .quick-tool-btn, .secondary-btn, .user-btn, .back-btn, .toggle-all-btn {
-      position: relative;
-      background-color: #231d18;
-      background-image:
-        radial-gradient(circle at 6px 6px, #c49b52 0 1.8px, #120e0a 2.4px, transparent 3px),
-        radial-gradient(circle at calc(100% - 6px) 6px, #c49b52 0 1.8px, #120e0a 2.4px, transparent 3px),
-        radial-gradient(circle at 6px calc(100% - 6px), #c49b52 0 1.8px, #120e0a 2.4px, transparent 3px),
-        radial-gradient(circle at calc(100% - 6px) calc(100% - 6px), #c49b52 0 1.8px, #120e0a 2.4px, transparent 3px),
-        linear-gradient(180deg, #3a3128 0%, #1c1712 100%);
-      border: 2px solid #5c4932;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 232, 184, 0.22),
-        inset 0 -2px 5px rgba(0, 0, 0, 0.72),
-        0 4px 12px rgba(0, 0, 0, 0.65);
-      padding-left: 18px;
-      padding-right: 18px;
-    }
-
-    .quick-tool-btn.accent-btn, .primary-btn {
-      background-color: #4a3316;
-      background-image:
-        radial-gradient(circle at 6px 6px, #f2d492 0 1.8px, #1a1106 2.4px, transparent 3px),
-        radial-gradient(circle at calc(100% - 6px) 6px, #f2d492 0 1.8px, #1a1106 2.4px, transparent 3px),
-        radial-gradient(circle at 6px calc(100% - 6px), #f2d492 0 1.8px, #1a1106 2.4px, transparent 3px),
-        radial-gradient(circle at calc(100% - 6px) calc(100% - 6px), #f2d492 0 1.8px, #1a1106 2.4px, transparent 3px),
-        linear-gradient(180deg, #755324 0%, #3b270e 100%);
-      border: 2px solid #c99d4a;
-      padding-left: 18px;
-      padding-right: 18px;
-    }
-
-    /* Tarjetas con marco de hierro remachado + textura de pergamino */
-    .card {
-      background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='0.075'/%3E%3C/svg%3E"),
-        linear-gradient(180deg, #ecdec0 0%, #dbc59a 55%, #ccb281 100%);
-      border: 5px solid #2b241d;
-      outline: 2px solid #6e5838;
-      border-radius: 4px;
-      box-shadow:
-        inset 0 0 30px rgba(92, 68, 36, 0.36),
-        0 12px 28px rgba(0, 0, 0, 0.85);
-    }
-
-    .card-body {
-      position: relative;
-      padding-top: 16px;
-    }
-
-    .card-title {
-      padding-right: 48px;
-    }
-
-    /* Sello de lacre real en PNG (sprite horizontal S / A / B) */
-    .wax-seal {
-      position: absolute;
-      top: 6px;
-      right: 8px;
-      width: 56px;
-      height: 56px;
-      background-image: url('wax-seals.png');
-      background-size: 300% auto;
-      background-repeat: no-repeat;
-      background-color: transparent;
-      border: none;
-      box-shadow: none;
-      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
-      font-size: 0;
-      transform: rotate(-5deg);
-      z-index: 2;
-    }
-
-    .wax-seal small,
-    .wax-seal strong {
-      display: none;
-    }
-
-    .wax-seal.tier-s { background-position: 0% 50%; }
-    .wax-seal.tier-a { background-position: 50% 50%; }
-    .wax-seal.tier-b { background-position: 100% 50%; }
-
-
-    /* === REDISEÑO v1.7: ASSETS PNG REALES (BANNER, BOTONES, MARCOS Y BUSCADOR) === */
-    .tracker-banner {
-      background: url('ui-banner.png') no-repeat center center;
-      background-size: 100% 100%;
-      border: none;
-      box-shadow: none;
-      clip-path: none;
-      color: #241b13;
-      padding: 26px 68px 26px 64px;
-      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.72));
-    }
-
     @media (max-width: 600px) {
-      .tracker-banner {
-        padding: 22px 40px;
-      }
+      .tracker-banner { padding: 22px 46px 22px 58px; }
     }
 
     .quick-tool-btn,
@@ -1844,6 +1614,8 @@
     .back-btn,
     .toggle-all-btn,
     .primary-btn {
+      font-family: "Cinzel", Georgia, serif;
+      letter-spacing: 0.03em;
       background: url('ui-btn.png') no-repeat center center;
       background-size: 100% 100%;
       background-color: transparent;
@@ -1866,125 +1638,8 @@
       filter: drop-shadow(0 4px 12px rgba(216, 169, 78, 0.45)) brightness(1.08);
     }
 
-    .quick-tool-btn:active,
-    .secondary-btn:active,
-    .user-btn:active,
-    .back-btn:active,
-    .primary-btn:active {
-      transform: scale(0.97);
-    }
-
-    .quick-tool-btn.accent-btn,
-    .primary-btn {
-      color: #fff2cf;
-      filter: drop-shadow(0 4px 12px rgba(216, 169, 78, 0.35));
-    }
-
-    .search-input {
-      background: url('ui-search-bar.png') no-repeat center center;
-      background-size: 100% 100%;
-      background-color: transparent;
-      border: none;
-      outline: none;
-      box-shadow: none;
-      color: #efe6d5;
-      padding: 15px 46px 15px 48px;
-      filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.72));
-    }
-
-    .search-input:focus {
-      box-shadow: none;
-      filter: drop-shadow(0 0 10px rgba(216, 169, 78, 0.45));
-    }
-
-    .card {
-      background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='0.08'/%3E%3C/svg%3E"),
-        linear-gradient(180deg, #ecdec0 0%, #dbc59a 55%, #ccb281 100%);
-      border: 18px solid transparent;
-      border-image: url('ui-card-frame.png') 62 stretch;
-      outline: none;
-      border-radius: 0;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
-    }
-
-    .card:hover {
-      outline: none;
-      filter: brightness(1.03) drop-shadow(0 0 14px rgba(216, 169, 78, 0.35));
-    }
-
-
-    /* === AJUSTES v1.8: BANNER, BOTONES COMPACTOS Y CONTRASTE DEL BUSCADOR === */
-    .tracker-banner {
-      padding: 26px 76px 26px 104px;
-    }
-
-    @media (max-width: 600px) {
-      .tracker-banner {
-        padding: 22px 46px 22px 58px;
-      }
-    }
-
-    .quick-tools-bar {
-      display: flex !important;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .quick-tools-bar .quick-tool-btn {
-      width: auto;
-      min-width: 190px;
-      max-width: 260px;
-      padding: 11px 22px;
-      font-size: 0.78rem;
-      white-space: nowrap;
-    }
-
-    @media (max-width: 600px) {
-      .quick-tools-bar .quick-tool-btn {
-        min-width: 160px;
-        max-width: 100%;
-        padding: 10px 18px;
-      }
-    }
-
-    .search-input {
-      color: #f7efe0 !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
-      font-weight: 600;
-    }
-
-    .search-input::placeholder {
-      color: #e8dcc4 !important;
-      opacity: 0.95;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-    }
-
-
-    /* === AJUSTES v1.9: MARCO EN ENCABEZADO Y BOTÓN 'AÑADIR MI BUILD' UNIFORME === */
-    .topbar {
-      background: linear-gradient(180deg, #211c17 0%, #14110e 100%);
-      border: 14px solid transparent;
-      border-image: url('ui-card-frame.png') 62 stretch;
-      border-radius: 0;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
-      padding: calc(6px + env(safe-area-inset-top)) 14px 6px;
-    }
-
     .quick-tools-bar .quick-tool-btn,
     .quick-tools-bar .quick-tool-btn.accent-btn {
-      background: url('ui-btn.png') no-repeat center center;
-      background-size: 100% 100%;
-      background-color: transparent;
-      border: none;
-      outline: none;
-      box-shadow: none;
-      color: #f3dfb3;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
       width: 215px;
       min-width: 215px;
       max-width: 215px;
@@ -1999,11 +1654,6 @@
       justify-content: center;
     }
 
-    .quick-tools-bar .quick-tool-btn.accent-btn:hover,
-    .quick-tools-bar .quick-tool-btn:hover {
-      filter: drop-shadow(0 4px 12px rgba(216, 169, 78, 0.45)) brightness(1.08);
-    }
-
     @media (max-width: 600px) {
       .quick-tools-bar .quick-tool-btn,
       .quick-tools-bar .quick-tool-btn.accent-btn {
@@ -2013,6 +1663,108 @@
         height: 46px;
       }
     }
+
+    .search-input {
+      background: url('ui-search-bar.png') no-repeat center center;
+      background-size: 100% 100%;
+      background-color: transparent;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      color: #f7efe0 !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+      font-weight: 600;
+      padding: 15px 46px 15px 48px;
+      filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.72));
+      font-family: "Spectral", Georgia, serif;
+    }
+
+    .search-input::placeholder {
+      color: #e8dcc4 !important;
+      opacity: 0.95;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+    }
+
+    .card {
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='0.08'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #ecdec0 0%, #dbc59a 55%, #ccb281 100%);
+      color: #241b13;
+      border: 18px solid transparent;
+      border-image: url('ui-card-frame.png') 62 stretch;
+      outline: none;
+      border-radius: 0;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+    }
+
+    .card:hover {
+      outline: none;
+      filter: brightness(1.03) drop-shadow(0 0 14px rgba(216, 169, 78, 0.35));
+    }
+
+    .card-banner {
+      border-bottom: 2px solid #3a2f24;
+      filter: sepia(0.28) contrast(1.06) saturate(0.88);
+    }
+
+    .card-banner-overlay {
+      background: linear-gradient(180deg, rgba(20, 14, 10, 0.05) 40%, rgba(28, 20, 14, 0.88) 100%);
+    }
+
+    .card-body { position: relative; padding-top: 16px; }
+    .card-title { color: #1f150c !important; font-family: "Cinzel", Georgia, serif; font-weight: 800; padding-right: 48px; }
+    .card-ascendancy { color: #6b4318 !important; font-family: "Cinzel", Georgia, serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.04em; }
+    .card-summary { color: #36281c !important; font-family: "Spectral", Georgia, serif; font-weight: 400; }
+
+    .card .badge:not(.tier) {
+      background: rgba(54, 40, 28, 0.12);
+      border: 1px solid rgba(92, 68, 36, 0.4);
+      color: #2b1d10;
+    }
+
+    .card .badge.accent {
+      background: rgba(154, 108, 36, 0.18);
+      border-color: rgba(122, 82, 24, 0.55);
+      color: #3d240b;
+    }
+
+    .card-progress { background: rgba(54, 40, 28, 0.09); border-top: 1px solid rgba(92, 68, 36, 0.35); }
+    .card .progress-have { color: #1f5c2e; }
+    .card .progress-miss { color: #7d4a08; }
+    .card .progress-track { background: rgba(36, 27, 19, 0.22); border: 1px solid rgba(74, 54, 33, 0.35); }
+    .card-footer { background: #231d17; border-top: 2px solid #4a3a28; color: #c7b89c; }
+    .card-footer strong { color: #e5c37e; }
+
+    .card-class-tag {
+      background: rgba(24, 18, 13, 0.88);
+      border: 1px solid #b8924a;
+      color: #f3dfb3;
+      font-family: "Cinzel", Georgia, serif;
+      border-radius: 3px;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      width: 56px;
+      height: 56px;
+      background-image: url('wax-seals.png');
+      background-size: 300% auto;
+      background-repeat: no-repeat;
+      background-color: transparent;
+      border: none;
+      box-shadow: none;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
+      font-size: 0;
+      transform: rotate(-5deg);
+      z-index: 2;
+    }
+
+    .wax-seal small, .wax-seal strong { display: none; }
+    .wax-seal.tier-s { background-position: 0% 50%; }
+    .wax-seal.tier-a { background-position: 50% 50%; }
+    .wax-seal.tier-b { background-position: 100% 50%; }
 
     .hidden { display: none !important; }
   </style>
@@ -2024,7 +1776,7 @@
         <img class="poe-emblem" src="Path_of_Exile_2_Logo.png" alt="Path of Exile 2" />
         <div class="brand">
           <h1>Path of Exile 2 Tracker de Builds</h1>
-          <span>Conquerors of Wraeclast · v1.9</span>
+          <span>Conquerors of Wraeclast · v2.0</span>
         </div>
       </div>
       <button id="open-user-btn" class="user-btn" type="button">👤 Registrar usuario</button>
@@ -2032,11 +1784,9 @@
   </header>
 
   <main class="container">
-    <!-- VISTA DE LISTA -->
     <section id="list-view">
       <div id="user-banner" class="tracker-banner"></div>
 
-      <!-- UTILIDADES RÁPIDAS -->
       <div class="quick-tools-bar">
         <button id="open-add-build-btn" class="quick-tool-btn accent-btn" type="button">➕ Añadir mi build (PoB / poe.ninja)</button>
         <button id="toggle-res-calc-btn" class="quick-tool-btn" type="button">🛡️ Resistencias (75%)</button>
@@ -2077,16 +1827,13 @@
       <div id="builds-grid" class="grid"></div>
     </section>
 
-    <!-- VISTA DE DETALLE -->
     <section id="detail-view" class="hidden"></section>
   </main>
 
-  <!-- MODAL REGISTRO / PERFIL DE USUARIO -->
   <div id="user-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card" id="user-modal-content"></div>
   </div>
 
-  <!-- MODAL AÑADIR / IMPORTAR BUILD (PoB / poe.ninja) -->
   <div id="add-build-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card" style="max-width:540px;" id="add-build-modal-content"></div>
   </div>
@@ -2105,9 +1852,7 @@
       "Druid":     { x: "100%", y: "100%" }
     };
 
-    /* === MAPEO DE ICONOS (.webp dentro de ./icons/) === */
     const SKILL_ICONS = {
-      /* === HABILIDADES ACTIVAS === */
       "Cyclone": "DuelistSwordCyclone.webp",
       "Perforate": "duelistperforate.webp",
       "Rending Dash": "duelistdash.webp",
@@ -2159,8 +1904,6 @@
       "Shred": "DruidFrozenClaws.webp",
       "Pounce": "DruidWolfLeapAttack (16).webp",
       "Arctic Howl + Cross Slash + Frost Bomb": "druidcrossslash.webp",
-
-      /* === GEMAS DE ESPÍRITU / AURAS / BUFFOS === */
       "Herald of Blood": "HeraldOfBloodSkill.webp",
       "Herald of Agony": "HeraldOfAgonySkill.webp",
       "Herald of Ice": "HeraldOfIceSkill.webp",
@@ -2205,18 +1948,9 @@
       return `<img class="${className}" src="icons/${encodeURIComponent(file)}" alt="" loading="lazy" onerror="this.style.display='none'" />`;
     }
 
-    /* === MAPEO DE COORDENADAS EN LA HOJA DE SPRITES DE EQUIPO (6x6) ===
-       Fila 0: Espada 2H, Espada 1H, Hacha 2H, Hacha 1H, Maza, Daga
-       Fila 1: Varita, Cetro, Bastón (Quarterstaff), Lanza, Arco, Ballesta
-       Fila 2: Escudo Torre, Broquel/Escudo, Carcaj, Casco Placa, Capucha, Corona/Diadema
-       Fila 3: Pechera Placa, Pechera Cuero, Túnica/Manto, Guanteletes, Guantes Cuero, Grebas
-       Fila 4: Botas Cuero, Cinturón, Anillo Rubí, Anillo Zafiro, Amuleto Oro, Talismán Hueso
-       Fila 5: Frasco Vida, Frasco Maná, Joya/Símbolo, Joya Esmeralda, Joya Rubí, Runa/Medallón
-    */
     function getGearIconStyle(type) {
       const t = String(type || "").toLowerCase();
       let row = 0, col = 0;
-
       if (t.includes("espada 2h") || t.includes("gran espada") || t.includes("two-hand sword")) { row = 0; col = 0; }
       else if (t.includes("espada")) { row = 0; col = 1; }
       else if (t.includes("hacha 2h")) { row = 0; col = 2; }
@@ -2248,10 +1982,7 @@
       else if (t.includes("runa") || t.includes("rune")) { row = 5; col = 5; }
       else if (t.includes("accesorio")) { row = 4; col = 2; }
       else { row = 5; col = 5; }
-
-      const x = (col * 20) + "%";
-      const y = (row * 20) + "%";
-      return `background-position: ${x} ${y};`;
+      return `background-position: ${col * 20}% ${row * 20}%;`;
     }
 
     function parseUniqueItems(uniquesStr) {
@@ -3163,7 +2894,168 @@
       }
     ];
 
-    /* === UTILIDADES RÁPIDAS: CAMPAÑA Y RESISTENCIAS === */
+    /* === RUTA DEL ÁRBOL DE PASIVAS POR BUILD (v2.0) === */
+    const PTREE_STORAGE_KEY = "poe2_passive_tree_v2";
+    let ptreeState = loadPtreeState();
+
+    function loadPtreeState() {
+      try {
+        const raw = localStorage.getItem(PTREE_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") return parsed;
+        }
+      } catch (e) {}
+      return {};
+    }
+
+    function savePtreeState() {
+      try {
+        localStorage.setItem(PTREE_STORAGE_KEY, JSON.stringify(ptreeState));
+      } catch (e) {}
+    }
+
+    function getBuildPassiveRoute(build) {
+      if (build.passiveRoute && Array.isArray(build.passiveRoute.nodes) && build.passiveRoute.nodes.length) {
+        return build.passiveRoute;
+      }
+      const pList = (build.passives || []).filter(p => p && !isUnverifiedText(p));
+      const aList = (build.ascendancyOrder || []).filter(a => a && !isUnverifiedText(a) && !a.toLowerCase().includes("no verificado"));
+      const nodes = [
+        { id: 1, lvl: "Niv 1–12", title: `Inicio ${build.cls}`, desc: pList[0] || "Nodos iniciales de daño y supervivencia", pts: 12, x: 46, y: 120, short: `Inicio\n${build.cls}` },
+        { id: 2, lvl: "Niv 13–24", title: "Nodos de Daño Base", desc: pList[1] || `Escalado principal de ${build.ascendancy}`, pts: 12, x: 118, y: 68, short: "Daño\nBase" },
+        { id: 3, lvl: "Niv 25–38", title: "Supervivencia y Velocidad", desc: "Vida máxima, defensas y movilidad", pts: 12, x: 118, y: 168, short: "Defensa /\nVelocidad" },
+        { id: 4, lvl: "Niv 39–52", title: aList[0] || `Ascendencia: ${build.ascendancy}`, desc: "Primer nodo clave de progresión", pts: 14, x: 192, y: 118, short: "Nodo\nClave" },
+        { id: 5, lvl: "Niv 53–66", title: "Clúster Ofensivo", desc: pList[2] || "Velocidad de ataque/casteo y penetración", pts: 12, x: 258, y: 68, short: "Clúster\nOfensivo" },
+        { id: 6, lvl: "Niv 67–78", title: "Clúster Defensivo", desc: "Armadura / Evasión / Escudo de Energía", pts: 12, x: 258, y: 168, short: "Clúster\nDefensivo" },
+        { id: 7, lvl: "Niv 79–90", title: "Joyas y Endgame", desc: "Huecos de joyas y remate de la build", pts: 10, x: 332, y: 118, short: "Joyas &\nEndgame" }
+      ];
+      const edges = [[1,2],[1,3],[2,4],[3,4],[4,5],[4,6],[5,7],[6,7]];
+      return { nodes, edges };
+    }
+
+    function getPassiveDoneSet(buildId) {
+      if (!Array.isArray(ptreeState[buildId])) ptreeState[buildId] = [];
+      return new Set(ptreeState[buildId]);
+    }
+
+    function renderPassiveTreeSection(containerEl, build) {
+      if (!containerEl) return;
+      const route = getBuildPassiveRoute(build);
+      const doneSet = getPassiveDoneSet(build.id);
+      const totalPts = route.nodes.reduce((sum, n) => sum + n.pts, 0);
+      const earnedPts = route.nodes.filter(n => doneSet.has(n.id)).reduce((sum, n) => sum + n.pts, 0);
+      const pct = totalPts ? Math.round((earnedPts / totalPts) * 100) : 0;
+
+      const summaryBadge = document.getElementById("ptree-badge-" + build.id);
+      if (summaryBadge) {
+        summaryBadge.textContent = `${earnedPts}/${totalPts} pts (${pct}%)`;
+      }
+
+      const bgLines = [
+        [20,38,90,85], [90,85,170,38], [170,38,260,30], [260,30,350,65],
+        [30,192,110,175], [190,195,290,190], [290,190,355,165]
+      ].map(([x1,y1,x2,y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#252c35" stroke-width="1" />`).join("");
+
+      const edgesSvg = route.edges.map(([a, b]) => {
+        const nA = route.nodes.find(n => n.id === a);
+        const nB = route.nodes.find(n => n.id === b);
+        if (!nA || !nB) return "";
+        const active = doneSet.has(a) && doneSet.has(b);
+        return `<line x1="${nA.x}" y1="${nA.y}" x2="${nB.x}" y2="${nB.y}" stroke="${active ? "#e0b043" : "#443a2e"}" stroke-width="${active ? "3" : "2"}" stroke-linecap="round" />`;
+      }).join("");
+
+      const nodesSvg = route.nodes.map(node => {
+        const active = doneSet.has(node.id);
+        const lines = String(node.short || "").split("\n");
+        const baseY = node.y < 100 ? node.y - 24 : node.y + 26;
+        const labels = lines.map((txt, idx) =>
+          `<text x="${node.x}" y="${baseY + idx * 11}" class="ptree-node-label">${escapeHtml(txt)}</text>`
+        ).join("");
+        return `
+          <g class="ptree-node-group" data-ptree-node="${node.id}">
+            ${active ? `<circle cx="${node.x}" cy="${node.y}" r="18" fill="rgba(230,184,76,0.22)" />` : ""}
+            <circle cx="${node.x}" cy="${node.y}" r="12" fill="${active ? "#3d2e14" : "#1c1f24"}" stroke="${active ? "#f0c85e" : "#70624c"}" stroke-width="${active ? "2.5" : "1.8"}" />
+            <text x="${node.x}" y="${node.y + 4}" class="ptree-node-number">${node.id}</text>
+            ${labels}
+          </g>
+        `;
+      }).join("");
+
+      containerEl.innerHTML = `
+        <div class="ptree-progress-box">
+          <div class="ptree-progress-title">MAPA DE LA RUTA (PROGRESIÓN)</div>
+          <div class="ptree-progress-track">
+            <div class="ptree-progress-fill" style="width:${pct}%;"></div>
+          </div>
+          <div class="ptree-progress-caption">Progreso: ${earnedPts} / ${totalPts} Puntos (${pct}%)</div>
+        </div>
+
+        <div class="ptree-map-wrap">
+          <svg class="ptree-svg" viewBox="0 0 380 225" aria-label="Mapa de ruta del árbol de pasivas">
+            ${bgLines}
+            ${edgesSvg}
+            ${nodesSvg}
+          </svg>
+        </div>
+
+        <div class="ptree-list">
+          ${route.nodes.map(n => {
+            const done = doneSet.has(n.id);
+            return `
+              <div class="ptree-item ${done ? "done" : ""}" data-ptree-node="${n.id}">
+                <div class="ptree-wax-check">${done ? "✓" : ""}</div>
+                <div class="ptree-item-text">
+                  <div class="ptree-item-title">${n.id}. ${escapeHtml(n.lvl)}: ${escapeHtml(n.title)}</div>
+                  <div class="ptree-item-desc">${escapeHtml(n.desc)}</div>
+                </div>
+                <div class="ptree-item-pts">+${n.pts} pts</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="ptree-actions">
+          <button type="button" class="reset-btn" data-ptree-action="reset">↺ Reiniciar ruta</button>
+          <button type="button" class="secondary-btn" data-ptree-action="all" style="padding:6px 12px;font-size:0.74rem;">
+            ${doneSet.size === route.nodes.length ? "Desmarcar todo" : "✓ Marcar todo"}
+          </button>
+        </div>
+      `;
+
+      containerEl.querySelectorAll("[data-ptree-node]").forEach(el => {
+        el.addEventListener("click", () => {
+          const id = Number(el.dataset.ptreeNode);
+          const set = getPassiveDoneSet(build.id);
+          if (set.has(id)) set.delete(id);
+          else set.add(id);
+          ptreeState[build.id] = Array.from(set);
+          savePtreeState();
+          renderPassiveTreeSection(containerEl, build);
+        });
+      });
+
+      const resetBtnEl = containerEl.querySelector('[data-ptree-action="reset"]');
+      if (resetBtnEl) {
+        resetBtnEl.addEventListener("click", () => {
+          ptreeState[build.id] = [];
+          savePtreeState();
+          renderPassiveTreeSection(containerEl, build);
+        });
+      }
+
+      const allBtnEl = containerEl.querySelector('[data-ptree-action="all"]');
+      if (allBtnEl) {
+        allBtnEl.addEventListener("click", () => {
+          const set = getPassiveDoneSet(build.id);
+          if (set.size === route.nodes.length) ptreeState[build.id] = [];
+          else ptreeState[build.id] = route.nodes.map(n => n.id);
+          savePtreeState();
+          renderPassiveTreeSection(containerEl, build);
+        });
+      }
+    }
+
     const CAMPAIGN_BONUSES = [
       {
         act: "Acto 1",
@@ -3238,7 +3130,7 @@
 
       panel.innerHTML = `
         <div class="util-panel-head">
-          <h3>🛡️ Calculadora de Resistencias (Cap ${75}%)</h3>
+          <h3>🛡️ Calculadora de Resistencias (Cap 75%)</h3>
           <button type="button" class="close-modal" id="close-res-calc-btn" title="Cerrar">✕</button>
         </div>
         <div class="res-grid">
@@ -3277,7 +3169,6 @@
         inp.addEventListener("input", () => {
           utilsState.res[inp.dataset.resKey] = inp.value;
           saveUtilsState();
-          // update only the status & card class without losing focus
           const card = inp.closest(".res-card");
           const statusEl = card.querySelector(".res-status");
           const num = inp.value === "" ? null : Number(inp.value);
@@ -3354,9 +3245,6 @@
       });
     }
 
-
-
-    /* === BUILDS PERSONALIZADAS + IMPORTADOR PoB / poe.ninja === */
     const CUSTOM_BUILDS_KEY = "poe2_custom_builds_v1";
 
     function loadCustomBuilds() {
@@ -3426,7 +3314,6 @@
       const ascRaw = (buildEl && buildEl.getAttribute("ascendClassName")) || "Sin ascendencia";
       const lvlRaw = (buildEl && buildEl.getAttribute("level")) || "";
 
-      // Extract active skills & supports
       const skills = [];
       const skillEls = doc.querySelectorAll("Skills > Skill");
       skillEls.forEach(skEl => {
@@ -3454,7 +3341,6 @@
         });
       });
 
-      // Extract unique items
       const uniques = [];
       const seenUniques = new Set();
       doc.querySelectorAll("Items > Item").forEach(itEl => {
@@ -3484,7 +3370,7 @@
 
     const addBuildModal = document.getElementById("add-build-modal");
     const addBuildModalContent = document.getElementById("add-build-modal-content");
-    let pobTab = "pob"; // "pob" | "manual"
+    let pobTab = "pob";
 
     function openAddBuildModal(prefill = null) {
       const data = prefill || {
@@ -3715,11 +3601,10 @@
       }
     }
 
-    /* === GESTIÓN DE USUARIO Y TRACKER === */
     const STORAGE_KEY = "poe2_tracker_app_v1";
     let appState = loadState();
     let onlyTracked = false;
-    let checklistFilter = "all"; // "all" | "miss" | "have"
+    let checklistFilter = "all";
     let pendingAction = null;
 
     function loadState() {
@@ -3785,7 +3670,6 @@
       const record = user && user.trackedBuilds[build.id] ? user.trackedBuilds[build.id] : { checked: {}, customItems: [] };
       const groups = [];
 
-      // 1. Habilidades y soportes
       const skillItems = [];
       build.skills.forEach((s, i) => {
         skillItems.push({
@@ -3807,7 +3691,6 @@
       });
       if (skillItems.length) groups.push({ title: "⚔️ Habilidades y Soportes", items: skillItems });
 
-      // 2. Gemas de espíritu
       const spiritItems = [];
       build.spirit.forEach((sp, i) => {
         if (!isUnverifiedText(sp)) {
@@ -3821,7 +3704,6 @@
       });
       if (spiritItems.length) groups.push({ title: "🌟 Gemas de Espíritu", items: spiritItems });
 
-      // 3. Equipo y Únicos (separados individualmente)
       const gearItems = [];
       build.gear.priorities.forEach((g, i) => {
         gearItems.push({
@@ -3843,7 +3725,6 @@
       });
       if (gearItems.length) groups.push({ title: "🛡️ Equipo y Objetos Únicos", items: gearItems });
 
-      // 4. Pruebas de Ascendencia
       const ascItems = [];
       build.ascendancyOrder.forEach((asc, i) => {
         if (!isUnverifiedText(asc) && !asc.toLowerCase().includes("no verificado.")) {
@@ -3857,7 +3738,6 @@
       });
       if (ascItems.length) groups.push({ title: "🏅 Pruebas de Ascendencia", items: ascItems });
 
-      // 5. Objetivos personalizados del usuario
       if (record.customItems && record.customItems.length) {
         groups.push({
           title: "📌 Mis Objetivos Añadidos",
@@ -3893,7 +3773,6 @@
       return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
-    /* === ELEMENTOS DEL DOM === */
     const listView = document.getElementById("list-view");
     const detailView = document.getElementById("detail-view");
     const grid = document.getElementById("builds-grid");
@@ -3993,7 +3872,6 @@
         const tierClass = b.tier.toLowerCase().replace(" ", "-");
         const stats = getBuildChecklist(b);
         const showProgress = user && (stats.isTracking || stats.have > 0);
-
         const clsSlug = String(b.cls || "").toLowerCase();
         const isTierS = b.tier === "Tier S";
         const mainSkillName = b.skills && b.skills.length ? b.skills[0].name : "";
@@ -4049,6 +3927,12 @@
       const stats = getBuildChecklist(build);
       const uniqueItems = parseUniqueItems(build.gear.uniques);
 
+      const pRoute = getBuildPassiveRoute(build);
+      const pDone = getPassiveDoneSet(build.id);
+      const pTotalPts = pRoute.nodes.reduce((sum, n) => sum + n.pts, 0);
+      const pEarnedPts = pRoute.nodes.filter(n => pDone.has(n.id)).reduce((sum, n) => sum + n.pts, 0);
+      const pPct = pTotalPts ? Math.round((pEarnedPts / pTotalPts) * 100) : 0;
+
       const filteredGroups = stats.groups.map(g => {
         const items = g.items.filter(it => {
           if (checklistFilter === "have") return it.done;
@@ -4079,7 +3963,6 @@
           </div>
         </div>
 
-        <!-- TRACKER DE LO QUE TIENES Y LO QUE TE FALTA -->
         <section class="tracker-box">
           <div class="tracker-header">
             <h3>📋 Mi Seguimiento ${user ? `(${escapeHtml(user.name)})` : ""}</h3>
@@ -4153,6 +4036,15 @@
           <div class="meta-box"><small>Actualizado</small><strong>${escapeHtml(build.guideDate)}</strong></div>
           <div class="meta-box"><small>Parche</small><strong>v1.0 PoE 2</strong></div>
         </div>
+
+        <!-- BOTÓN DESPLEGABLE: RUTA DEL ÁRBOL DE PASIVAS (v2.0) -->
+        <details class="section" id="ptree-details">
+          <summary>
+            <span>🌳 Ruta del Árbol de Pasivas</span>
+            <span class="ptree-summary-badge" id="ptree-badge-${escapeHtml(build.id)}">${pEarnedPts}/${pTotalPts} pts (${pPct}%)</span>
+          </summary>
+          <div class="section-body" id="ptree-container-${escapeHtml(build.id)}"></div>
+        </details>
 
         <details class="section" open>
           <summary>📖 Resumen y Estilo de Juego</summary>
@@ -4284,6 +4176,8 @@
         </footer>
       `;
 
+      renderPassiveTreeSection(document.getElementById("ptree-container-" + build.id), build);
+
       document.getElementById("btn-back").addEventListener("click", () => {
         location.hash = "";
       });
@@ -4414,7 +4308,6 @@
       }
     }
 
-    /* === MODAL DE REGISTRO Y PERFIL === */
     function openUserModal() {
       const user = getActiveUser();
       const allUserNames = Object.keys(appState.users);
